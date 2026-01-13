@@ -3,898 +3,1342 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Review Section Marché — Projet Audrex</title>
+    <title>Slide Review</title>
     <style>
-        :root {
-            --critical: #dc2626;
-            --important: #f59e0b;
-            --nice-to-have: #eab308;
-            --good: #16a34a;
-            --neutral: #6b7280;
-            --bg-light: #f8fafc;
-            --border: #e2e8f0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
-        * {
-            box-sizing: border-box;
+        :root {
+            --bg: #09090b;
+            --bg-card: #0c0c0e;
+            --bg-hover: #18181b;
+            --bg-muted: #27272a;
+            --border: #27272a;
+            --text: #fafafa;
+            --text-muted: #a1a1aa;
+            --accent: #e4e4e7;
+            --accent-muted: rgba(228,228,231,0.15);
+            --critical: #ef4444;
+            --critical-bg: rgba(239,68,68,0.1);
+            --important: #f59e0b;
+            --important-bg: rgba(245,158,11,0.1);
+            --nice: #facc15;
+            --good: #22c55e;
+            --good-bg: rgba(34,197,94,0.1);
+            --radius: 8px;
         }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            line-height: 1.6;
-            max-width: 1200px;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            padding: 20px;
+            max-width: 1400px;
             margin: 0 auto;
-            padding: 40px 20px;
-            background: #fff;
-            color: #1e293b;
         }
 
-        h1 {
-            font-size: 2rem;
-            border-bottom: 3px solid #1e40af;
-            padding-bottom: 10px;
-            margin-bottom: 10px;
-        }
-
-        h2 {
-            font-size: 1.5rem;
-            color: #1e40af;
-            margin-top: 40px;
-            padding: 10px 15px;
-            background: #eff6ff;
-            border-left: 4px solid #1e40af;
-        }
-
-        h3 {
-            font-size: 1.25rem;
-            color: #334155;
-            margin-top: 30px;
-            padding-bottom: 5px;
+        /* HEADER */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 20px 0 30px;
             border-bottom: 1px solid var(--border);
-        }
-
-        h4 {
-            font-size: 1rem;
-            color: #475569;
-            margin-top: 20px;
-        }
-
-        .meta {
-            background: var(--bg-light);
-            padding: 15px 20px;
-            border-radius: 8px;
             margin-bottom: 30px;
-            font-size: 0.9rem;
-            color: var(--neutral);
+        }
+        .header h1 { font-size: 1.5rem; font-weight: 600; }
+        .header-meta { font-size: 0.8rem; color: var(--text-muted); margin-top: 5px; }
+
+        .header-right { display: flex; align-items: center; gap: 20px; }
+
+        .score-box {
+            text-align: center;
+        }
+        .score-value { font-size: 2.5rem; font-weight: 700; color: var(--text); }
+        .score-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; }
+
+        .severity-bar {
+            display: flex;
+            gap: 15px;
+            font-size: 0.8rem;
+        }
+        .severity-item { display: flex; align-items: center; gap: 5px; }
+        .severity-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        .severity-dot.critical { background: var(--critical); }
+        .severity-dot.important { background: var(--important); }
+        .severity-dot.nice { background: var(--nice); }
+
+        /* TOP ISSUES */
+        .top-issues {
+            margin-bottom: 30px;
+        }
+        .top-issues h2 {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 15px;
+        }
+        .issues-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .issue-item {
+            display: grid;
+            grid-template-columns: 30px 1fr auto;
+            gap: 15px;
+            align-items: start;
+            padding: 15px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--critical);
+            border-radius: var(--radius);
+        }
+        .issue-rank {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--critical);
+        }
+        .issue-content { flex: 1; }
+        .issue-problem { font-weight: 600; font-size: 0.9rem; margin-bottom: 5px; }
+        .issue-impact { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px; }
+        .issue-fix {
+            font-size: 0.75rem;
+            padding: 6px 10px;
+            background: var(--bg-muted);
+            border-radius: 4px;
+            color: var(--text);
+        }
+        .issue-slides {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            white-space: nowrap;
         }
 
-        table {
+        /* TABS */
+        .tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+        }
+        .tab {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 8px 16px;
+            cursor: pointer;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+        .tab:hover { background: var(--bg-hover); color: var(--text); }
+        .tab.active { background: var(--bg-muted); color: var(--text); border: 1px solid var(--border); }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* SLIDES TABLE */
+        .slides-table {
             width: 100%;
             border-collapse: collapse;
-            margin: 15px 0;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
         }
-
-        th, td {
-            padding: 10px 12px;
+        .slides-table th {
             text-align: left;
-            border: 1px solid var(--border);
+            padding: 12px 15px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border);
+            font-weight: 500;
         }
-
-        th {
-            background: #f1f5f9;
-            font-weight: 600;
+        .slides-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
         }
-
-        tr:nth-child(even) {
-            background: #fafafa;
+        .slides-table tr:hover {
+            background: var(--bg-card);
         }
+        .slides-table tr { cursor: pointer; }
 
-        .verdict {
-            display: inline-block;
-            padding: 4px 12px;
-            border-radius: 20px;
+        .slide-num {
+            width: 30px;
+            height: 30px;
+            background: var(--bg-muted);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-weight: 600;
             font-size: 0.85rem;
         }
-
-        .verdict-critical { background: #fef2f2; color: var(--critical); }
-        .verdict-warning { background: #fffbeb; color: var(--important); }
-        .verdict-good { background: #f0fdf4; color: var(--good); }
-        .verdict-neutral { background: #f8fafc; color: var(--neutral); }
-
-        .priority-critical {
-            background: var(--critical);
-            color: white;
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-weight: 600;
+        .slide-title-cell { font-weight: 500; }
+        .slide-page { font-size: 0.75rem; color: var(--text-muted); }
+        .slide-score-cell { font-weight: 700; font-size: 1.1rem; }
+        .slide-problem {
             font-size: 0.8rem;
+            color: var(--text-muted);
+            max-width: 300px;
         }
-        .priority-important {
-            background: var(--important);
-            color: white;
+
+        .mini-badges { display: flex; gap: 5px; }
+        .mini-badge {
             padding: 2px 8px;
-            border-radius: 4px;
+            border-radius: 10px;
+            font-size: 0.65rem;
             font-weight: 600;
-            font-size: 0.8rem;
         }
-        .priority-nice {
-            background: var(--nice-to-have);
-            color: #1e293b;
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-weight: 600;
-            font-size: 0.8rem;
-        }
+        .mini-badge.critical { background: var(--critical-bg); color: var(--critical); }
+        .mini-badge.important { background: var(--important-bg); color: var(--important); }
+        .mini-badge.good { background: var(--good-bg); color: var(--good); }
 
-        .callout {
-            padding: 15px 20px;
-            border-radius: 8px;
-            margin: 15px 0;
-        }
-
-        .callout-rule {
-            background: #eff6ff;
-            border-left: 4px solid #3b82f6;
-        }
-
-        .callout-problem {
-            background: #fef2f2;
-            border-left: 4px solid var(--critical);
-        }
-
-        .callout-question {
-            background: #fffbeb;
-            border-left: 4px solid var(--important);
-        }
-
-        .callout-good {
-            background: #f0fdf4;
-            border-left: 4px solid var(--good);
-        }
-
-        .slide-card {
-            background: white;
+        /* SLIDE DETAIL PANEL */
+        .slide-detail {
+            display: none;
+            background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: 12px;
+            border-radius: var(--radius);
+            margin: 10px 0 20px;
             padding: 25px;
-            margin: 25px 0;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
         }
+        .slide-detail.open { display: block; }
 
-        .slide-header {
+        .detail-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
             padding-bottom: 15px;
-            border-bottom: 2px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .detail-title { font-size: 1.1rem; font-weight: 600; }
+        .detail-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1.2rem;
         }
 
-        .slide-title {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: #1e293b;
-        }
-
-        .slide-page {
-            font-size: 0.9rem;
-            color: var(--neutral);
-            background: var(--bg-light);
-            padding: 4px 12px;
-            border-radius: 20px;
-        }
-
-        .wireframe {
-            background: #1e293b;
-            color: #94a3b8;
-            padding: 20px;
-            border-radius: 8px;
-            font-family: 'Monaco', 'Consolas', monospace;
-            font-size: 0.75rem;
-            overflow-x: auto;
-            white-space: pre;
-            line-height: 1.4;
-        }
-
-        .summary-box {
-            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
-            color: white;
-            padding: 25px;
-            border-radius: 12px;
-            margin: 30px 0;
-        }
-
-        .summary-box h3 {
-            color: white;
-            border-bottom: 1px solid rgba(255,255,255,0.3);
-            margin-top: 0;
-        }
-
-        .score-grid {
+        /* DETAIL SECTIONS */
+        .detail-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 15px;
-            margin: 20px 0;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
         }
 
-        .score-item {
-            background: white;
-            padding: 15px;
-            border-radius: 8px;
-            text-align: center;
+        .detail-section {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+        }
+        .detail-section h3 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            letter-spacing: 0.05em;
         }
 
-        .score-value {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #1e40af;
+        /* DIMENSIONS COMPACT */
+        .dimensions-compact {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
         }
-
-        .score-label {
+        .dim-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            background: var(--bg-card);
+            border-radius: 4px;
             font-size: 0.8rem;
-            color: var(--neutral);
+        }
+        .dim-name { color: var(--text-muted); }
+        .dim-verdict {
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        .dim-verdict.critical { background: var(--critical-bg); color: var(--critical); }
+        .dim-verdict.warning { background: var(--important-bg); color: var(--important); }
+        .dim-verdict.good { background: var(--good-bg); color: var(--good); }
+
+        /* PRIORITIES LIST */
+        .priorities-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .priority-row {
+            display: flex;
+            gap: 10px;
+            align-items: start;
+            font-size: 0.8rem;
+        }
+        .priority-tag {
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+        .priority-tag.critical { background: var(--critical); color: white; }
+        .priority-tag.important { background: var(--important); color: black; }
+        .priority-tag.nice { background: var(--nice); color: black; }
+        .priority-text { color: var(--text-muted); }
+        .priority-text strong { color: var(--text); }
+
+        /* OUT OF THE BOX */
+        .ideas-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .idea-item {
+            padding: 12px;
+            background: var(--bg-card);
+            border-radius: 6px;
+            border-left: 2px solid var(--important);
+        }
+        .idea-title {
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            color: var(--important);
+        }
+        .idea-detail {
+            font-size: 0.8rem;
+            color: var(--text-muted);
         }
 
+        /* REDESIGN */
+        .redesign-section {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid var(--border);
+        }
+        .redesign-section h3 {
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .redesign-section h3::before {
+            content: "✨";
+        }
+        .redesign-wireframe {
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 0.65rem;
+            white-space: pre;
+            overflow-x: auto;
+            padding: 20px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--text-muted);
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+
+        .changes-table {
+            width: 100%;
+            font-size: 0.8rem;
+            border-collapse: collapse;
+        }
+        .changes-table th {
+            text-align: left;
+            padding: 8px 12px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border);
+        }
+        .changes-table td {
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--border);
+        }
+        .changes-table .before { color: var(--critical); text-decoration: line-through; opacity: 0.7; }
+        .changes-table .after { color: var(--good); }
+        .changes-table .why { color: var(--text-muted); font-style: italic; }
+
+        /* EVIDENCE TABLE */
+        .evidence-table {
+            width: 100%;
+            font-size: 0.8rem;
+            border-collapse: collapse;
+        }
+        .evidence-table th, .evidence-table td {
+            padding: 8px 10px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        .evidence-table th { color: var(--text-muted); font-weight: 500; }
         .check { color: var(--good); }
         .cross { color: var(--critical); }
         .warn { color: var(--important); }
 
-        .toc {
-            background: var(--bg-light);
-            padding: 20px 25px;
-            border-radius: 8px;
-            margin-bottom: 30px;
+        /* FIL ROUGE TAB */
+        .section-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        .section-card h3 {
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
         }
 
-        .toc ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
+        /* CALLOUT */
+        .callout {
+            padding: 15px;
+            border-radius: var(--radius);
+            margin: 10px 0;
+            font-size: 0.85rem;
         }
+        .callout-good { background: var(--good-bg); border-left: 3px solid var(--good); }
+        .callout-warning { background: var(--important-bg); border-left: 3px solid var(--important); }
 
-        .toc li {
-            padding: 5px 0;
+        /* SOURCES */
+        .source-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background: var(--bg);
+            border-radius: 6px;
+            margin-bottom: 8px;
         }
+        .source-name { font-weight: 500; font-size: 0.85rem; }
+        .source-content { font-size: 0.75rem; color: var(--text-muted); margin-top: 3px; }
+        .source-status { font-size: 0.7rem; padding: 3px 8px; border-radius: 4px; }
+        .status-unused { background: var(--critical-bg); color: var(--critical); }
 
-        .toc a {
-            color: #1e40af;
-            text-decoration: none;
-        }
-
-        .toc a:hover {
-            text-decoration: underline;
-        }
-
-        @media print {
-            body { padding: 20px; }
-            .slide-card { break-inside: avoid; }
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .detail-grid { grid-template-columns: 1fr; }
+            .dimensions-compact { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
-<h1>Review Section Marche — Projet Audrex</h1>
+<div id="app"></div>
 
-<div class="meta">
-    <strong>Date de review :</strong> 12 janvier 2026 &nbsp;|&nbsp;
-    <strong>Reviewer :</strong> [A completer] &nbsp;|&nbsp;
-    <strong>Slides analysees :</strong> 5 (pages 19-23 du deck)
-</div>
+<script>
+// ============ DATA INJECTION POINT ============
+const DATA = {
+  "meta": {
+    "project": "Projet Audrex",
+    "section": "Section Marché",
+    "date": "12 janvier 2026",
+    "pages": "19-23",
+    "reviewer": "À compléter"
+  },
 
-<div class="toc">
-    <strong>Sommaire</strong>
-    <ul>
-        <li><a href="#overview">1. Vue d'ensemble de la section</a></li>
-        <li><a href="#slides">2. Analyse slide par slide</a></li>
-        <li><a href="#filrouge">3. Analyse du fil rouge</a></li>
-        <li><a href="#synthese">4. Synthese globale</a></li>
-        <li><a href="#sources">5. Sources non exploitees</a></li>
-    </ul>
-</div>
+  "topIssues": [
+    {
+      "rank": 1,
+      "problem": "'Demande inélastique/captive' — claim central non prouvé",
+      "impact": "Un IC va challenger : 'Vous avez des données de churn ?' Sans preuve, l'argument de valorisation s'effondre.",
+      "slides": [1, 3],
+      "fix": "Ajouter donnée empirique : taux de rétention, durée moyenne relation client, % clients >5 ans"
+    },
+    {
+      "rank": 2,
+      "problem": "Aucune taille de marché en € (TAM)",
+      "impact": "Question #1 de tout investisseur. Sans TAM, impossible de dimensionner l'opportunité.",
+      "slides": [1],
+      "fix": "Ajouter TAM France (~€XX Mds) et TAM AURA (~€XX Mds)"
+    },
+    {
+      "rank": 3,
+      "problem": "Slide Tendances déconnectée d'Audrex",
+      "impact": "Slide générique qui pourrait être dans n'importe quel deck EC. Zéro valeur ajoutée pour la thèse.",
+      "slides": [5],
+      "fix": "Transformer en 'Tendances & Réponse Audrex' avec positionnement sur chaque tendance"
+    },
+    {
+      "rank": 4,
+      "problem": "Concurrence sans données quantitatives",
+      "impact": "On voit les acteurs mais pas leur taille. Impossible de positionner Audrex.",
+      "slides": [4],
+      "fix": "Ajouter CA/effectifs des top 5 concurrents + part de marché estimée Audrex"
+    },
+    {
+      "rank": 5,
+      "problem": "Transitions inter-slides absentes",
+      "impact": "Le fil rouge est implicite. Le lecteur doit reconstruire la logique lui-même.",
+      "slides": [1, 2, 3, 4, 5],
+      "fix": "Ajouter une phrase de transition en bas de chaque slide"
+    }
+  ],
 
-<!-- ==================== SECTION 1 ==================== -->
-<h2 id="overview">1. Vue d'ensemble de la section</h2>
+  "overview": {
+    "score": 6,
+    "verdict": "Section fonctionnelle mais plusieurs améliorations nécessaires avant IC",
+    "critical": 5,
+    "important": 8,
+    "nice": 3
+  },
 
-<h4>Objectif de la section</h4>
-<p>Repondre a la question investisseur : <strong>"Le marche de l'expertise comptable en France, et particulierement en AURA, est-il attractif pour un investissement ?"</strong></p>
+  "slides": [
+    {
+      "title": "Aperçu de la France",
+      "page": 19,
+      "score": 5,
+      "keyProblem": "Claims non prouvés + pas de TAM",
+      "dimensions": {
+        "message": {
+          "name": "Message clé",
+          "verdict": "warning",
+          "verdictText": "Problématique",
+          "content": "Le titre essaie de dire deux choses : croissance 38,3% + demande inélastique. C'est trop. Un titre = un message. 38,3% depuis 2018 = CAGR ~5,5%. Pourquoi ne pas le dire directement ? 'Demande inélastique' et 'clientèle fidèle' = même concept, redondant."
+        },
+        "evidence": {
+          "name": "Evidence",
+          "verdict": "critical",
+          "verdictText": "Insuffisant",
+          "content": "Le claim central ('demande inélastique') n'est pas prouvé. Un IC va demander : 'Quel est le taux de churn ? Quelle est la durée moyenne d'une relation client ?'",
+          "evidence": [
+            { "claim": "Croissance 38,3%", "proof": "Graphique indice base 100", "status": "check" },
+            { "claim": "22 194 experts-comptables", "proof": "Chiffre sourcé (Ordre EC)", "status": "check" },
+            { "claim": "20 362 sociétés", "proof": "Chiffre sourcé", "status": "check" },
+            { "claim": "Demande inélastique", "proof": "Mention cadre réglementaire", "status": "cross" },
+            { "claim": "Clientèle fidèle", "proof": "Aucune donnée", "status": "cross" },
+            { "claim": "TPE/PME = levier principal", "proof": "Affirmé sans %", "status": "warn" }
+          ]
+        },
+        "defendability": {
+          "name": "Défendabilité",
+          "verdict": "warning",
+          "verdictText": "Fragile",
+          "content": "Sources citées (Ordre EC, Insee) : OK. Chiffres de croissance : vérifiables. Mais 'demande inélastique' et 'faible rotation clientèle' n'ont aucune source empirique. Un acheteur sophistiqué va noter ces claims non prouvés et les utiliser en négociation."
+        },
+        "calibration": {
+          "name": "Calibration",
+          "verdict": "warning",
+          "verdictText": "Léger oversell",
+          "content": "<strong>Oversell :</strong> On affirme des qualités structurelles (inélasticité, fidélité) sans les prouver. 38,3% en headline sonne mieux que 5,5% CAGR — cherry-picking acceptable mais 'marketing'.<br><br><strong>Undersell :</strong> Pas de taille de marché en € (TAM), pas de comparaison vs PIB."
+        },
+        "visual": {
+          "name": "Clarté visuelle",
+          "verdict": "warning",
+          "verdictText": "Dense",
+          "content": "La carte domine visuellement mais ce n'est pas le message principal. Si le message = croissance, le graphique devrait dominer. Bullets denses, police petite. Le 'Focus régions' utile mais ajoute de la charge cognitive."
+        },
+        "sowhat": {
+          "name": "So what investisseur",
+          "verdict": "critical",
+          "verdictText": "Implicite",
+          "content": "L'investisseur doit déduire seul : croissance + fragmentation + stickiness = opportunité. Ce n'est pas dit. Il manque une phrase de conclusion qui fait le lien explicite."
+        },
+        "conception": {
+          "name": "Conception / Angle",
+          "verdict": "warning",
+          "verdictText": "À challenger",
+          "content": "La slide répond-elle à 'Le marché est-il attractif ?' Partiellement. <strong>Ce qui manque :</strong> Taille du marché en € (TAM), croissance vs PIB (benchmark), structure de concentration (top 10 = ?%), données de rétention client."
+        },
+        "benchmark": {
+          "name": "Benchmark",
+          "verdict": "critical",
+          "verdictText": "Absent",
+          "content": "Le 38,3% flotte dans le vide. C'est bien ou pas ? Par rapport à quoi ? Aucune comparaison vs PIB, vs autres secteurs services, vs autres pays européens."
+        },
+        "momentum": {
+          "name": "Temporalité",
+          "verdict": "warning",
+          "verdictText": "Non commenté",
+          "content": "2023→2024 semble plus fort (~7% vs ~5,5% moyen). Si la croissance accélère, c'est un point fort non exploité. Le graphique montre la tendance mais on ne la commente pas."
+        },
+        "thesis": {
+          "name": "Lien thèse",
+          "verdict": "critical",
+          "verdictText": "Absent",
+          "content": "Pas de transition vers 'et donc AURA est intéressante' ou 'et donc Audrex est bien positionné'. La slide flotte sans connexion explicite avec la suite."
+        }
+      },
+      "priorities": [
+        { "level": "critical", "issue": "'Demande inélastique' non prouvé", "action": "Ajouter donnée de rétention/churn (ex: 95% clients >5 ans)" },
+        { "level": "critical", "issue": "Pas de taille de marché en €", "action": "Ajouter TAM France (€XX Mds)" },
+        { "level": "important", "issue": "Titre à deux messages", "action": "Choisir un seul angle (croissance OU stickiness)" },
+        { "level": "important", "issue": "Aucun benchmark", "action": "Comparer croissance vs PIB France (+2,1%)" },
+        { "level": "important", "issue": "So what implicite", "action": "Ajouter phrase conclusion : 'Contexte favorable à la consolidation'" },
+        { "level": "nice", "issue": "Hiérarchie visuelle", "action": "Graphique croissance plus proéminent si c'est le message" }
+      ],
+      "outOfTheBox": [
+        {
+          "idea": "Angle alternatif : 'Marché de la consolidation'",
+          "detail": "Au lieu de présenter le marché EC, présenter le marché de la CONSOLIDATION EC. Chiffres : 10 transactions PE en 2020 → 192 en 2024 (Clearwater). Message : 'Un marché en pleine consolidation où les acquéreurs se multiplient'."
+        },
+        {
+          "idea": "Ajouter les multiples de transaction",
+          "detail": "Clearwater donne 8-10x EV/EBITDA pour France/Germany. Ça répond immédiatement à 'Combien ça se paye ?' et positionne le marché comme attractif pour le PE."
+        },
+        {
+          "idea": "Comparer avec UK/Germany",
+          "detail": "Le marché français est moins consolidé que UK. Opportunité de rattrapage. Source : Clearwater country breakdown."
+        }
+      ],
+      "redesign": "┌─────────────────────────────────────────────────────────────────────────────┐\n│  Aperçu du marché français de l'expertise comptable                         │\n│  UN MARCHÉ DE €XX MDS, +5,5%/AN, STRUCTURELLEMENT RÉSILIENT                │\n├─────────────────────────────────────────────────────────────────────────────┤\n│                                                                             │\n│  ┌─────────────────────────────┐    ┌─────────────────────────────────────┐ │\n│  │  TAILLE & CROISSANCE        │    │  POURQUOI LA DEMANDE EST CAPTIVE    │ │\n│  │                             │    │                                     │ │\n│  │  €XX Mds                    │    │  ┌─────┐                            │ │\n│  │  Taille du marché 2024      │    │  │ 95% │ des clients restent        │ │\n│  │                             │    │  └─────┘ >5 ans avec leur EC        │ │\n│  │  [GRAPHIQUE CROISSANCE]     │    │         (source: étude Ordre EC)    │ │\n│  │   +5,5% CAGR 2018-24        │    │                                     │ │\n│  │   (vs +2,1% PIB France)     │    │  • Obligation légale (PCG)          │ │\n│  │                             │    │  • Coût de switching élevé          │ │\n│  │  Accélération récente :     │    │  • Relation de confiance            │ │\n│  │  +7% en 2023-24             │    │                                     │ │\n│  └─────────────────────────────┘    └─────────────────────────────────────┘ │\n│                                                                             │\n│  ┌─────────────────────────────────────────────────────────────────────────┐│\n│  │  FRAGMENTATION = OPPORTUNITÉ DE CONSOLIDATION                           ││\n│  │                                                                         ││\n│  │  Top 10 = X% du marché │ ~20 000 cabinets fragmentés                   ││\n│  │  ████░░░░░░░░░░░░░░░░░│░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ ││\n│  │                                                                         ││\n│  │  Multiples : 8-10x EV/EBITDA (source: Clearwater 2024)                  ││\n│  └─────────────────────────────────────────────────────────────────────────┘│\n│                                                                             │\n│  → La région AURA représente X% de ce marché...                            │\n└─────────────────────────────────────────────────────────────────────────────┘",
+      "redesignChanges": [
+        { "element": "Titre", "before": "2 messages", "after": "1 message + TAM", "why": "Clarté" },
+        { "element": "Taille marché", "before": "Absente", "after": "€XX Mds en grand", "why": "Question #1 investisseur" },
+        { "element": "Croissance", "before": "38,3% sur 6 ans", "after": "5,5% CAGR + accélération", "why": "Benchmark + momentum" },
+        { "element": "Demande captive", "before": "Affirmé", "after": "Chiffre 95% + 3 raisons", "why": "Prouvé" },
+        { "element": "Carte France", "before": "Grande, centrale", "after": "Supprimée", "why": "Pas le message" },
+        { "element": "Multiples", "before": "Absent", "after": "8-10x EV/EBITDA", "why": "Contexte valorisation" },
+        { "element": "Transition", "before": "Absente", "after": "Phrase vers AURA", "why": "Fil rouge" }
+      ]
+    },
+    {
+      "title": "Aperçu région AURA (1/2)",
+      "page": 20,
+      "score": 7,
+      "keyProblem": "Pas de lien explicite avec l'EC",
+      "dimensions": {
+        "message": {
+          "name": "Message clé",
+          "verdict": "good",
+          "verdictText": "Clair",
+          "content": "'AURA = 2ème région économique française, tissu industriel solide' — Un message unique, compréhensible. Bien."
+        },
+        "evidence": {
+          "name": "Evidence",
+          "verdict": "good",
+          "verdictText": "Bon",
+          "content": "Les données sont solides et sourcées (Manageo, Insee).",
+          "evidence": [
+            { "claim": "2ème région économique", "proof": "Graphique nombre d'entreprises", "status": "check" },
+            { "claim": "1,6M d'entreprises en AURA", "proof": "Chiffre sourcé", "status": "check" },
+            { "claim": "95% TPE/PME", "proof": "Chiffre sourcé", "status": "check" },
+            { "claim": "CAGR 3,2% PIB/hab", "proof": "Graphique évolution", "status": "check" },
+            { "claim": "Tissu industriel dense", "proof": "Affirmé sans donnée", "status": "warn" }
+          ]
+        },
+        "defendability": {
+          "name": "Défendabilité",
+          "verdict": "good",
+          "verdictText": "Bon",
+          "content": "Sources citées (Manageo, Insee). Chiffres vérifiables. Pas de claims non prouvés majeurs."
+        },
+        "calibration": {
+          "name": "Calibration",
+          "verdict": "good",
+          "verdictText": "Bien calibré",
+          "content": "Pas d'oversell. Les chiffres parlent d'eux-mêmes. Présentation factuelle."
+        },
+        "visual": {
+          "name": "Clarté visuelle",
+          "verdict": "good",
+          "verdictText": "Bon",
+          "content": "Deux graphiques clairs, bullets bien structurés, hiérarchie correcte."
+        },
+        "sowhat": {
+          "name": "So what investisseur",
+          "verdict": "warning",
+          "verdictText": "Partiel",
+          "content": "L'investisseur comprend qu'AURA est importante. Mais le lien avec 'donc c'est bien pour l'expertise comptable' n'est pas explicite. On parle d'économie générale, pas encore d'EC."
+        },
+        "benchmark": {
+          "name": "Benchmark",
+          "verdict": "good",
+          "verdictText": "Présent",
+          "content": "AURA vs autres régions = bon benchmark. On voit clairement le positionnement relatif."
+        },
+        "momentum": {
+          "name": "Temporalité",
+          "verdict": "good",
+          "verdictText": "Présent",
+          "content": "CAGR 3,2% sur 2018-2023 montre la tendance de croissance économique régionale."
+        },
+        "thesis": {
+          "name": "Lien thèse",
+          "verdict": "warning",
+          "verdictText": "Implicite",
+          "content": "On comprend qu'AURA est dynamique, mais le lien avec Audrex n'est pas fait. Slide de contexte sans pont vers l'entreprise."
+        }
+      },
+      "priorities": [
+        { "level": "important", "issue": "So what implicite", "action": "Ajouter '→ Fort vivier de clients TPE/PME pour les EC'" },
+        { "level": "nice", "issue": "Lien avec EC", "action": "Mentionner pourquoi tissu PME = bon pour expertise comptable" }
+      ],
+      "outOfTheBox": [
+        {
+          "idea": "Fusionner avec slide suivante",
+          "detail": "Deux slides AURA = peut-être une de trop. L'économie générale pourrait être condensée en 1/3 de slide, laissant plus de place au marché EC spécifique."
+        },
+        {
+          "idea": "Ajouter le TAM AURA",
+          "detail": "Si on a dit €XX Mds pour la France (slide 1), dire ici : 'AURA = €X Mds, soit X% du marché national'. Cohérence du fil rouge."
+        },
+        {
+          "idea": "Focus sur les pôles économiques clés",
+          "detail": "Lyon, Grenoble, stations alpines. Montrer où est la richesse = où sont les clients EC."
+        }
+      ],
+      "redesign": "┌─────────────────────────────────────────────────────────────────────────────┐\n│  Région AURA : 2ème économie française, fort vivier de clients TPE/PME     │\n├─────────────────────────────────────────────────────────────────────────────┤\n│                                                                             │\n│  ┌──────────────────────────────────────┐  ┌──────────────────────────────┐ │\n│  │  POIDS ÉCONOMIQUE                    │  │  POURQUOI C'EST BON POUR EC  │ │\n│  │                                      │  │                              │ │\n│  │  #2 région française                 │  │  1,6M entreprises            │ │\n│  │  1,6M d'entreprises                  │  │  dont 95% TPE/PME            │ │\n│  │  +3,2% CAGR PIB/hab                  │  │  = Cœur de cible EC          │ │\n│  │                                      │  │                              │ │\n│  │  [Graphique régions]                 │  │  TAM AURA : €X Mds           │ │\n│  │                                      │  │  (X% du marché national)     │ │\n│  └──────────────────────────────────────┘  └──────────────────────────────┘ │\n│                                                                             │\n│  ┌─────────────────────────────────────────────────────────────────────────┐│\n│  │  PÔLES ÉCONOMIQUES CLÉS                                                 ││\n│  │  Lyon (métropole) • Grenoble (tech) • Savoies (tourisme alpin)         ││\n│  │  = Concentration de la demande EC dans ces zones                        ││\n│  └─────────────────────────────────────────────────────────────────────────┘│\n│                                                                             │\n│  → Dans cette région, la demande EC se concentre dans...                   │\n└─────────────────────────────────────────────────────────────────────────────┘",
+      "redesignChanges": [
+        { "element": "Titre", "before": "Générique AURA", "after": "+ 'vivier clients TPE/PME'", "why": "Lien avec EC explicite" },
+        { "element": "TAM AURA", "before": "Absent", "after": "€X Mds (X% national)", "why": "Cohérence avec slide 1" },
+        { "element": "Lien EC", "before": "Implicite", "after": "Encadré 'Pourquoi bon pour EC'", "why": "So what explicite" },
+        { "element": "Pôles", "before": "Non mentionnés", "after": "Lyon/Grenoble/Savoies", "why": "Prépare slide suivante" },
+        { "element": "Transition", "before": "Absente", "after": "Vers demande EC", "why": "Fil rouge" }
+      ]
+    },
+    {
+      "title": "Aperçu région AURA (2/2)",
+      "page": 21,
+      "score": 7,
+      "keyProblem": "Demande 'récurrente' non prouvée",
+      "dimensions": {
+        "message": {
+          "name": "Message clé",
+          "verdict": "good",
+          "verdictText": "Clair",
+          "content": "'Demande EC concentrée dans pôles économiques/touristiques, stable et relationnelle' — Bon message, pertinent pour l'investisseur."
+        },
+        "evidence": {
+          "name": "Evidence",
+          "verdict": "warning",
+          "verdictText": "Partiel",
+          "content": "Bons chiffres sur le marché AURA, mais 'demande récurrente, résiliente' non prouvé quantitativement.",
+          "evidence": [
+            { "claim": "2 494 experts-comptables AURA", "proof": "Chiffre sourcé", "status": "check" },
+            { "claim": "2 604 sociétés EC", "proof": "Chiffre sourcé", "status": "check" },
+            { "claim": "+10% depuis 2018", "proof": "Graphique évolution", "status": "check" },
+            { "claim": "Demande récurrente, résiliente", "proof": "Affirmé sans donnée", "status": "warn" },
+            { "claim": "Cabinets Audrex positionnés", "proof": "Carte visuelle", "status": "check" }
+          ]
+        },
+        "visual": {
+          "name": "Clarté visuelle",
+          "verdict": "warning",
+          "verdictText": "Dense",
+          "content": "La carte est utile et montre bien Audrex. Mais beaucoup d'informations sur une slide. Le graphique d'évolution en bas est un peu écrasé."
+        },
+        "sowhat": {
+          "name": "So what investisseur",
+          "verdict": "good",
+          "verdictText": "Bon",
+          "content": "On commence à voir Audrex sur la carte. L'investisseur comprend le positionnement géographique. C'est la bonne slide : elle fait le pont entre AURA et l'entreprise."
+        },
+        "thesis": {
+          "name": "Lien thèse",
+          "verdict": "good",
+          "verdictText": "Bon",
+          "content": "Audrex apparaît sur la carte avec ses 8 bureaux. Le lien commence à se faire visuellement."
+        }
+      },
+      "priorities": [
+        { "level": "important", "issue": "'Demande récurrente' non prouvé", "action": "Même fix que slide 1 : données de rétention" },
+        { "level": "nice", "issue": "Densité visuelle", "action": "Alléger ou splitter en 2 slides" }
+      ],
+      "outOfTheBox": [
+        {
+          "idea": "Mettre Audrex en évidence sur la carte",
+          "detail": "Les 8 bureaux Audrex devraient être plus visibles (couleur différente, plus gros). C'est le moment où l'investisseur 'voit' l'asset pour la première fois."
+        },
+        {
+          "idea": "Ajouter la couverture géographique",
+          "detail": "Audrex couvre X% de la population AURA, ou X% du PIB régional. Quantifier l'empreinte."
+        },
+        {
+          "idea": "Teaser les zones blanches",
+          "detail": "Montrer les zones où Audrex n'est PAS = opportunités M&A. 'Gap analysis' visuelle."
+        }
+      ],
+      "redesign": "┌─────────────────────────────────────────────────────────────────────────────┐\n│  Le marché EC en AURA : 2 600 cabinets, +10% depuis 2018                   │\n│  AUDREX POSITIONNÉ SUR LES PÔLES ÉCONOMIQUES CLÉS                          │\n├─────────────────────────────────────────────────────────────────────────────┤\n│                                                                             │\n│  ┌────────────────────────────────────────────────────────────────────────┐ │\n│  │                           CARTE AURA                                   │ │\n│  │                                                                        │ │\n│  │      ★ Lyon (siège)                                                    │ │\n│  │      ● Bureaux Audrex (8)         ○ Zones non couvertes               │ │\n│  │      ■ Concurrents principaux         (opportunités M&A)              │ │\n│  │                                                                        │ │\n│  │   Couverture Audrex : X% du PIB régional                              │ │\n│  └────────────────────────────────────────────────────────────────────────┘ │\n│                                                                             │\n│  ┌──────────────────────────────┐  ┌────────────────────────────────────┐  │\n│  │  MARCHÉ EC AURA              │  │  CARACTÉRISTIQUES DEMANDE          │  │\n│  │  2 494 EC • 2 604 sociétés   │  │  • Récurrente (X% rétention)       │  │\n│  │  +10% depuis 2018            │  │  • Relationnelle (durée moy: X ans)│  │\n│  │  TAM : €X Mds                │  │  • Concentrée (3 pôles = X%)       │  │\n│  └──────────────────────────────┘  └────────────────────────────────────┘  │\n│                                                                             │\n│  → Face à cette demande, voici le paysage concurrentiel...                 │\n└─────────────────────────────────────────────────────────────────────────────┘",
+      "redesignChanges": [
+        { "element": "Carte", "before": "Audrex peu visible", "after": "Audrex en évidence + zones blanches", "why": "Focus sur l'asset" },
+        { "element": "Couverture", "before": "Non quantifiée", "after": "X% PIB régional", "why": "Dimensionner l'empreinte" },
+        { "element": "Demande récurrente", "before": "Affirmé", "after": "X% rétention, durée moy", "why": "Prouvé" },
+        { "element": "Opportunités M&A", "before": "Absent", "after": "Zones non couvertes visibles", "why": "Thèse croissance externe" },
+        { "element": "Transition", "before": "Absente", "after": "Vers concurrence", "why": "Fil rouge" }
+      ]
+    },
+    {
+      "title": "Concurrence Savoie / Haute-Savoie",
+      "page": 22,
+      "score": 6,
+      "keyProblem": "Pas de données quantitatives concurrents",
+      "dimensions": {
+        "message": {
+          "name": "Message clé",
+          "verdict": "good",
+          "verdictText": "Clair",
+          "content": "'Audrex bien implanté stratégiquement face aux concurrents régionaux' — Message clair et pertinent."
+        },
+        "evidence": {
+          "name": "Evidence",
+          "verdict": "warning",
+          "verdictText": "Qualitatif",
+          "content": "Le mapping est correct mais il n'y a pas de données quantitatives sur les concurrents (CA, nombre de clients, parts de marché). Impossible de vraiment comparer.",
+          "evidence": [
+            { "claim": "Marché fragmenté", "proof": "Mapping visuel", "status": "check" },
+            { "claim": "Typologie d'acteurs", "proof": "Liste catégorisée", "status": "check" },
+            { "claim": "Audrex = 8 bureaux", "proof": "Mentionné", "status": "check" },
+            { "claim": "Concurrents directs identifiés", "proof": "Encadré vert", "status": "check" },
+            { "claim": "Position relative Audrex", "proof": "Aucune donnée CA/PDM", "status": "cross" },
+            { "claim": "Avantage concurrentiel Audrex", "proof": "Non explicité", "status": "cross" }
+          ]
+        },
+        "sowhat": {
+          "name": "So what investisseur",
+          "verdict": "warning",
+          "verdictText": "Partiel",
+          "content": "L'investisseur voit le paysage concurrentiel mais pas : la part de marché d'Audrex, ce qui différencie Audrex des concurrents, pourquoi Audrex peut gagner. Question anticipée : 'OK je vois les concurrents, mais pourquoi Audrex va gagner ?'"
+        },
+        "conception": {
+          "name": "Conception / Angle",
+          "verdict": "warning",
+          "verdictText": "Incomplet",
+          "content": "<strong>Ce qui manque :</strong> Données quantitatives sur les concurrents (CA, effectifs), part de marché estimée d'Audrex, avantages concurrentiels d'Audrex, dynamique M&A récente dans la zone."
+        },
+        "momentum": {
+          "name": "Temporalité",
+          "verdict": "critical",
+          "verdictText": "Absent",
+          "content": "Pas d'évolution du paysage concurrentiel. Y a-t-il eu des acquisitions récentes ? Des consolidations ? Le rapport Auraïa liste plusieurs transactions (Implid/EMZ notamment en AURA) qui ne sont pas mentionnées."
+        }
+      },
+      "priorities": [
+        { "level": "important", "issue": "Pas de données quantitatives", "action": "Ajouter CA/effectifs des principaux concurrents" },
+        { "level": "important", "issue": "Pas de différenciation Audrex", "action": "Expliquer pourquoi Audrex peut gagner (spécialisation tourisme alpin ?)" },
+        { "level": "important", "issue": "Pas de momentum M&A", "action": "Mentionner transactions récentes (Implid/EMZ, etc.)" }
+      ],
+      "outOfTheBox": [
+        {
+          "idea": "Transformer en 'Competitive positioning'",
+          "detail": "Au lieu de juste lister les concurrents, positionner Audrex sur une matrice 2x2 (ex: Taille vs Spécialisation, ou CA vs Croissance). Montre visuellement pourquoi Audrex est intéressant."
+        },
+        {
+          "idea": "Ajouter le contexte M&A régional",
+          "detail": "Implid racheté par EMZ en AURA. Montrer que les PE s'intéressent à la région = validation externe de l'opportunité."
+        },
+        {
+          "idea": "Identifier les cibles M&A potentielles",
+          "detail": "Parmi les concurrents listés, lesquels pourraient être des cibles pour Audrex ? Encadrer en pointillés les 'acquisition targets'. Montre la thèse de croissance externe."
+        },
+        {
+          "idea": "Spécialisation tourisme alpin comme moat",
+          "detail": "Si Audrex a une expertise spécifique (stations de ski, hôtellerie de montagne), c'est un avantage concurrentiel défendable. Le mettre en avant."
+        }
+      ],
+      "redesign": "┌─────────────────────────────────────────────────────────────────────────────┐\n│  Paysage concurrentiel : marché fragmenté, Audrex bien positionné          │\n├─────────────────────────────────────────────────────────────────────────────┤\n│                                                                             │\n│  ┌─────────────────────────────────────────────────────────────────────────┐│\n│  │  POSITIONNEMENT CONCURRENTIEL (Savoie / Haute-Savoie)                   ││\n│  │                                                                         ││\n│  │         CA (€M)                                                         ││\n│  │           ▲                                                             ││\n│  │       15+ │         ○ Implid (racheté EMZ)                              ││\n│  │           │                                                             ││\n│  │       10  │    ★ AUDREX          ○ Groupe Y                             ││\n│  │           │                                                             ││\n│  │        5  │  ┈┈○┈┈    ○           ○                                     ││\n│  │           │  Cible?  Cabinet A   Cabinet B                              ││\n│  │           └──────────────────────────────────────▶ Nb bureaux           ││\n│  │               2      4      6      8     10                             ││\n│  └─────────────────────────────────────────────────────────────────────────┘│\n│                                                                             │\n│  ┌──────────────────────────────┐  ┌────────────────────────────────────┐  │\n│  │  AVANTAGES AUDREX            │  │  DYNAMIQUE M&A RÉGIONALE           │  │\n│  │                              │  │                                    │  │\n│  │  • 8 bureaux (maillage)      │  │  • Implid → EMZ (2023)             │  │\n│  │  • Spécialisation tourisme   │  │  • [Autre transaction]             │  │\n│  │    alpin (stations, hôtels)  │  │                                    │  │\n│  │  • X% PDM Savoies            │  │  = Les PE s'intéressent à la zone  │  │\n│  └──────────────────────────────┘  └────────────────────────────────────┘  │\n│                                                                             │\n│  → Ce marché évolue sous l'effet de tendances structurelles...             │\n└─────────────────────────────────────────────────────────────────────────────┘",
+      "redesignChanges": [
+        { "element": "Format", "before": "Liste de concurrents", "after": "Matrice positionnement", "why": "Visualise avantage Audrex" },
+        { "element": "Données concurrents", "before": "Noms uniquement", "after": "CA + taille", "why": "Comparaison quantitative" },
+        { "element": "Avantages Audrex", "before": "Implicite", "after": "Encadré dédié", "why": "Répond à 'pourquoi Audrex gagne'" },
+        { "element": "M&A régional", "before": "Absent", "after": "Transactions récentes", "why": "Validation PE" },
+        { "element": "Cibles potentielles", "before": "Absent", "after": "Identifiées en pointillés", "why": "Thèse croissance externe" },
+        { "element": "Transition", "before": "Absente", "after": "Vers tendances", "why": "Fil rouge" }
+      ]
+    },
+    {
+      "title": "Tendances clés",
+      "page": 23,
+      "score": 5,
+      "keyProblem": "Déconnecté d'Audrex, pas de données",
+      "dimensions": {
+        "message": {
+          "name": "Message clé",
+          "verdict": "good",
+          "verdictText": "Clair",
+          "content": "'Les évolutions structurelles génèrent des opportunités liées au digital' — 5 tendances identifiées : Digitalisation, Recrutement, Pluridisciplinarité, ESG, Succession."
+        },
+        "evidence": {
+          "name": "Evidence",
+          "verdict": "warning",
+          "verdictText": "Faible",
+          "content": "Toutes les tendances sont affirmées sans données quantitatives. C'est du 'tout le monde le sait' mais ça ne prouve rien. Manque : % cabinets avec IA, taux de turnover, âge moyen EC, % CA services adjacents.",
+          "evidence": [
+            { "claim": "Digitalisation/IA", "proof": "Argumentaire qualitatif", "status": "warn" },
+            { "claim": "Pénurie de talents", "proof": "Affirmé sans chiffres", "status": "warn" },
+            { "claim": "Pluridisciplinarité", "proof": "Affirmé sans chiffres", "status": "warn" },
+            { "claim": "ESG/Reporting", "proof": "Affirmé sans chiffres", "status": "warn" },
+            { "claim": "Problème succession", "proof": "Affirmé sans chiffres", "status": "warn" }
+          ]
+        },
+        "defendability": {
+          "name": "Défendabilité",
+          "verdict": "warning",
+          "verdictText": "Faible",
+          "content": "Un investisseur sceptique peut dire : 'OK, ce sont des tendances générales, mais avez-vous des chiffres ?' Le rapport Clearwater a des données précises (staff churn 10-20%, etc.) qui ne sont pas utilisées."
+        },
+        "sowhat": {
+          "name": "So what investisseur",
+          "verdict": "critical",
+          "verdictText": "Absent",
+          "content": "Les tendances sont listées mais pas connectées à Audrex. L'investisseur se demande : 'OK et alors ? Audrex fait quoi face à ça ?' La slide flotte sans utilité pour la thèse d'investissement."
+        },
+        "thesis": {
+          "name": "Lien thèse",
+          "verdict": "critical",
+          "verdictText": "Absent",
+          "content": "Aucune connexion avec Audrex. C'est une slide de contexte générique qui pourrait être dans n'importe quel deck EC. Manque : comment Audrex répond à chaque tendance."
+        }
+      },
+      "priorities": [
+        { "level": "critical", "issue": "Aucun lien avec Audrex", "action": "Ajouter colonne 'Réponse Audrex' pour chaque tendance" },
+        { "level": "important", "issue": "Tendances sans données", "action": "Ajouter au moins 1 chiffre par tendance (Clearwater, H2A)" },
+        { "level": "important", "issue": "So what absent", "action": "Conclure par '→ Audrex bien positionné car...'" }
+      ],
+      "outOfTheBox": [
+        {
+          "idea": "Transformer en 'Thèse d'investissement'",
+          "detail": "Cette slide devrait être le CLIMAX de la section marché. Au lieu de tendances génériques, montrer comment chaque tendance BÉNÉFICIE à Audrex. C'est la slide qui dit 'et donc Audrex est bien positionné'."
+        },
+        {
+          "idea": "Format tableau avec scoring",
+          "detail": "Tendance | Enjeu secteur | Position Audrex (●●●○○) | Opportunité. Permet de voir d'un coup d'œil où Audrex est fort/faible."
+        },
+        {
+          "idea": "Ajouter les chiffres Clearwater",
+          "detail": "Staff churn 10-20%, EBITDA margin 15-25%, organic growth 3-8%. Ces benchmarks donnent du poids aux tendances."
+        },
+        {
+          "idea": "Identifier le 'right to win'",
+          "detail": "Parmi ces 5 tendances, sur laquelle Audrex a-t-il un avantage UNIQUE ? C'est ça le 'right to win' que l'investisseur cherche."
+        }
+      ],
+      "redesign": "┌─────────────────────────────────────────────────────────────────────────────┐\n│  Tendances sectorielles : pourquoi Audrex est bien positionné              │\n├─────────────────────────────────────────────────────────────────────────────┤\n│                                                                             │\n│  ┌─────────────────────────────────────────────────────────────────────────┐│\n│  │ TENDANCE        │ ENJEU SECTEUR           │ POSITION AUDREX │ OPPORTUNITÉ││\n│  ├─────────────────┼─────────────────────────┼─────────────────┼────────────┤│\n│  │ Digitalisation  │ Automatisation tâches   │ ●●●●○           │ Efficacité ││\n│  │                 │ répétitives             │ [Outils X, Y]   │ +X% marge  ││\n│  ├─────────────────┼─────────────────────────┼─────────────────┼────────────┤│\n│  │ Recrutement     │ Staff churn 10-20%      │ ●●●○○           │ Rétention  ││\n│  │                 │ (Clearwater)            │ [Turnover: X%]  │ talents    ││\n│  ├─────────────────┼─────────────────────────┼─────────────────┼────────────┤│\n│  │ Pluridiscip.    │ Services adjacents      │ ●●●●●           │ Cross-sell ││\n│  │                 │ = croissance            │ [X% CA hors EC] │ +X% CA     ││\n│  ├─────────────────┼─────────────────────────┼─────────────────┼────────────┤│\n│  │ ESG             │ Nouvelles obligations   │ ●●○○○           │ Nouvelle   ││\n│  │                 │ reporting               │ [En dév?]       │ offre      ││\n│  ├─────────────────┼─────────────────────────┼─────────────────┼────────────┤│\n│  │ Succession      │ 45% EC >55 ans          │ ●●●●○           │ Pipeline   ││\n│  │                 │ (Ordre EC)              │ [X cibles ident]│ M&A        ││\n│  └─────────────────────────────────────────────────────────────────────────┘│\n│                                                                             │\n│  ┌─────────────────────────────────────────────────────────────────────────┐│\n│  │  RIGHT TO WIN : Audrex combine [spécialisation tourisme alpin] +       ││\n│  │  [maillage 8 bureaux] + [X% services adjacents] = plateforme idéale    ││\n│  │  pour consolider le marché Savoies/AURA                                ││\n│  └─────────────────────────────────────────────────────────────────────────┘│\n│                                                                             │\n│  → Découvrons maintenant l'entreprise Audrex en détail...                  │\n└─────────────────────────────────────────────────────────────────────────────┘",
+      "redesignChanges": [
+        { "element": "Titre", "before": "Tendances génériques", "after": "'Pourquoi Audrex bien positionné'", "why": "Lien thèse explicite" },
+        { "element": "Format", "before": "Liste de tendances", "after": "Tableau avec scoring", "why": "Position Audrex visible" },
+        { "element": "Données", "before": "Affirmations", "after": "Chiffres Clearwater/Ordre", "why": "Crédibilité" },
+        { "element": "Right to win", "before": "Absent", "after": "Encadré synthèse", "why": "Climax section marché" },
+        { "element": "Transition", "before": "Absente", "after": "Vers section Entreprise", "why": "Fil rouge global" }
+      ]
+    }
+  ],
 
-<h4>Verdict global</h4>
-<table>
-    <tr>
-        <th>Critere</th>
-        <th>Evaluation</th>
-    </tr>
-    <tr>
-        <td>Message principal</td>
-        <td><span class="verdict verdict-warning">Present mais dilue sur trop de slides</span></td>
-    </tr>
-    <tr>
-        <td>Evidence</td>
-        <td><span class="verdict verdict-critical">Claims forts non prouves (inelasticite, fidelite)</span></td>
-    </tr>
-    <tr>
-        <td>Fil rouge</td>
-        <td><span class="verdict verdict-warning">Logique mais transitions absentes</span></td>
-    </tr>
-    <tr>
-        <td>Utilite investisseur</td>
-        <td><span class="verdict verdict-warning">Bonne intention, execution a ameliorer</span></td>
-    </tr>
-</table>
+  "filrouge": {
+    "sequence": [
+      { "slide": "France", "question": "Le marché français est-il attractif ?", "status": "warn", "statusText": "Partiellement" },
+      { "slide": "AURA (1/2)", "question": "Pourquoi AURA ?", "status": "check", "statusText": "Oui" },
+      { "slide": "AURA (2/2)", "question": "Où est la demande EC en AURA ?", "status": "check", "statusText": "Oui" },
+      { "slide": "Concurrence", "question": "Qui sont les concurrents ?", "status": "check", "statusText": "Oui" },
+      { "slide": "Tendances", "question": "Quelles sont les dynamiques ?", "status": "warn", "statusText": "Oui mais déconnecté" }
+    ],
+    "transitions": [
+      { "from": "Slide 1", "to": "Slide 2", "expected": "'AURA représente X% de ce marché...'", "present": false },
+      { "from": "Slide 2", "to": "Slide 3", "expected": "'Dans cette région, la demande EC se concentre...'", "present": false },
+      { "from": "Slide 3", "to": "Slide 4", "expected": "'Face à cette demande, voici le paysage concurrentiel...'", "present": false },
+      { "from": "Slide 4", "to": "Slide 5", "expected": "'Ce marché évolue sous l'effet de...'", "present": false },
+      { "from": "Slide 5", "to": "Suite", "expected": "'Audrex est bien positionné car...'", "present": false }
+    ],
+    "gaps": [
+      "<strong>Pas de taille de marché en €</strong> — L'investisseur ne sait pas si c'est un marché de 1Md€ ou 10Md€",
+      "<strong>Pas de multiples de transaction</strong> — Combien ça se paye ? (Clearwater dit 8-10x pour France/Germany)",
+      "<strong>Pas de données de rétention</strong> — Le claim 'demande captive' n'est pas prouvé",
+      "<strong>Pas de lien tendances → Audrex</strong> — La slide 5 flotte sans connexion avec l'entreprise"
+    ]
+  },
 
-<div class="callout callout-problem">
-    <strong>Synthese :</strong> La section couvre les bons sujets (France → AURA → Concurrence → Tendances) mais souffre de plusieurs faiblesses : claims non prouves, donnees manquantes (taille marche en €, multiples), et absence de "so what" explicite.
-</div>
+  "synthese": {
+    "positives": [
+      "Séquence logique (France → AURA → Concurrence → Tendances)",
+      "Visuels globalement clairs et professionnels",
+      "Sources citées (Ordre EC, Insee, Manageo)",
+      "Positionnement géographique d'Audrex visible (carte slide 3)",
+      "Mapping concurrentiel utile et lisible (slide 4)"
+    ],
+    "recommendations": [
+      { "title": "Ajouter une donnée de rétention client", "detail": "Churn rate, durée moyenne relation, % clients >5 ans. C'est ce qui prouve le claim 'demande captive'." },
+      { "title": "Ajouter la taille du marché en €", "detail": "TAM France, TAM AURA. Question basique qu'un investisseur pose en premier." },
+      { "title": "Ajouter des benchmarks", "detail": "Croissance vs PIB (+2,1%), multiples de transaction (8-10x selon Clearwater)." },
+      { "title": "Connecter la slide tendances à Audrex", "detail": "Transformer en 'Tendances et réponse Audrex' avec une colonne positionnement." },
+      { "title": "Ajouter des transitions explicites", "detail": "Une phrase en bas de chaque slide qui fait le pont vers la suivante." }
+    ]
+  },
 
-<!-- ==================== SECTION 2 ==================== -->
-<h2 id="slides">2. Analyse slide par slide</h2>
+  "sources": {
+    "available": [
+      { "name": "Clearwater - Future of Accounting Services", "content": "Multiples EV/EBITDA (8-10x France), KPIs benchmarks, tendances PE, transactions EU", "used": false },
+      { "name": "Auraïa - Consolidation du marché", "content": "Transactions PE récentes (COGEP/Waterland, Ansemble/Cervinvest, Implid/EMZ...)", "used": false },
+      { "name": "Auraïa - Entretiens consolidateurs", "content": "Insights qualitatifs sur stratégies d'acquisition et critères de valorisation", "used": false },
+      { "name": "Crédit Agricole - Étude de marché EC 2023", "content": "Données sectorielles détaillées sur le marché français", "used": false },
+      { "name": "H2A - Rapport annuel 2024", "content": "Données de marché et tendances profession", "used": false },
+      { "name": "LPC - Classement 2025", "content": "Ranking des cabinets par CA et effectifs", "used": false }
+    ],
+    "missingData": [
+      { "data": "Multiples de transaction", "source": "Clearwater (8-10x EV/EBITDA pour France/Germany)" },
+      { "data": "Transactions PE récentes", "source": "Auraïa (COGEP, Ansemble, Implid, Numans, Summa...)" },
+      { "data": "KPIs benchmarks secteur", "source": "Clearwater (EBITDA margin 15-25%, organic growth 3-8%, staff churn 10-20%)" },
+      { "data": "Nombre de transactions PE EU", "source": "Clearwater (10 en 2020 → 192 en 2024)" },
+      { "data": "Âge moyen des EC / problème succession", "source": "H2A, Ordre des EC" }
+    ]
+  }
+}
+;
+// ============================================
 
-<!-- SLIDE 1 -->
-<div class="slide-card">
-    <div class="slide-header">
-        <span class="slide-title">Slide 1 : Apercu de la France</span>
-        <span class="slide-page">Page 19</span>
-    </div>
+let openSlideIndex = null;
 
-    <h4>Message cle <span class="verdict verdict-warning">Problematique</span></h4>
-    <p>Le titre essaie de dire deux choses : croissance 38,3% + demande inelastique. C'est trop.</p>
-    <ul>
-        <li>38,3% depuis 2018 = CAGR ~5,5%. Pourquoi ne pas dire 5,5% directement ?</li>
-        <li>"Demande inelastique" et "clientele fidele" = meme concept, redondant</li>
-    </ul>
+function render() {
+    const app = document.getElementById('app');
+    app.innerHTML = `
+        ${renderHeader()}
+        ${renderTopIssues()}
+        ${renderTabs()}
+        ${renderTabContents()}
+    `;
+    initTabs();
+    initSlideRows();
+}
 
-    <div class="callout callout-rule">
-        <strong>Regle :</strong> Un titre = un message. Si l'investisseur ne peut pas le repeter en 5 secondes, c'est rate.
-    </div>
-
-    <h4>Evidence <span class="verdict verdict-critical">Insuffisant</span></h4>
-    <table>
-        <tr>
-            <th>Affirmation</th>
-            <th>Preuve</th>
-            <th>Verdict</th>
-        </tr>
-        <tr>
-            <td>Croissance 38,3%</td>
-            <td>Graphique indice base 100</td>
-            <td><span class="check">OK</span></td>
-        </tr>
-        <tr>
-            <td>22 194 experts-comptables</td>
-            <td>Chiffre source</td>
-            <td><span class="check">OK</span></td>
-        </tr>
-        <tr>
-            <td>Demande inelastique</td>
-            <td>Mention cadre reglementaire</td>
-            <td><span class="cross">Argument logique, pas de preuve</span></td>
-        </tr>
-        <tr>
-            <td>Clientele fidele</td>
-            <td>Rien</td>
-            <td><span class="cross">Aucune donnee</span></td>
-        </tr>
-    </table>
-
-    <div class="callout callout-problem">
-        <strong>Probleme critique :</strong> "Demande inelastique" est l'argument cle pour justifier un multiple eleve. Mais c'est une affirmation gratuite. Un IC va demander : "Quel est le taux de churn ? Quelle est la duree moyenne d'une relation client ?"
-    </div>
-
-    <h4>Defendabilite <span class="verdict verdict-warning">Fragile</span></h4>
-    <ul>
-        <li><span class="check">Sources citees (Ordre des EC, Insee)</span></li>
-        <li><span class="check">Chiffres de croissance verifiables</span></li>
-        <li><span class="cross">"Demande inelastique" : pas de source empirique</span></li>
-        <li><span class="cross">"Faible rotation clientele" : aucune donnee</span></li>
-    </ul>
-
-    <h4>Calibration <span class="verdict verdict-warning">Leger oversell</span></h4>
-    <p><strong>Oversell :</strong> On affirme des qualites structurelles (inelasticite, fidelite) sans les prouver</p>
-    <p><strong>Undersell :</strong> Pas de taille de marche en € (TAM), pas de comparaison vs PIB</p>
-
-    <h4>So what investisseur <span class="verdict verdict-critical">Implicite</span></h4>
-    <p>L'investisseur doit deduire seul : croissance + fragmentation + stickiness = opportunite. Ce n'est pas dit.</p>
-
-    <h4>Synthese priorites</h4>
-    <table>
-        <tr>
-            <th>Priorite</th>
-            <th>Point</th>
-            <th>Action</th>
-        </tr>
-        <tr>
-            <td><span class="priority-critical">CRITIQUE</span></td>
-            <td>"Demande inelastique" non prouve</td>
-            <td>Ajouter donnee de retention/churn</td>
-        </tr>
-        <tr>
-            <td><span class="priority-critical">CRITIQUE</span></td>
-            <td>Pas de taille de marche en €</td>
-            <td>Ajouter le TAM</td>
-        </tr>
-        <tr>
-            <td><span class="priority-important">IMPORTANT</span></td>
-            <td>Titre a deux messages</td>
-            <td>Choisir un seul angle</td>
-        </tr>
-        <tr>
-            <td><span class="priority-important">IMPORTANT</span></td>
-            <td>Aucun benchmark</td>
-            <td>Comparer vs PIB</td>
-        </tr>
-        <tr>
-            <td><span class="priority-nice">NICE-TO-HAVE</span></td>
-            <td>Hierarchie visuelle</td>
-            <td>Graphique croissance plus proéminent</td>
-        </tr>
-    </table>
-
-    <h4>Redesign propose</h4>
-    <div class="wireframe">┌─────────────────────────────────────────────────────────────────────────────┐
-│  Apercu de la France                                                        │
-│  UN MARCHE DE €XX MDS EN CROISSANCE DE 5,5% PAR AN,                        │
-│  PORTE PAR UNE BASE CLIENT TPE/PME STRUCTURELLEMENT CAPTIVE                │
-├─────────────────────────────────────────────────────────────────────────────┤
-│  ┌─────────────────────────────┐    ┌─────────────────────────────────────┐ │
-│  │  TAILLE & CROISSANCE        │    │  POURQUOI LA DEMANDE EST CAPTIVE    │ │
-│  │                             │    │                                     │ │
-│  │  €XX Mds                    │    │  ┌─────┐                            │ │
-│  │  Taille du marche 2024      │    │  │ 95% │ des clients restent        │ │
-│  │                             │    │  └─────┘ >5 ans avec leur EC        │ │
-│  │  [GRAPHIQUE CROISSANCE]     │    │                                     │ │
-│  │   +5,5% CAGR 2018-24        │    │  • Obligation legale (PCG)          │ │
-│  │   (vs +2,1% PIB France)     │    │  • Cout de switching eleve          │ │
-│  │                             │    │  • Relation de confiance            │ │
-│  └─────────────────────────────┘    └─────────────────────────────────────┘ │
-│  ┌─────────────────────────────────────────────────────────────────────────┐│
-│  │  → Contexte favorable aux strategies de consolidation regionale         ││
-│  └─────────────────────────────────────────────────────────────────────────┘│
-└─────────────────────────────────────────────────────────────────────────────┘</div>
-</div>
-
-<!-- SLIDE 2 -->
-<div class="slide-card">
-    <div class="slide-header">
-        <span class="slide-title">Slide 2 : Apercu region AURA (1/2)</span>
-        <span class="slide-page">Page 20</span>
-    </div>
-
-    <h4>Message cle <span class="verdict verdict-good">Clair</span></h4>
-    <p>"AURA = 2eme region economique francaise, tissu industriel solide" — Un message unique, comprehensible.</p>
-
-    <h4>Evidence <span class="verdict verdict-good">Bon</span></h4>
-    <table>
-        <tr>
-            <th>Affirmation</th>
-            <th>Preuve</th>
-            <th>Verdict</th>
-        </tr>
-        <tr>
-            <td>2eme region economique</td>
-            <td>Graphique nombre d'entreprises</td>
-            <td><span class="check">OK</span></td>
-        </tr>
-        <tr>
-            <td>1,6M d'entreprises en AURA</td>
-            <td>Chiffre</td>
-            <td><span class="check">OK</span></td>
-        </tr>
-        <tr>
-            <td>95% TPE/PME</td>
-            <td>Chiffre</td>
-            <td><span class="check">OK</span></td>
-        </tr>
-        <tr>
-            <td>CAGR 3,2% PIB/hab</td>
-            <td>Graphique</td>
-            <td><span class="check">OK</span></td>
-        </tr>
-    </table>
-
-    <h4>So what investisseur <span class="verdict verdict-warning">Partiel</span></h4>
-    <p>L'investisseur comprend qu'AURA est importante. Mais le lien avec "donc c'est bien pour l'expertise comptable" n'est pas explicite.</p>
-
-    <h4>Synthese priorites</h4>
-    <table>
-        <tr>
-            <th>Priorite</th>
-            <th>Point</th>
-            <th>Action</th>
-        </tr>
-        <tr>
-            <td><span class="priority-important">IMPORTANT</span></td>
-            <td>So what implicite</td>
-            <td>Ajouter "→ Fort vivier de clients TPE/PME pour les EC"</td>
-        </tr>
-    </table>
-</div>
-
-<!-- SLIDE 3 -->
-<div class="slide-card">
-    <div class="slide-header">
-        <span class="slide-title">Slide 3 : Apercu region AURA (2/2)</span>
-        <span class="slide-page">Page 21</span>
-    </div>
-
-    <h4>Message cle <span class="verdict verdict-good">Clair</span></h4>
-    <p>"Demande EC concentree dans poles economiques/touristiques, stable et relationnelle"</p>
-
-    <h4>Evidence <span class="verdict verdict-warning">Partiel</span></h4>
-    <table>
-        <tr>
-            <th>Affirmation</th>
-            <th>Preuve</th>
-            <th>Verdict</th>
-        </tr>
-        <tr>
-            <td>2 494 experts-comptables AURA</td>
-            <td>Chiffre</td>
-            <td><span class="check">OK</span></td>
-        </tr>
-        <tr>
-            <td>+10% depuis 2018</td>
-            <td>Graphique</td>
-            <td><span class="check">OK</span></td>
-        </tr>
-        <tr>
-            <td>Demande recurrente, resiliente</td>
-            <td>Affirme</td>
-            <td><span class="warn">Pas de preuve quantitative</span></td>
-        </tr>
-        <tr>
-            <td>Cabinets Audrex positionnes</td>
-            <td>Carte</td>
-            <td><span class="check">Visuel clair</span></td>
-        </tr>
-    </table>
-
-    <div class="callout callout-good">
-        <strong>Point positif :</strong> Audrex apparait sur la carte. Le lien avec l'entreprise commence a se faire.
-    </div>
-
-    <h4>Synthese priorites</h4>
-    <table>
-        <tr>
-            <th>Priorite</th>
-            <th>Point</th>
-            <th>Action</th>
-        </tr>
-        <tr>
-            <td><span class="priority-important">IMPORTANT</span></td>
-            <td>"Demande recurrente" non prouve</td>
-            <td>Meme fix que slide 1</td>
-        </tr>
-        <tr>
-            <td><span class="priority-nice">NICE-TO-HAVE</span></td>
-            <td>Densite visuelle</td>
-            <td>Alleger ou splitter</td>
-        </tr>
-    </table>
-</div>
-
-<!-- SLIDE 4 -->
-<div class="slide-card">
-    <div class="slide-header">
-        <span class="slide-title">Slide 4 : Concurrence Savoie / Haute-Savoie</span>
-        <span class="slide-page">Page 22</span>
-    </div>
-
-    <h4>Message cle <span class="verdict verdict-good">Clair</span></h4>
-    <p>"Audrex bien implante strategiquement face aux concurrents regionaux"</p>
-
-    <h4>Evidence <span class="verdict verdict-warning">Qualitatif</span></h4>
-    <p>Le mapping est correct mais il n'y a pas de donnees quantitatives sur les concurrents (CA, nombre de clients, parts de marche).</p>
-
-    <h4>So what investisseur <span class="verdict verdict-warning">Partiel</span></h4>
-    <p>L'investisseur voit le paysage concurrentiel mais pas :</p>
-    <ul>
-        <li>La part de marche d'Audrex</li>
-        <li>Ce qui differencie Audrex des concurrents</li>
-        <li>Pourquoi Audrex peut gagner</li>
-    </ul>
-
-    <div class="callout callout-question">
-        <strong>Question investisseur anticipee :</strong> "OK je vois les concurrents, mais pourquoi Audrex va gagner ?"
-    </div>
-
-    <h4>Synthese priorites</h4>
-    <table>
-        <tr>
-            <th>Priorite</th>
-            <th>Point</th>
-            <th>Action</th>
-        </tr>
-        <tr>
-            <td><span class="priority-important">IMPORTANT</span></td>
-            <td>Pas de donnees quantitatives</td>
-            <td>Ajouter CA/effectifs des principaux concurrents</td>
-        </tr>
-        <tr>
-            <td><span class="priority-important">IMPORTANT</span></td>
-            <td>Pas de differenciation Audrex</td>
-            <td>Expliquer pourquoi Audrex peut gagner</td>
-        </tr>
-    </table>
-</div>
-
-<!-- SLIDE 5 -->
-<div class="slide-card">
-    <div class="slide-header">
-        <span class="slide-title">Slide 5 : Tendances cles</span>
-        <span class="slide-page">Page 23</span>
-    </div>
-
-    <h4>Message cle <span class="verdict verdict-good">Clair</span></h4>
-    <p>"Les evolutions structurelles generent des opportunites liees au digital"</p>
-    <p>5 tendances identifiees : Digitalisation, Recrutement, Pluridisciplinarite, ESG, Succession.</p>
-
-    <h4>Evidence <span class="verdict verdict-warning">Faible</span></h4>
-    <p>Toutes les tendances sont affirmees sans donnees quantitatives. C'est du "tout le monde le sait" mais ca ne prouve rien.</p>
-
-    <h4>So what investisseur <span class="verdict verdict-critical">Absent</span></h4>
-    <p>Les tendances sont listees mais pas connectees a :</p>
-    <ul>
-        <li>Pourquoi c'est bon pour Audrex</li>
-        <li>Comment Audrex se positionne sur chaque tendance</li>
-        <li>Ce que l'investisseur peut en faire</li>
-    </ul>
-
-    <div class="callout callout-problem">
-        <strong>Probleme :</strong> Aucune connexion avec Audrex. L'investisseur se demande : "OK et alors ? Audrex fait quoi face a ca ?"
-    </div>
-
-    <h4>Synthese priorites</h4>
-    <table>
-        <tr>
-            <th>Priorite</th>
-            <th>Point</th>
-            <th>Action</th>
-        </tr>
-        <tr>
-            <td><span class="priority-critical">CRITIQUE</span></td>
-            <td>Aucun lien avec Audrex</td>
-            <td>Ajouter comment Audrex repond a chaque tendance</td>
-        </tr>
-        <tr>
-            <td><span class="priority-important">IMPORTANT</span></td>
-            <td>Tendances sans donnees</td>
-            <td>Ajouter au moins 1 chiffre par tendance</td>
-        </tr>
-        <tr>
-            <td><span class="priority-important">IMPORTANT</span></td>
-            <td>So what absent</td>
-            <td>Conclure par "→ Audrex bien positionne car..."</td>
-        </tr>
-    </table>
-</div>
-
-<!-- ==================== SECTION 3 ==================== -->
-<h2 id="filrouge">3. Analyse du fil rouge</h2>
-
-<h4>Sequence logique</h4>
-<table>
-    <tr>
-        <th>#</th>
-        <th>Slide</th>
-        <th>Question implicite</th>
-        <th>Repond ?</th>
-    </tr>
-    <tr>
-        <td>1</td>
-        <td>France</td>
-        <td>Le marche francais est-il attractif ?</td>
-        <td><span class="warn">Partiellement</span></td>
-    </tr>
-    <tr>
-        <td>2</td>
-        <td>AURA (1/2)</td>
-        <td>Pourquoi AURA ?</td>
-        <td><span class="check">Oui</span></td>
-    </tr>
-    <tr>
-        <td>3</td>
-        <td>AURA (2/2)</td>
-        <td>Ou est la demande EC en AURA ?</td>
-        <td><span class="check">Oui</span></td>
-    </tr>
-    <tr>
-        <td>4</td>
-        <td>Concurrence</td>
-        <td>Qui sont les concurrents ?</td>
-        <td><span class="check">Oui</span></td>
-    </tr>
-    <tr>
-        <td>5</td>
-        <td>Tendances</td>
-        <td>Quelles sont les dynamiques ?</td>
-        <td><span class="warn">Oui mais deconnecte</span></td>
-    </tr>
-</table>
-
-<div class="callout callout-rule">
-    <strong>Verdict :</strong> La sequence est logique (France → AURA → Concurrence → Tendances) mais les transitions sont absentes.
-</div>
-
-<h4>Transitions manquantes</h4>
-<table>
-    <tr>
-        <th>Entre</th>
-        <th>Transition attendue</th>
-        <th>Presente ?</th>
-    </tr>
-    <tr>
-        <td>Slide 1 → 2</td>
-        <td>"AURA represente X% de ce marche..."</td>
-        <td><span class="cross">Non</span></td>
-    </tr>
-    <tr>
-        <td>Slide 2 → 3</td>
-        <td>"Dans cette region, la demande EC se concentre..."</td>
-        <td><span class="warn">Implicite</span></td>
-    </tr>
-    <tr>
-        <td>Slide 3 → 4</td>
-        <td>"Face a cette demande, voici le paysage concurrentiel..."</td>
-        <td><span class="cross">Non</span></td>
-    </tr>
-    <tr>
-        <td>Slide 4 → 5</td>
-        <td>"Ce marche evolue sous l'effet de..."</td>
-        <td><span class="cross">Non</span></td>
-    </tr>
-    <tr>
-        <td>Slide 5 → Suite</td>
-        <td>"Audrex est bien positionne car..."</td>
-        <td><span class="cross">Non</span></td>
-    </tr>
-</table>
-
-<h4>Trous dans l'argumentation</h4>
-<ol>
-    <li><strong>Pas de taille de marche en €</strong> — L'investisseur ne sait pas si c'est un marche de 1Md€ ou 10Md€</li>
-    <li><strong>Pas de multiples de transaction</strong> — Combien ca se paye ?</li>
-    <li><strong>Pas de donnees de retention</strong> — Le claim "demande captive" n'est pas prouve</li>
-    <li><strong>Pas de lien tendances → Audrex</strong> — La slide 5 flotte</li>
-</ol>
-
-<!-- ==================== SECTION 4 ==================== -->
-<h2 id="synthese">4. Synthese globale</h2>
-
-<h4>Top 5 des problemes critiques</h4>
-<table>
-    <tr>
-        <th>#</th>
-        <th>Probleme</th>
-        <th>Impact</th>
-        <th>Slides</th>
-    </tr>
-    <tr>
-        <td>1</td>
-        <td>"Demande inelastique/captive" non prouve</td>
-        <td>Affaiblit l'argument de valorisation</td>
-        <td>1, 3</td>
-    </tr>
-    <tr>
-        <td>2</td>
-        <td>Pas de taille de marche en €</td>
-        <td>Question basique sans reponse</td>
-        <td>1</td>
-    </tr>
-    <tr>
-        <td>3</td>
-        <td>Tendances deconnectees d'Audrex</td>
-        <td>Slide 5 inutile en l'etat</td>
-        <td>5</td>
-    </tr>
-    <tr>
-        <td>4</td>
-        <td>Pas de donnees concurrentielles quantitatives</td>
-        <td>Difficile de positionner Audrex</td>
-        <td>4</td>
-    </tr>
-    <tr>
-        <td>5</td>
-        <td>Transitions absentes</td>
-        <td>Le fil rouge est implicite</td>
-        <td>Toutes</td>
-    </tr>
-</table>
-
-<div class="callout callout-good">
-    <strong>Ce qui marche bien :</strong>
-    <ul>
-        <li>Sequence logique (France → AURA → Concurrence → Tendances)</li>
-        <li>Visuels globalement clairs</li>
-        <li>Sources citees</li>
-        <li>Positionnement geographique d'Audrex visible (slide 3)</li>
-        <li>Mapping concurrentiel utile (slide 4)</li>
-    </ul>
-</div>
-
-<h4>Recommandations prioritaires</h4>
-<ol>
-    <li><strong>Ajouter une donnee de retention client</strong> — Churn rate, duree moyenne relation, % clients >5 ans</li>
-    <li><strong>Ajouter la taille du marche en €</strong> — TAM France, TAM AURA</li>
-    <li><strong>Ajouter des benchmarks</strong> — Croissance vs PIB, multiples de transaction (Clearwater dit 8-10x pour France)</li>
-    <li><strong>Connecter la slide tendances a Audrex</strong> — Transformer en "Tendances et reponse Audrex"</li>
-    <li><strong>Ajouter des transitions explicites</strong> — Une phrase en bas de chaque slide</li>
-</ol>
-
-<!-- ==================== SECTION 5 ==================== -->
-<h2 id="sources">5. Sources non exploitees</h2>
-
-<h4>Sources disponibles dans le dossier Marche</h4>
-<table>
-    <tr>
-        <th>Source</th>
-        <th>Contenu potentiel</th>
-        <th>Utilise ?</th>
-    </tr>
-    <tr>
-        <td>Clearwater - Future of Accounting Services</td>
-        <td>Multiples EV/EBITDA (8-10x France), KPIs benchmarks, tendances PE</td>
-        <td><span class="cross">Non</span></td>
-    </tr>
-    <tr>
-        <td>Auraia - Consolidation du marche</td>
-        <td>Transactions PE recentes (COGEP, Ansemble, Implid...)</td>
-        <td><span class="cross">Non</span></td>
-    </tr>
-    <tr>
-        <td>Auraia - Entretiens consolidateurs</td>
-        <td>Insights qualitatifs sur le marche</td>
-        <td><span class="cross">Non</span></td>
-    </tr>
-    <tr>
-        <td>Credit Agricole - Etude de marche EC 2023</td>
-        <td>Donnees sectorielles detaillees</td>
-        <td><span class="warn">A verifier</span></td>
-    </tr>
-</table>
-
-<h4>Donnees manquantes qui existent dans les sources</h4>
-<ul>
-    <li><strong>Multiples de transaction</strong> → Clearwater (8-10x EV/EBITDA pour France)</li>
-    <li><strong>Transactions PE recentes</strong> → Auraia (COGEP/Waterland, Ansemble/Cervinvest, Implid/EMZ)</li>
-    <li><strong>KPIs benchmarks</strong> → Clearwater (EBITDA margin 15-25%, organic growth 3-8%, staff churn 10-20%)</li>
-    <li><strong>Nombre de transactions PE</strong> → Clearwater (10 en 2020 → 192 en 2024 en Europe)</li>
-</ul>
-
-<!-- ==================== SCORE ==================== -->
-<div class="summary-box">
-    <h3>Score global de la section</h3>
-    <div class="score-grid">
-        <div class="score-item">
-            <div class="score-value">6/10</div>
-            <div class="score-label">Message</div>
+function renderHeader() {
+    const { meta, overview } = DATA;
+    return `
+        <div class="header">
+            <div>
+                <h1>${meta.section}</h1>
+                <div class="header-meta">${meta.project} · ${meta.date} · Pages ${meta.pages}</div>
+            </div>
+            <div class="header-right">
+                <div class="severity-bar">
+                    <div class="severity-item">
+                        <span class="severity-dot critical"></span>
+                        <span>${overview.critical} critiques</span>
+                    </div>
+                    <div class="severity-item">
+                        <span class="severity-dot important"></span>
+                        <span>${overview.important} importants</span>
+                    </div>
+                    <div class="severity-item">
+                        <span class="severity-dot nice"></span>
+                        <span>${overview.nice} nice-to-have</span>
+                    </div>
+                </div>
+                <div class="score-box">
+                    <div class="score-value">${overview.score}/10</div>
+                    <div class="score-label">Score</div>
+                </div>
+            </div>
         </div>
-        <div class="score-item">
-            <div class="score-value">5/10</div>
-            <div class="score-label">Evidence</div>
+    `;
+}
+
+function renderTopIssues() {
+    const issues = DATA.topIssues.slice(0, 5);
+    return `
+        <div class="top-issues">
+            <h2>Top ${issues.length} problèmes à corriger</h2>
+            <div class="issues-list">
+                ${issues.map(issue => `
+                    <div class="issue-item">
+                        <div class="issue-rank">#${issue.rank}</div>
+                        <div class="issue-content">
+                            <div class="issue-problem">${issue.problem}</div>
+                            <div class="issue-impact">${issue.impact}</div>
+                            <div class="issue-fix">→ ${issue.fix}</div>
+                        </div>
+                        <div class="issue-slides">Slides ${issue.slides.join(', ')}</div>
+                    </div>
+                `).join('')}
+            </div>
         </div>
-        <div class="score-item">
-            <div class="score-value">6/10</div>
-            <div class="score-label">Defendabilite</div>
+    `;
+}
+
+function renderTabs() {
+    return `
+        <div class="tabs">
+            <button class="tab active" data-tab="slides">Slides (${DATA.slides.length})</button>
+            <button class="tab" data-tab="filrouge">Fil Rouge</button>
+            <button class="tab" data-tab="synthese">Synthèse</button>
+            <button class="tab" data-tab="sources">Sources</button>
         </div>
-        <div class="score-item">
-            <div class="score-value">7/10</div>
-            <div class="score-label">Clarte visuelle</div>
+    `;
+}
+
+function renderTabContents() {
+    return `
+        <div class="tab-content active" id="tab-slides">
+            ${renderSlidesTable()}
         </div>
-        <div class="score-item">
-            <div class="score-value">6/10</div>
-            <div class="score-label">Fil rouge</div>
+        <div class="tab-content" id="tab-filrouge">
+            ${renderFilRouge()}
         </div>
-        <div class="score-item">
-            <div class="score-value">6/10</div>
-            <div class="score-label">Utilite investisseur</div>
+        <div class="tab-content" id="tab-synthese">
+            ${renderSynthese()}
         </div>
-    </div>
-    <p style="text-align: center; margin-top: 20px; font-size: 1.1rem;">
-        <strong>Score moyen : 6/10</strong> — Section fonctionnelle mais plusieurs ameliorations necessaires avant presentation a un IC.
-    </p>
-</div>
+        <div class="tab-content" id="tab-sources">
+            ${renderSources()}
+        </div>
+    `;
+}
+
+function renderSlidesTable() {
+    return `
+        <table class="slides-table">
+            <thead>
+                <tr>
+                    <th style="width:50px">#</th>
+                    <th>Slide</th>
+                    <th style="width:80px">Score</th>
+                    <th>Problème principal</th>
+                    <th style="width:150px">Issues</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${DATA.slides.map((slide, i) => renderSlideRow(slide, i)).join('')}
+            </tbody>
+        </table>
+        ${DATA.slides.map((slide, i) => renderSlideDetail(slide, i)).join('')}
+    `;
+}
+
+function renderSlideRow(slide, index) {
+    const criticalCount = slide.priorities.filter(p => p.level === 'critical').length;
+    const importantCount = slide.priorities.filter(p => p.level === 'important').length;
+
+    return `
+        <tr data-slide="${index}">
+            <td><div class="slide-num">${index + 1}</div></td>
+            <td>
+                <div class="slide-title-cell">${slide.title}</div>
+                <div class="slide-page">Page ${slide.page}</div>
+            </td>
+            <td><div class="slide-score-cell">${slide.score}/10</div></td>
+            <td><div class="slide-problem">${slide.keyProblem}</div></td>
+            <td>
+                <div class="mini-badges">
+                    ${criticalCount > 0 ? `<span class="mini-badge critical">${criticalCount} crit</span>` : ''}
+                    ${importantCount > 0 ? `<span class="mini-badge important">${importantCount} imp</span>` : ''}
+                    ${criticalCount === 0 && importantCount === 0 ? `<span class="mini-badge good">OK</span>` : ''}
+                </div>
+            </td>
+        </tr>
+    `;
+}
+
+function renderSlideDetail(slide, index) {
+    const dims = Object.entries(slide.dimensions);
+
+    return `
+        <div class="slide-detail" id="detail-${index}">
+            <div class="detail-header">
+                <div class="detail-title">Slide ${index + 1}: ${slide.title}</div>
+                <button class="detail-close" onclick="closeDetail()">&times;</button>
+            </div>
+
+            <div class="detail-grid">
+                <div class="detail-section">
+                    <h3>Dimensions</h3>
+                    <div class="dimensions-compact">
+                        ${dims.map(([key, dim]) => `
+                            <div class="dim-row" title="${dim.content.replace(/<[^>]*>/g, '')}">
+                                <span class="dim-name">${dim.name}</span>
+                                <span class="dim-verdict ${dim.verdict}">${dim.verdictText}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Actions prioritaires</h3>
+                    <div class="priorities-list">
+                        ${slide.priorities.map(p => `
+                            <div class="priority-row">
+                                <span class="priority-tag ${p.level}">${p.level === 'critical' ? 'Crit' : p.level === 'important' ? 'Imp' : 'Nice'}</span>
+                                <span class="priority-text"><strong>${p.issue}</strong> → ${p.action}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            </div>
+
+            ${slide.outOfTheBox && slide.outOfTheBox.length > 0 ? `
+                <div class="detail-section" style="margin-bottom: 25px;">
+                    <h3>💡 Idées out-of-the-box</h3>
+                    <div class="ideas-list">
+                        ${slide.outOfTheBox.map(idea => `
+                            <div class="idea-item">
+                                <div class="idea-title">${idea.idea}</div>
+                                <div class="idea-detail">${idea.detail}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            ` : ''}
+
+            ${slide.redesign ? `
+                <div class="redesign-section">
+                    <h3>Redesign proposé</h3>
+                    <div class="redesign-wireframe">${slide.redesign}</div>
+                    ${slide.redesignChanges ? `
+                        <table class="changes-table">
+                            <thead>
+                                <tr>
+                                    <th>Élément</th>
+                                    <th>Avant</th>
+                                    <th>Après</th>
+                                    <th>Pourquoi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${slide.redesignChanges.map(c => `
+                                    <tr>
+                                        <td><strong>${c.element}</strong></td>
+                                        <td class="before">${c.before}</td>
+                                        <td class="after">${c.after}</td>
+                                        <td class="why">${c.why}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    ` : ''}
+                </div>
+            ` : ''}
+        </div>
+    `;
+}
+
+function renderFilRouge() {
+    const { filrouge } = DATA;
+    return `
+        <div class="section-card">
+            <h3>Séquence logique</h3>
+            <table class="evidence-table">
+                <tr><th>#</th><th>Slide</th><th>Question implicite</th><th>Répond ?</th></tr>
+                ${filrouge.sequence.map((s, i) => `
+                    <tr>
+                        <td>${i + 1}</td>
+                        <td>${s.slide}</td>
+                        <td>${s.question}</td>
+                        <td class="${s.status === 'check' ? 'check' : 'warn'}">${s.statusText}</td>
+                    </tr>
+                `).join('')}
+            </table>
+        </div>
+
+        <div class="section-card">
+            <h3>Transitions manquantes</h3>
+            ${filrouge.transitions.map(t => `
+                <div class="callout callout-${t.present ? 'good' : 'warning'}">
+                    <strong>${t.from} → ${t.to}</strong><br>
+                    ${t.expected}
+                    ${!t.present ? `<br><span class="cross">✗ Non présente</span>` : ''}
+                </div>
+            `).join('')}
+        </div>
+
+        <div class="section-card">
+            <h3>Trous dans l'argumentation</h3>
+            <ul style="margin-left: 20px; font-size: 0.85rem;">
+                ${filrouge.gaps.map(g => `<li style="margin-bottom: 8px;">${g}</li>`).join('')}
+            </ul>
+        </div>
+    `;
+}
+
+function renderSynthese() {
+    const { synthese } = DATA;
+    return `
+        <div class="section-card">
+            <h3>Ce qui marche bien</h3>
+            <div class="callout callout-good">
+                <ul style="margin-left: 15px;">
+                    ${synthese.positives.map(p => `<li>${p}</li>`).join('')}
+                </ul>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3>Recommandations prioritaires</h3>
+            <ol style="margin-left: 20px; font-size: 0.85rem;">
+                ${synthese.recommendations.map(r => `<li style="margin-bottom: 10px;"><strong>${r.title}</strong> — ${r.detail}</li>`).join('')}
+            </ol>
+        </div>
+    `;
+}
+
+function renderSources() {
+    const { sources } = DATA;
+    return `
+        <div class="section-card">
+            <h3>Sources disponibles dans le dossier</h3>
+            ${sources.available.map(s => `
+                <div class="source-item">
+                    <div>
+                        <div class="source-name">${s.name}</div>
+                        <div class="source-content">${s.content}</div>
+                    </div>
+                    <span class="source-status ${s.used ? '' : 'status-unused'}">${s.used ? '✓ Utilisé' : '✗ Non utilisé'}</span>
+                </div>
+            `).join('')}
+        </div>
+
+        <div class="section-card">
+            <h3>Données manquantes disponibles dans les sources</h3>
+            <ul style="margin-left: 20px; font-size: 0.85rem;">
+                ${sources.missingData.map(d => `<li style="margin-bottom: 8px;"><strong>${d.data}</strong> → ${d.source}</li>`).join('')}
+            </ul>
+        </div>
+    `;
+}
+
+function initTabs() {
+    document.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            tab.classList.add('active');
+            document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+        });
+    });
+}
+
+function initSlideRows() {
+    document.querySelectorAll('.slides-table tbody tr').forEach(row => {
+        row.addEventListener('click', () => {
+            const index = parseInt(row.dataset.slide);
+            toggleDetail(index);
+        });
+    });
+}
+
+function toggleDetail(index) {
+    const detail = document.getElementById('detail-' + index);
+    if (openSlideIndex === index) {
+        detail.classList.remove('open');
+        openSlideIndex = null;
+    } else {
+        document.querySelectorAll('.slide-detail').forEach(d => d.classList.remove('open'));
+        detail.classList.add('open');
+        openSlideIndex = index;
+        detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+}
+
+function closeDetail() {
+    document.querySelectorAll('.slide-detail').forEach(d => d.classList.remove('open'));
+    openSlideIndex = null;
+}
+
+// Render on load
+render();
+</script>
 
 </body>
 </html>

@@ -1,0 +1,172 @@
+{
+  "meta": {
+    "project": "example-project",
+    "type": "IM",
+    "scope": "section",
+    "scopeDetail": "marche",
+    "mode": "deep",
+    "created": "2026-01-13T14:30:00",
+    "lastUpdated": "2026-01-13T16:45:00"
+  },
+
+  "summary": {
+    "status": "needs-work",
+    "verdict": "Section solide sur les données mais manque de narrative et de conclusion actionable",
+    "counts": {
+      "blocker": 1,
+      "needsWork": 2,
+      "icReady": 1
+    },
+    "topActions": [
+      { "slide": 2, "priority": "high", "fix": "Sourcer le chiffre de marché 15.2 Mds€" },
+      { "slide": 1, "priority": "high", "fix": "Ajouter croissance YoY dans le header" },
+      { "slide": 3, "priority": "medium", "fix": "Expliciter le 'so what' en conclusion" }
+    ]
+  },
+
+  "sequenceReview": {
+    "status": "warning",
+    "narrativeFlow": "La progression logique est présente mais les transitions sont implicites",
+    "gaps": [
+      "Pas de transition explicite entre vue macro et focus régional"
+    ],
+    "redundancies": [
+      "Le message sur la croissance du marché est répété slides 1 et 3"
+    ],
+    "missingSlides": [
+      "Slide de conclusion 'So what pour l'investisseur' manquante"
+    ]
+  },
+
+  "slides": [
+    {
+      "id": 1,
+      "source": "slides/slide-01.png",
+      "title": "Aperçu du marché français de l'expertise comptable",
+      "status": "needs-work",
+
+      "investorQuestion": "Le marché est-il attractif et en croissance ?",
+      "verdict": "Données solides et pertinentes mais message principal noyé dans les détails",
+
+      "strengths": [
+        "Bon choix de métrique (TCAM vs croissance brute)",
+        "Données récentes (2024)",
+        "Split géographique pertinent"
+      ],
+
+      "actions": [
+        { "priority": "high", "fix": "Mettre le message clé (+X% TCAM) dans le titre" },
+        { "priority": "medium", "fix": "Réduire le nombre de data points de 8 à 4" },
+        { "priority": "low", "fix": "Harmoniser les couleurs du graphique" }
+      ],
+
+      "ddFlags": [
+        "Source du 15.2 Mds€ non citée - sera demandée en DD"
+      ],
+
+      "quickReview": {
+        "summary": "Slide informative mais message pas clair en 5 secondes",
+        "keyPoints": [
+          "Trop de chiffres, pas de hiérarchie",
+          "Le 'so what' n'est pas explicite",
+          "Bonnes données mais mal mises en valeur"
+        ]
+      },
+
+      "deepReview": {
+        "dimensions": {
+          "message": {
+            "name": "Message clé",
+            "verdict": "warning",
+            "content": "Le message principal (croissance du marché) existe mais n'est pas visible en 5 secondes. Il est noyé dans un titre descriptif 'Aperçu du marché' au lieu d'être affirmatif."
+          },
+          "evidence": {
+            "name": "Evidence",
+            "verdict": "good",
+            "content": "Données solides avec TCAM sur 5 ans, split régional, comparaison temporelle. Les chiffres sont crédibles et cohérents avec les sources sectorielles."
+          },
+          "defendability": {
+            "name": "Défendabilité",
+            "verdict": "warning",
+            "content": "Le chiffre de 15.2 Mds€ de taille de marché n'est pas sourcé. En IC ou DD, la question 'source?' sera posée immédiatement."
+          },
+          "calibration": {
+            "name": "Calibration",
+            "verdict": "good",
+            "content": "Ton approprié, ni survente ni sous-vente. Les chiffres sont présentés factuellement sans superlatifs injustifiés."
+          },
+          "clarity": {
+            "name": "Clarté visuelle",
+            "verdict": "warning",
+            "content": "Slide dense avec 8 data points. La hiérarchie visuelle n'est pas claire - l'œil ne sait pas où aller en premier. Ratio signal/bruit à améliorer."
+          },
+          "soWhat": {
+            "name": "So what investisseur",
+            "verdict": "critical",
+            "content": "Pas de conclusion actionable. L'investisseur voit des chiffres mais ne comprend pas pourquoi c'est positif pour la thèse d'investissement."
+          },
+          "conception": {
+            "name": "Conception / Angle",
+            "verdict": "good",
+            "content": "Bon choix de commencer par la vue macro du marché. L'angle 'taille + croissance' est le bon pour établir l'attractivité."
+          },
+          "benchmark": {
+            "name": "Benchmark",
+            "verdict": "warning",
+            "content": "Croissance présentée en absolu. Comparer vs GDP, vs autres professions réglementées, ou vs moyenne européenne renforcerait le message."
+          },
+          "momentum": {
+            "name": "Temporalité / Momentum",
+            "verdict": "good",
+            "content": "Tendance sur 5 ans visible, direction claire (croissance). Le momentum positif est démontré."
+          },
+          "thesis": {
+            "name": "Lien avec la thèse",
+            "verdict": "warning",
+            "content": "Le lien avec la thèse (marché porteur = opportunité de croissance) est implicite. Devrait être explicité en conclusion de slide."
+          }
+        }
+      },
+
+      "suggestions": {
+        "charts": [
+          {
+            "type": "bar-trend",
+            "data": "Évolution taille marché 2019-2024",
+            "why": "Un simple bar chart avec TCAM annoté serait plus lisible que le format actuel"
+          },
+          {
+            "type": "benchmark-bars",
+            "data": "Croissance EC vs GDP vs professions comparables",
+            "why": "Contextualise la performance et renforce le message 'marché attractif'"
+          }
+        ],
+        "design": [
+          {
+            "idea": "Titre affirmatif",
+            "detail": "Remplacer 'Aperçu du marché' par 'Un marché de 15 Mds€ en croissance de X% par an'"
+          },
+          {
+            "idea": "Réduire à 3 KPIs",
+            "detail": "Taille, Croissance, Position France vs Europe - le reste en annexe"
+          }
+        ],
+        "outOfTheBox": [
+          {
+            "idea": "Carte de chaleur régionale",
+            "detail": "Montrer visuellement où se concentre la croissance (AURA surperformant)"
+          }
+        ]
+      },
+
+      "redesign": {
+        "wireframe": "┌────────────────────────────────────────────┐\n│ Marché EC France: 15 Mds€, +4.2% TCAM      │\n│ [Titre = Message clé]                       │\n├────────────────────────────────────────────┤\n│ ┌──────────────┐   ┌────────────────────┐  │\n│ │   BAR CHART  │   │  3 KPIs            │  │\n│ │   2019-2024  │   │  • Taille: 15 Mds€ │  │\n│ │   avec TCAM  │   │  • TCAM: +4.2%     │  │\n│ │              │   │  • vs GDP: +1.8pts │  │\n│ └──────────────┘   └────────────────────┘  │\n├────────────────────────────────────────────┤\n│ SO WHAT: Marché structurellement porteur,  │\n│ croissance 2x supérieure au GDP national   │\n└────────────────────────────────────────────┘",
+        "changes": [
+          { "zone": "Titre", "avant": "Aperçu du marché de l'EC", "apres": "Marché EC: 15 Mds€, +4.2% TCAM" },
+          { "zone": "Corps", "avant": "8 data points dispersés", "apres": "1 chart + 3 KPIs sourcés" },
+          { "zone": "Pied", "avant": "Vide", "apres": "So what explicite avec benchmark GDP" }
+        ]
+      }
+    }
+  ]
+}

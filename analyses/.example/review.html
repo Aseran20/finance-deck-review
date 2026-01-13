@@ -19,8 +19,8 @@
             --border-subtle: #1e1e24;
 
             --text: #f4f4f5;
-            --text-secondary: #a1a1aa;
-            --text-muted: #71717a;
+            --text-secondary: #c8c8d0;
+            --text-muted: #9898a4;
 
             --accent: #c9a962;
             --accent-muted: rgba(201,169,98,0.15);
@@ -508,36 +508,6 @@
         }
         .inner-table tbody tr.clickable {
             cursor: pointer;
-        }
-
-        /* Dimension Content */
-        .dim-content {
-            display: none;
-            padding: 16px;
-            margin: 8px 0;
-            background: var(--bg-card);
-            border-radius: var(--radius);
-            border-left: 2px solid var(--accent);
-            font-size: 0.875rem;
-            line-height: 1.7;
-            color: var(--text-secondary);
-        }
-        .dim-content.open {
-            display: block;
-        }
-        .dim-content strong {
-            color: var(--text);
-        }
-
-        /* Expand indicator */
-        .expand-cell {
-            color: var(--text-muted);
-            font-size: 0.7rem;
-            text-align: center;
-            transition: transform 0.15s ease;
-        }
-        tr.expanded .expand-cell {
-            transform: rotate(180deg);
         }
 
         /* Suggestions Table */
@@ -1035,27 +1005,21 @@ function renderDimensionsTable(slide) {
             <table class="inner-table">
                 <thead>
                     <tr>
-                        <th>Dimension</th>
+                        <th style="width: 180px">Dimension</th>
                         <th style="width: 90px">Verdict</th>
-                        <th style="width: 40px"></th>
+                        <th>Analyse</th>
                     </tr>
                 </thead>
                 <tbody>
                     ${dims.map(([key, dim]) => `
-                        <tr class="clickable" onclick="toggleDim('${slide.id}', '${key}')">
+                        <tr>
                             <td style="font-weight: 500;">${dim.name}</td>
                             <td><span class="badge ${dim.verdict}">${dim.verdict}</span></td>
-                            <td class="expand-cell">▼</td>
+                            <td>${dim.content}</td>
                         </tr>
                     `).join('')}
                 </tbody>
             </table>
-            ${dims.map(([key, dim]) => `
-                <div class="dim-content" id="dim-${slide.id}-${key}">
-                    <strong>${dim.name}</strong><br><br>
-                    ${dim.content}
-                </div>
-            `).join('')}
         </div>
     `;
 }
@@ -1165,19 +1129,6 @@ function toggleSlide(slideId) {
         setTimeout(() => {
             card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }, 50);
-    }
-}
-
-function toggleDim(slideId, dimKey) {
-    event.stopPropagation();
-    const content = document.getElementById('dim-' + slideId + '-' + dimKey);
-    const isOpen = content.classList.contains('open');
-
-    // Close all dims in this slide
-    document.querySelectorAll(`[id^="dim-${slideId}-"]`).forEach(d => d.classList.remove('open'));
-
-    if (!isOpen) {
-        content.classList.add('open');
     }
 }
 

@@ -6,9 +6,11 @@ Analyse un deck M&A (PDF ou PNG) et genere une review structuree.
 
 ### 1. Detection des fichiers
 
-Cherche dans le dossier courant les fichiers a analyser :
+Scanne la racine du projet (`finance-deck-review/`) pour trouver :
 - Fichiers PDF (*.pdf)
 - Fichiers PNG (*.png)
+
+Ignore les dossiers (`analyses/`, `sources/`, `docs/`, etc.).
 
 Liste les fichiers trouves et demande confirmation.
 

@@ -251,72 +251,6 @@
         .badge.good { background: var(--ic-ready-bg); color: var(--ic-ready); }
 
         /* ══════════════════════════════════════════
-           SEQUENCE REVIEW
-           ══════════════════════════════════════════ */
-        .sequence-review {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-lg);
-            padding: 28px;
-            margin-bottom: 40px;
-        }
-        .sequence-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 20px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid var(--border-subtle);
-        }
-        .sequence-top h3 {
-            font-size: 0.7rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--text-muted);
-        }
-        .sequence-flow {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            margin-bottom: 24px;
-            line-height: 1.7;
-        }
-        .sequence-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-        }
-        .sequence-col h4 {
-            font-size: 0.65rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--text-muted);
-            margin-bottom: 12px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid var(--border-subtle);
-        }
-        .sequence-col ul {
-            list-style: none;
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-        }
-        .sequence-col li {
-            padding: 8px 0;
-            padding-left: 16px;
-            position: relative;
-        }
-        .sequence-col li::before {
-            content: '→';
-            position: absolute;
-            left: 0;
-            color: var(--text-muted);
-            font-size: 0.75rem;
-        }
-        .sequence-col li.ok { color: var(--ic-ready); }
-        .sequence-col li.ok::before { content: '✓'; color: var(--ic-ready); }
-
-        /* ══════════════════════════════════════════
            SLIDES
            ══════════════════════════════════════════ */
         .slides-section {
@@ -570,7 +504,6 @@
             body { padding: 20px; }
             .header { flex-direction: column; align-items: flex-start; gap: 20px; }
             .header-right { width: 100%; justify-content: space-between; }
-            .sequence-grid { grid-template-columns: 1fr; }
             .slide-header { grid-template-columns: 48px 1fr; }
             .slide-status { grid-column: 2; margin-top: 8px; width: fit-content; }
         }
@@ -879,40 +812,46 @@ function renderSequenceReview() {
     const seq = DATA.sequenceReview;
     if (!seq) return '';
 
+    // Build rows from gaps, redundancies, missing slides
+    const rows = [];
+    seq.gaps.forEach(g => rows.push({ type: 'Gap', content: g }));
+    seq.redundancies.forEach(r => rows.push({ type: 'Redondance', content: r }));
+    seq.missingSlides.forEach(m => rows.push({ type: 'Slide manquante', content: m }));
+
     return `
-        <div class="sequence-review">
-            <div class="sequence-top">
-                <h3>Analyse de Séquence</h3>
-                <span class="badge ${seq.status}">${seq.status}</span>
-            </div>
-            <p class="sequence-flow">${seq.narrativeFlow}</p>
-            <div class="sequence-grid">
-                <div class="sequence-col">
-                    <h4>Gaps</h4>
-                    <ul>
-                        ${seq.gaps.length > 0
-                            ? seq.gaps.map(g => `<li>${g}</li>`).join('')
-                            : '<li class="ok">Aucun gap identifié</li>'}
-                    </ul>
-                </div>
-                <div class="sequence-col">
-                    <h4>Redondances</h4>
-                    <ul>
-                        ${seq.redundancies.length > 0
-                            ? seq.redundancies.map(r => `<li>${r}</li>`).join('')
-                            : '<li class="ok">Aucune redondance</li>'}
-                    </ul>
-                </div>
-                <div class="sequence-col">
-                    <h4>Slides manquantes</h4>
-                    <ul>
-                        ${seq.missingSlides.length > 0
-                            ? seq.missingSlides.map(m => `<li>${m}</li>`).join('')
-                            : '<li class="ok">Séquence complète</li>'}
-                    </ul>
-                </div>
-            </div>
-        </div>
+        <div class="section-header"><h2>Analyse de séquence</h2></div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width: 100px">Status</th>
+                    <th>Flux narratif</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="badge ${seq.status}">${seq.status}</span></td>
+                    <td>${seq.narrativeFlow}</td>
+                </tr>
+            </tbody>
+        </table>
+        ${rows.length > 0 ? `
+            <table class="data-table" style="margin-top: -24px;">
+                <thead>
+                    <tr>
+                        <th style="width: 140px">Type</th>
+                        <th>Observation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${rows.map(row => `
+                        <tr>
+                            <td style="font-weight: 500;">${row.type}</td>
+                            <td>${row.content}</td>
+                        </tr>
+                    `).join('')}
+                </tbody>
+            </table>
+        ` : ''}
     `;
 }
 

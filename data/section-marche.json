@@ -1,0 +1,544 @@
+{
+  "meta": {
+    "project": "Projet Audrex",
+    "section": "Section Marché",
+    "date": "12 janvier 2026",
+    "pages": "19-23",
+    "reviewer": "À compléter"
+  },
+
+  "topIssues": [
+    {
+      "rank": 1,
+      "problem": "'Demande inélastique/captive' — claim central non prouvé",
+      "impact": "Un IC va challenger : 'Vous avez des données de churn ?' Sans preuve, l'argument de valorisation s'effondre.",
+      "slides": [1, 3],
+      "fix": "Ajouter donnée empirique : taux de rétention, durée moyenne relation client, % clients >5 ans"
+    },
+    {
+      "rank": 2,
+      "problem": "Aucune taille de marché en € (TAM)",
+      "impact": "Question #1 de tout investisseur. Sans TAM, impossible de dimensionner l'opportunité.",
+      "slides": [1],
+      "fix": "Ajouter TAM France (~€XX Mds) et TAM AURA (~€XX Mds)"
+    },
+    {
+      "rank": 3,
+      "problem": "Slide Tendances déconnectée d'Audrex",
+      "impact": "Slide générique qui pourrait être dans n'importe quel deck EC. Zéro valeur ajoutée pour la thèse.",
+      "slides": [5],
+      "fix": "Transformer en 'Tendances & Réponse Audrex' avec positionnement sur chaque tendance"
+    },
+    {
+      "rank": 4,
+      "problem": "Concurrence sans données quantitatives",
+      "impact": "On voit les acteurs mais pas leur taille. Impossible de positionner Audrex.",
+      "slides": [4],
+      "fix": "Ajouter CA/effectifs des top 5 concurrents + part de marché estimée Audrex"
+    },
+    {
+      "rank": 5,
+      "problem": "Transitions inter-slides absentes",
+      "impact": "Le fil rouge est implicite. Le lecteur doit reconstruire la logique lui-même.",
+      "slides": [1, 2, 3, 4, 5],
+      "fix": "Ajouter une phrase de transition en bas de chaque slide"
+    }
+  ],
+
+  "overview": {
+    "score": 6,
+    "verdict": "Section fonctionnelle mais plusieurs améliorations nécessaires avant IC",
+    "critical": 5,
+    "important": 8,
+    "nice": 3
+  },
+
+  "slides": [
+    {
+      "title": "Aperçu de la France",
+      "page": 19,
+      "score": 5,
+      "keyProblem": "Claims non prouvés + pas de TAM",
+      "dimensions": {
+        "message": {
+          "name": "Message clé",
+          "verdict": "warning",
+          "verdictText": "Problématique",
+          "content": "Le titre essaie de dire deux choses : croissance 38,3% + demande inélastique. C'est trop. Un titre = un message. 38,3% depuis 2018 = CAGR ~5,5%. Pourquoi ne pas le dire directement ? 'Demande inélastique' et 'clientèle fidèle' = même concept, redondant."
+        },
+        "evidence": {
+          "name": "Evidence",
+          "verdict": "critical",
+          "verdictText": "Insuffisant",
+          "content": "Le claim central ('demande inélastique') n'est pas prouvé. Un IC va demander : 'Quel est le taux de churn ? Quelle est la durée moyenne d'une relation client ?'",
+          "evidence": [
+            { "claim": "Croissance 38,3%", "proof": "Graphique indice base 100", "status": "check" },
+            { "claim": "22 194 experts-comptables", "proof": "Chiffre sourcé (Ordre EC)", "status": "check" },
+            { "claim": "20 362 sociétés", "proof": "Chiffre sourcé", "status": "check" },
+            { "claim": "Demande inélastique", "proof": "Mention cadre réglementaire", "status": "cross" },
+            { "claim": "Clientèle fidèle", "proof": "Aucune donnée", "status": "cross" },
+            { "claim": "TPE/PME = levier principal", "proof": "Affirmé sans %", "status": "warn" }
+          ]
+        },
+        "defendability": {
+          "name": "Défendabilité",
+          "verdict": "warning",
+          "verdictText": "Fragile",
+          "content": "Sources citées (Ordre EC, Insee) : OK. Chiffres de croissance : vérifiables. Mais 'demande inélastique' et 'faible rotation clientèle' n'ont aucune source empirique. Un acheteur sophistiqué va noter ces claims non prouvés et les utiliser en négociation."
+        },
+        "calibration": {
+          "name": "Calibration",
+          "verdict": "warning",
+          "verdictText": "Léger oversell",
+          "content": "<strong>Oversell :</strong> On affirme des qualités structurelles (inélasticité, fidélité) sans les prouver. 38,3% en headline sonne mieux que 5,5% CAGR — cherry-picking acceptable mais 'marketing'.<br><br><strong>Undersell :</strong> Pas de taille de marché en € (TAM), pas de comparaison vs PIB."
+        },
+        "visual": {
+          "name": "Clarté visuelle",
+          "verdict": "warning",
+          "verdictText": "Dense",
+          "content": "La carte domine visuellement mais ce n'est pas le message principal. Si le message = croissance, le graphique devrait dominer. Bullets denses, police petite. Le 'Focus régions' utile mais ajoute de la charge cognitive."
+        },
+        "sowhat": {
+          "name": "So what investisseur",
+          "verdict": "critical",
+          "verdictText": "Implicite",
+          "content": "L'investisseur doit déduire seul : croissance + fragmentation + stickiness = opportunité. Ce n'est pas dit. Il manque une phrase de conclusion qui fait le lien explicite."
+        },
+        "conception": {
+          "name": "Conception / Angle",
+          "verdict": "warning",
+          "verdictText": "À challenger",
+          "content": "La slide répond-elle à 'Le marché est-il attractif ?' Partiellement. <strong>Ce qui manque :</strong> Taille du marché en € (TAM), croissance vs PIB (benchmark), structure de concentration (top 10 = ?%), données de rétention client."
+        },
+        "benchmark": {
+          "name": "Benchmark",
+          "verdict": "critical",
+          "verdictText": "Absent",
+          "content": "Le 38,3% flotte dans le vide. C'est bien ou pas ? Par rapport à quoi ? Aucune comparaison vs PIB, vs autres secteurs services, vs autres pays européens."
+        },
+        "momentum": {
+          "name": "Temporalité",
+          "verdict": "warning",
+          "verdictText": "Non commenté",
+          "content": "2023→2024 semble plus fort (~7% vs ~5,5% moyen). Si la croissance accélère, c'est un point fort non exploité. Le graphique montre la tendance mais on ne la commente pas."
+        },
+        "thesis": {
+          "name": "Lien thèse",
+          "verdict": "critical",
+          "verdictText": "Absent",
+          "content": "Pas de transition vers 'et donc AURA est intéressante' ou 'et donc Audrex est bien positionné'. La slide flotte sans connexion explicite avec la suite."
+        }
+      },
+      "priorities": [
+        { "level": "critical", "issue": "'Demande inélastique' non prouvé", "action": "Ajouter donnée de rétention/churn (ex: 95% clients >5 ans)" },
+        { "level": "critical", "issue": "Pas de taille de marché en €", "action": "Ajouter TAM France (€XX Mds)" },
+        { "level": "important", "issue": "Titre à deux messages", "action": "Choisir un seul angle (croissance OU stickiness)" },
+        { "level": "important", "issue": "Aucun benchmark", "action": "Comparer croissance vs PIB France (+2,1%)" },
+        { "level": "important", "issue": "So what implicite", "action": "Ajouter phrase conclusion : 'Contexte favorable à la consolidation'" },
+        { "level": "nice", "issue": "Hiérarchie visuelle", "action": "Graphique croissance plus proéminent si c'est le message" }
+      ],
+      "outOfTheBox": [
+        {
+          "idea": "Angle alternatif : 'Marché de la consolidation'",
+          "detail": "Au lieu de présenter le marché EC, présenter le marché de la CONSOLIDATION EC. Chiffres : 10 transactions PE en 2020 → 192 en 2024 (Clearwater). Message : 'Un marché en pleine consolidation où les acquéreurs se multiplient'."
+        },
+        {
+          "idea": "Ajouter les multiples de transaction",
+          "detail": "Clearwater donne 8-10x EV/EBITDA pour France/Germany. Ça répond immédiatement à 'Combien ça se paye ?' et positionne le marché comme attractif pour le PE."
+        },
+        {
+          "idea": "Comparer avec UK/Germany",
+          "detail": "Le marché français est moins consolidé que UK. Opportunité de rattrapage. Source : Clearwater country breakdown."
+        }
+      ],
+      "redesign": "┌─────────────────────────────────────────────────────────────────────────────┐\n│  Aperçu du marché français de l'expertise comptable                         │\n│  UN MARCHÉ DE €XX MDS, +5,5%/AN, STRUCTURELLEMENT RÉSILIENT                │\n├─────────────────────────────────────────────────────────────────────────────┤\n│                                                                             │\n│  ┌─────────────────────────────┐    ┌─────────────────────────────────────┐ │\n│  │  TAILLE & CROISSANCE        │    │  POURQUOI LA DEMANDE EST CAPTIVE    │ │\n│  │                             │    │                                     │ │\n│  │  €XX Mds                    │    │  ┌─────┐                            │ │\n│  │  Taille du marché 2024      │    │  │ 95% │ des clients restent        │ │\n│  │                             │    │  └─────┘ >5 ans avec leur EC        │ │\n│  │  [GRAPHIQUE CROISSANCE]     │    │         (source: étude Ordre EC)    │ │\n│  │   +5,5% CAGR 2018-24        │    │                                     │ │\n│  │   (vs +2,1% PIB France)     │    │  • Obligation légale (PCG)          │ │\n│  │                             │    │  • Coût de switching élevé          │ │\n│  │  Accélération récente :     │    │  • Relation de confiance            │ │\n│  │  +7% en 2023-24             │    │                                     │ │\n│  └─────────────────────────────┘    └─────────────────────────────────────┘ │\n│                                                                             │\n│  ┌─────────────────────────────────────────────────────────────────────────┐│\n│  │  FRAGMENTATION = OPPORTUNITÉ DE CONSOLIDATION                           ││\n│  │                                                                         ││\n│  │  Top 10 = X% du marché │ ~20 000 cabinets fragmentés                   ││\n│  │  ████░░░░░░░░░░░░░░░░░│░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ ││\n│  │                                                                         ││\n│  │  Multiples : 8-10x EV/EBITDA (source: Clearwater 2024)                  ││\n│  └─────────────────────────────────────────────────────────────────────────┘│\n│                                                                             │\n│  → La région AURA représente X% de ce marché...                            │\n└─────────────────────────────────────────────────────────────────────────────┘",
+      "redesignChanges": [
+        { "element": "Titre", "before": "2 messages", "after": "1 message + TAM", "why": "Clarté" },
+        { "element": "Taille marché", "before": "Absente", "after": "€XX Mds en grand", "why": "Question #1 investisseur" },
+        { "element": "Croissance", "before": "38,3% sur 6 ans", "after": "5,5% CAGR + accélération", "why": "Benchmark + momentum" },
+        { "element": "Demande captive", "before": "Affirmé", "after": "Chiffre 95% + 3 raisons", "why": "Prouvé" },
+        { "element": "Carte France", "before": "Grande, centrale", "after": "Supprimée", "why": "Pas le message" },
+        { "element": "Multiples", "before": "Absent", "after": "8-10x EV/EBITDA", "why": "Contexte valorisation" },
+        { "element": "Transition", "before": "Absente", "after": "Phrase vers AURA", "why": "Fil rouge" }
+      ]
+    },
+    {
+      "title": "Aperçu région AURA (1/2)",
+      "page": 20,
+      "score": 7,
+      "keyProblem": "Pas de lien explicite avec l'EC",
+      "dimensions": {
+        "message": {
+          "name": "Message clé",
+          "verdict": "good",
+          "verdictText": "Clair",
+          "content": "'AURA = 2ème région économique française, tissu industriel solide' — Un message unique, compréhensible. Bien."
+        },
+        "evidence": {
+          "name": "Evidence",
+          "verdict": "good",
+          "verdictText": "Bon",
+          "content": "Les données sont solides et sourcées (Manageo, Insee).",
+          "evidence": [
+            { "claim": "2ème région économique", "proof": "Graphique nombre d'entreprises", "status": "check" },
+            { "claim": "1,6M d'entreprises en AURA", "proof": "Chiffre sourcé", "status": "check" },
+            { "claim": "95% TPE/PME", "proof": "Chiffre sourcé", "status": "check" },
+            { "claim": "CAGR 3,2% PIB/hab", "proof": "Graphique évolution", "status": "check" },
+            { "claim": "Tissu industriel dense", "proof": "Affirmé sans donnée", "status": "warn" }
+          ]
+        },
+        "defendability": {
+          "name": "Défendabilité",
+          "verdict": "good",
+          "verdictText": "Bon",
+          "content": "Sources citées (Manageo, Insee). Chiffres vérifiables. Pas de claims non prouvés majeurs."
+        },
+        "calibration": {
+          "name": "Calibration",
+          "verdict": "good",
+          "verdictText": "Bien calibré",
+          "content": "Pas d'oversell. Les chiffres parlent d'eux-mêmes. Présentation factuelle."
+        },
+        "visual": {
+          "name": "Clarté visuelle",
+          "verdict": "good",
+          "verdictText": "Bon",
+          "content": "Deux graphiques clairs, bullets bien structurés, hiérarchie correcte."
+        },
+        "sowhat": {
+          "name": "So what investisseur",
+          "verdict": "warning",
+          "verdictText": "Partiel",
+          "content": "L'investisseur comprend qu'AURA est importante. Mais le lien avec 'donc c'est bien pour l'expertise comptable' n'est pas explicite. On parle d'économie générale, pas encore d'EC."
+        },
+        "benchmark": {
+          "name": "Benchmark",
+          "verdict": "good",
+          "verdictText": "Présent",
+          "content": "AURA vs autres régions = bon benchmark. On voit clairement le positionnement relatif."
+        },
+        "momentum": {
+          "name": "Temporalité",
+          "verdict": "good",
+          "verdictText": "Présent",
+          "content": "CAGR 3,2% sur 2018-2023 montre la tendance de croissance économique régionale."
+        },
+        "thesis": {
+          "name": "Lien thèse",
+          "verdict": "warning",
+          "verdictText": "Implicite",
+          "content": "On comprend qu'AURA est dynamique, mais le lien avec Audrex n'est pas fait. Slide de contexte sans pont vers l'entreprise."
+        }
+      },
+      "priorities": [
+        { "level": "important", "issue": "So what implicite", "action": "Ajouter '→ Fort vivier de clients TPE/PME pour les EC'" },
+        { "level": "nice", "issue": "Lien avec EC", "action": "Mentionner pourquoi tissu PME = bon pour expertise comptable" }
+      ],
+      "outOfTheBox": [
+        {
+          "idea": "Fusionner avec slide suivante",
+          "detail": "Deux slides AURA = peut-être une de trop. L'économie générale pourrait être condensée en 1/3 de slide, laissant plus de place au marché EC spécifique."
+        },
+        {
+          "idea": "Ajouter le TAM AURA",
+          "detail": "Si on a dit €XX Mds pour la France (slide 1), dire ici : 'AURA = €X Mds, soit X% du marché national'. Cohérence du fil rouge."
+        },
+        {
+          "idea": "Focus sur les pôles économiques clés",
+          "detail": "Lyon, Grenoble, stations alpines. Montrer où est la richesse = où sont les clients EC."
+        }
+      ],
+      "redesign": "┌─────────────────────────────────────────────────────────────────────────────┐\n│  Région AURA : 2ème économie française, fort vivier de clients TPE/PME     │\n├─────────────────────────────────────────────────────────────────────────────┤\n│                                                                             │\n│  ┌──────────────────────────────────────┐  ┌──────────────────────────────┐ │\n│  │  POIDS ÉCONOMIQUE                    │  │  POURQUOI C'EST BON POUR EC  │ │\n│  │                                      │  │                              │ │\n│  │  #2 région française                 │  │  1,6M entreprises            │ │\n│  │  1,6M d'entreprises                  │  │  dont 95% TPE/PME            │ │\n│  │  +3,2% CAGR PIB/hab                  │  │  = Cœur de cible EC          │ │\n│  │                                      │  │                              │ │\n│  │  [Graphique régions]                 │  │  TAM AURA : €X Mds           │ │\n│  │                                      │  │  (X% du marché national)     │ │\n│  └──────────────────────────────────────┘  └──────────────────────────────┘ │\n│                                                                             │\n│  ┌─────────────────────────────────────────────────────────────────────────┐│\n│  │  PÔLES ÉCONOMIQUES CLÉS                                                 ││\n│  │  Lyon (métropole) • Grenoble (tech) • Savoies (tourisme alpin)         ││\n│  │  = Concentration de la demande EC dans ces zones                        ││\n│  └─────────────────────────────────────────────────────────────────────────┘│\n│                                                                             │\n│  → Dans cette région, la demande EC se concentre dans...                   │\n└─────────────────────────────────────────────────────────────────────────────┘",
+      "redesignChanges": [
+        { "element": "Titre", "before": "Générique AURA", "after": "+ 'vivier clients TPE/PME'", "why": "Lien avec EC explicite" },
+        { "element": "TAM AURA", "before": "Absent", "after": "€X Mds (X% national)", "why": "Cohérence avec slide 1" },
+        { "element": "Lien EC", "before": "Implicite", "after": "Encadré 'Pourquoi bon pour EC'", "why": "So what explicite" },
+        { "element": "Pôles", "before": "Non mentionnés", "after": "Lyon/Grenoble/Savoies", "why": "Prépare slide suivante" },
+        { "element": "Transition", "before": "Absente", "after": "Vers demande EC", "why": "Fil rouge" }
+      ]
+    },
+    {
+      "title": "Aperçu région AURA (2/2)",
+      "page": 21,
+      "score": 7,
+      "keyProblem": "Demande 'récurrente' non prouvée",
+      "dimensions": {
+        "message": {
+          "name": "Message clé",
+          "verdict": "good",
+          "verdictText": "Clair",
+          "content": "'Demande EC concentrée dans pôles économiques/touristiques, stable et relationnelle' — Bon message, pertinent pour l'investisseur."
+        },
+        "evidence": {
+          "name": "Evidence",
+          "verdict": "warning",
+          "verdictText": "Partiel",
+          "content": "Bons chiffres sur le marché AURA, mais 'demande récurrente, résiliente' non prouvé quantitativement.",
+          "evidence": [
+            { "claim": "2 494 experts-comptables AURA", "proof": "Chiffre sourcé", "status": "check" },
+            { "claim": "2 604 sociétés EC", "proof": "Chiffre sourcé", "status": "check" },
+            { "claim": "+10% depuis 2018", "proof": "Graphique évolution", "status": "check" },
+            { "claim": "Demande récurrente, résiliente", "proof": "Affirmé sans donnée", "status": "warn" },
+            { "claim": "Cabinets Audrex positionnés", "proof": "Carte visuelle", "status": "check" }
+          ]
+        },
+        "visual": {
+          "name": "Clarté visuelle",
+          "verdict": "warning",
+          "verdictText": "Dense",
+          "content": "La carte est utile et montre bien Audrex. Mais beaucoup d'informations sur une slide. Le graphique d'évolution en bas est un peu écrasé."
+        },
+        "sowhat": {
+          "name": "So what investisseur",
+          "verdict": "good",
+          "verdictText": "Bon",
+          "content": "On commence à voir Audrex sur la carte. L'investisseur comprend le positionnement géographique. C'est la bonne slide : elle fait le pont entre AURA et l'entreprise."
+        },
+        "thesis": {
+          "name": "Lien thèse",
+          "verdict": "good",
+          "verdictText": "Bon",
+          "content": "Audrex apparaît sur la carte avec ses 8 bureaux. Le lien commence à se faire visuellement."
+        }
+      },
+      "priorities": [
+        { "level": "important", "issue": "'Demande récurrente' non prouvé", "action": "Même fix que slide 1 : données de rétention" },
+        { "level": "nice", "issue": "Densité visuelle", "action": "Alléger ou splitter en 2 slides" }
+      ],
+      "outOfTheBox": [
+        {
+          "idea": "Mettre Audrex en évidence sur la carte",
+          "detail": "Les 8 bureaux Audrex devraient être plus visibles (couleur différente, plus gros). C'est le moment où l'investisseur 'voit' l'asset pour la première fois."
+        },
+        {
+          "idea": "Ajouter la couverture géographique",
+          "detail": "Audrex couvre X% de la population AURA, ou X% du PIB régional. Quantifier l'empreinte."
+        },
+        {
+          "idea": "Teaser les zones blanches",
+          "detail": "Montrer les zones où Audrex n'est PAS = opportunités M&A. 'Gap analysis' visuelle."
+        }
+      ],
+      "redesign": "┌─────────────────────────────────────────────────────────────────────────────┐\n│  Le marché EC en AURA : 2 600 cabinets, +10% depuis 2018                   │\n│  AUDREX POSITIONNÉ SUR LES PÔLES ÉCONOMIQUES CLÉS                          │\n├─────────────────────────────────────────────────────────────────────────────┤\n│                                                                             │\n│  ┌────────────────────────────────────────────────────────────────────────┐ │\n│  │                           CARTE AURA                                   │ │\n│  │                                                                        │ │\n│  │      ★ Lyon (siège)                                                    │ │\n│  │      ● Bureaux Audrex (8)         ○ Zones non couvertes               │ │\n│  │      ■ Concurrents principaux         (opportunités M&A)              │ │\n│  │                                                                        │ │\n│  │   Couverture Audrex : X% du PIB régional                              │ │\n│  └────────────────────────────────────────────────────────────────────────┘ │\n│                                                                             │\n│  ┌──────────────────────────────┐  ┌────────────────────────────────────┐  │\n│  │  MARCHÉ EC AURA              │  │  CARACTÉRISTIQUES DEMANDE          │  │\n│  │  2 494 EC • 2 604 sociétés   │  │  • Récurrente (X% rétention)       │  │\n│  │  +10% depuis 2018            │  │  • Relationnelle (durée moy: X ans)│  │\n│  │  TAM : €X Mds                │  │  • Concentrée (3 pôles = X%)       │  │\n│  └──────────────────────────────┘  └────────────────────────────────────┘  │\n│                                                                             │\n│  → Face à cette demande, voici le paysage concurrentiel...                 │\n└─────────────────────────────────────────────────────────────────────────────┘",
+      "redesignChanges": [
+        { "element": "Carte", "before": "Audrex peu visible", "after": "Audrex en évidence + zones blanches", "why": "Focus sur l'asset" },
+        { "element": "Couverture", "before": "Non quantifiée", "after": "X% PIB régional", "why": "Dimensionner l'empreinte" },
+        { "element": "Demande récurrente", "before": "Affirmé", "after": "X% rétention, durée moy", "why": "Prouvé" },
+        { "element": "Opportunités M&A", "before": "Absent", "after": "Zones non couvertes visibles", "why": "Thèse croissance externe" },
+        { "element": "Transition", "before": "Absente", "after": "Vers concurrence", "why": "Fil rouge" }
+      ]
+    },
+    {
+      "title": "Concurrence Savoie / Haute-Savoie",
+      "page": 22,
+      "score": 6,
+      "keyProblem": "Pas de données quantitatives concurrents",
+      "dimensions": {
+        "message": {
+          "name": "Message clé",
+          "verdict": "good",
+          "verdictText": "Clair",
+          "content": "'Audrex bien implanté stratégiquement face aux concurrents régionaux' — Message clair et pertinent."
+        },
+        "evidence": {
+          "name": "Evidence",
+          "verdict": "warning",
+          "verdictText": "Qualitatif",
+          "content": "Le mapping est correct mais il n'y a pas de données quantitatives sur les concurrents (CA, nombre de clients, parts de marché). Impossible de vraiment comparer.",
+          "evidence": [
+            { "claim": "Marché fragmenté", "proof": "Mapping visuel", "status": "check" },
+            { "claim": "Typologie d'acteurs", "proof": "Liste catégorisée", "status": "check" },
+            { "claim": "Audrex = 8 bureaux", "proof": "Mentionné", "status": "check" },
+            { "claim": "Concurrents directs identifiés", "proof": "Encadré vert", "status": "check" },
+            { "claim": "Position relative Audrex", "proof": "Aucune donnée CA/PDM", "status": "cross" },
+            { "claim": "Avantage concurrentiel Audrex", "proof": "Non explicité", "status": "cross" }
+          ]
+        },
+        "sowhat": {
+          "name": "So what investisseur",
+          "verdict": "warning",
+          "verdictText": "Partiel",
+          "content": "L'investisseur voit le paysage concurrentiel mais pas : la part de marché d'Audrex, ce qui différencie Audrex des concurrents, pourquoi Audrex peut gagner. Question anticipée : 'OK je vois les concurrents, mais pourquoi Audrex va gagner ?'"
+        },
+        "conception": {
+          "name": "Conception / Angle",
+          "verdict": "warning",
+          "verdictText": "Incomplet",
+          "content": "<strong>Ce qui manque :</strong> Données quantitatives sur les concurrents (CA, effectifs), part de marché estimée d'Audrex, avantages concurrentiels d'Audrex, dynamique M&A récente dans la zone."
+        },
+        "momentum": {
+          "name": "Temporalité",
+          "verdict": "critical",
+          "verdictText": "Absent",
+          "content": "Pas d'évolution du paysage concurrentiel. Y a-t-il eu des acquisitions récentes ? Des consolidations ? Le rapport Auraïa liste plusieurs transactions (Implid/EMZ notamment en AURA) qui ne sont pas mentionnées."
+        }
+      },
+      "priorities": [
+        { "level": "important", "issue": "Pas de données quantitatives", "action": "Ajouter CA/effectifs des principaux concurrents" },
+        { "level": "important", "issue": "Pas de différenciation Audrex", "action": "Expliquer pourquoi Audrex peut gagner (spécialisation tourisme alpin ?)" },
+        { "level": "important", "issue": "Pas de momentum M&A", "action": "Mentionner transactions récentes (Implid/EMZ, etc.)" }
+      ],
+      "outOfTheBox": [
+        {
+          "idea": "Transformer en 'Competitive positioning'",
+          "detail": "Au lieu de juste lister les concurrents, positionner Audrex sur une matrice 2x2 (ex: Taille vs Spécialisation, ou CA vs Croissance). Montre visuellement pourquoi Audrex est intéressant."
+        },
+        {
+          "idea": "Ajouter le contexte M&A régional",
+          "detail": "Implid racheté par EMZ en AURA. Montrer que les PE s'intéressent à la région = validation externe de l'opportunité."
+        },
+        {
+          "idea": "Identifier les cibles M&A potentielles",
+          "detail": "Parmi les concurrents listés, lesquels pourraient être des cibles pour Audrex ? Encadrer en pointillés les 'acquisition targets'. Montre la thèse de croissance externe."
+        },
+        {
+          "idea": "Spécialisation tourisme alpin comme moat",
+          "detail": "Si Audrex a une expertise spécifique (stations de ski, hôtellerie de montagne), c'est un avantage concurrentiel défendable. Le mettre en avant."
+        }
+      ],
+      "redesign": "┌─────────────────────────────────────────────────────────────────────────────┐\n│  Paysage concurrentiel : marché fragmenté, Audrex bien positionné          │\n├─────────────────────────────────────────────────────────────────────────────┤\n│                                                                             │\n│  ┌─────────────────────────────────────────────────────────────────────────┐│\n│  │  POSITIONNEMENT CONCURRENTIEL (Savoie / Haute-Savoie)                   ││\n│  │                                                                         ││\n│  │         CA (€M)                                                         ││\n│  │           ▲                                                             ││\n│  │       15+ │         ○ Implid (racheté EMZ)                              ││\n│  │           │                                                             ││\n│  │       10  │    ★ AUDREX          ○ Groupe Y                             ││\n│  │           │                                                             ││\n│  │        5  │  ┈┈○┈┈    ○           ○                                     ││\n│  │           │  Cible?  Cabinet A   Cabinet B                              ││\n│  │           └──────────────────────────────────────▶ Nb bureaux           ││\n│  │               2      4      6      8     10                             ││\n│  └─────────────────────────────────────────────────────────────────────────┘│\n│                                                                             │\n│  ┌──────────────────────────────┐  ┌────────────────────────────────────┐  │\n│  │  AVANTAGES AUDREX            │  │  DYNAMIQUE M&A RÉGIONALE           │  │\n│  │                              │  │                                    │  │\n│  │  • 8 bureaux (maillage)      │  │  • Implid → EMZ (2023)             │  │\n│  │  • Spécialisation tourisme   │  │  • [Autre transaction]             │  │\n│  │    alpin (stations, hôtels)  │  │                                    │  │\n│  │  • X% PDM Savoies            │  │  = Les PE s'intéressent à la zone  │  │\n│  └──────────────────────────────┘  └────────────────────────────────────┘  │\n│                                                                             │\n│  → Ce marché évolue sous l'effet de tendances structurelles...             │\n└─────────────────────────────────────────────────────────────────────────────┘",
+      "redesignChanges": [
+        { "element": "Format", "before": "Liste de concurrents", "after": "Matrice positionnement", "why": "Visualise avantage Audrex" },
+        { "element": "Données concurrents", "before": "Noms uniquement", "after": "CA + taille", "why": "Comparaison quantitative" },
+        { "element": "Avantages Audrex", "before": "Implicite", "after": "Encadré dédié", "why": "Répond à 'pourquoi Audrex gagne'" },
+        { "element": "M&A régional", "before": "Absent", "after": "Transactions récentes", "why": "Validation PE" },
+        { "element": "Cibles potentielles", "before": "Absent", "after": "Identifiées en pointillés", "why": "Thèse croissance externe" },
+        { "element": "Transition", "before": "Absente", "after": "Vers tendances", "why": "Fil rouge" }
+      ]
+    },
+    {
+      "title": "Tendances clés",
+      "page": 23,
+      "score": 5,
+      "keyProblem": "Déconnecté d'Audrex, pas de données",
+      "dimensions": {
+        "message": {
+          "name": "Message clé",
+          "verdict": "good",
+          "verdictText": "Clair",
+          "content": "'Les évolutions structurelles génèrent des opportunités liées au digital' — 5 tendances identifiées : Digitalisation, Recrutement, Pluridisciplinarité, ESG, Succession."
+        },
+        "evidence": {
+          "name": "Evidence",
+          "verdict": "warning",
+          "verdictText": "Faible",
+          "content": "Toutes les tendances sont affirmées sans données quantitatives. C'est du 'tout le monde le sait' mais ça ne prouve rien. Manque : % cabinets avec IA, taux de turnover, âge moyen EC, % CA services adjacents.",
+          "evidence": [
+            { "claim": "Digitalisation/IA", "proof": "Argumentaire qualitatif", "status": "warn" },
+            { "claim": "Pénurie de talents", "proof": "Affirmé sans chiffres", "status": "warn" },
+            { "claim": "Pluridisciplinarité", "proof": "Affirmé sans chiffres", "status": "warn" },
+            { "claim": "ESG/Reporting", "proof": "Affirmé sans chiffres", "status": "warn" },
+            { "claim": "Problème succession", "proof": "Affirmé sans chiffres", "status": "warn" }
+          ]
+        },
+        "defendability": {
+          "name": "Défendabilité",
+          "verdict": "warning",
+          "verdictText": "Faible",
+          "content": "Un investisseur sceptique peut dire : 'OK, ce sont des tendances générales, mais avez-vous des chiffres ?' Le rapport Clearwater a des données précises (staff churn 10-20%, etc.) qui ne sont pas utilisées."
+        },
+        "sowhat": {
+          "name": "So what investisseur",
+          "verdict": "critical",
+          "verdictText": "Absent",
+          "content": "Les tendances sont listées mais pas connectées à Audrex. L'investisseur se demande : 'OK et alors ? Audrex fait quoi face à ça ?' La slide flotte sans utilité pour la thèse d'investissement."
+        },
+        "thesis": {
+          "name": "Lien thèse",
+          "verdict": "critical",
+          "verdictText": "Absent",
+          "content": "Aucune connexion avec Audrex. C'est une slide de contexte générique qui pourrait être dans n'importe quel deck EC. Manque : comment Audrex répond à chaque tendance."
+        }
+      },
+      "priorities": [
+        { "level": "critical", "issue": "Aucun lien avec Audrex", "action": "Ajouter colonne 'Réponse Audrex' pour chaque tendance" },
+        { "level": "important", "issue": "Tendances sans données", "action": "Ajouter au moins 1 chiffre par tendance (Clearwater, H2A)" },
+        { "level": "important", "issue": "So what absent", "action": "Conclure par '→ Audrex bien positionné car...'" }
+      ],
+      "outOfTheBox": [
+        {
+          "idea": "Transformer en 'Thèse d'investissement'",
+          "detail": "Cette slide devrait être le CLIMAX de la section marché. Au lieu de tendances génériques, montrer comment chaque tendance BÉNÉFICIE à Audrex. C'est la slide qui dit 'et donc Audrex est bien positionné'."
+        },
+        {
+          "idea": "Format tableau avec scoring",
+          "detail": "Tendance | Enjeu secteur | Position Audrex (●●●○○) | Opportunité. Permet de voir d'un coup d'œil où Audrex est fort/faible."
+        },
+        {
+          "idea": "Ajouter les chiffres Clearwater",
+          "detail": "Staff churn 10-20%, EBITDA margin 15-25%, organic growth 3-8%. Ces benchmarks donnent du poids aux tendances."
+        },
+        {
+          "idea": "Identifier le 'right to win'",
+          "detail": "Parmi ces 5 tendances, sur laquelle Audrex a-t-il un avantage UNIQUE ? C'est ça le 'right to win' que l'investisseur cherche."
+        }
+      ],
+      "redesign": "┌─────────────────────────────────────────────────────────────────────────────┐\n│  Tendances sectorielles : pourquoi Audrex est bien positionné              │\n├─────────────────────────────────────────────────────────────────────────────┤\n│                                                                             │\n│  ┌─────────────────────────────────────────────────────────────────────────┐│\n│  │ TENDANCE        │ ENJEU SECTEUR           │ POSITION AUDREX │ OPPORTUNITÉ││\n│  ├─────────────────┼─────────────────────────┼─────────────────┼────────────┤│\n│  │ Digitalisation  │ Automatisation tâches   │ ●●●●○           │ Efficacité ││\n│  │                 │ répétitives             │ [Outils X, Y]   │ +X% marge  ││\n│  ├─────────────────┼─────────────────────────┼─────────────────┼────────────┤│\n│  │ Recrutement     │ Staff churn 10-20%      │ ●●●○○           │ Rétention  ││\n│  │                 │ (Clearwater)            │ [Turnover: X%]  │ talents    ││\n│  ├─────────────────┼─────────────────────────┼─────────────────┼────────────┤│\n│  │ Pluridiscip.    │ Services adjacents      │ ●●●●●           │ Cross-sell ││\n│  │                 │ = croissance            │ [X% CA hors EC] │ +X% CA     ││\n│  ├─────────────────┼─────────────────────────┼─────────────────┼────────────┤│\n│  │ ESG             │ Nouvelles obligations   │ ●●○○○           │ Nouvelle   ││\n│  │                 │ reporting               │ [En dév?]       │ offre      ││\n│  ├─────────────────┼─────────────────────────┼─────────────────┼────────────┤│\n│  │ Succession      │ 45% EC >55 ans          │ ●●●●○           │ Pipeline   ││\n│  │                 │ (Ordre EC)              │ [X cibles ident]│ M&A        ││\n│  └─────────────────────────────────────────────────────────────────────────┘│\n│                                                                             │\n│  ┌─────────────────────────────────────────────────────────────────────────┐│\n│  │  RIGHT TO WIN : Audrex combine [spécialisation tourisme alpin] +       ││\n│  │  [maillage 8 bureaux] + [X% services adjacents] = plateforme idéale    ││\n│  │  pour consolider le marché Savoies/AURA                                ││\n│  └─────────────────────────────────────────────────────────────────────────┘│\n│                                                                             │\n│  → Découvrons maintenant l'entreprise Audrex en détail...                  │\n└─────────────────────────────────────────────────────────────────────────────┘",
+      "redesignChanges": [
+        { "element": "Titre", "before": "Tendances génériques", "after": "'Pourquoi Audrex bien positionné'", "why": "Lien thèse explicite" },
+        { "element": "Format", "before": "Liste de tendances", "after": "Tableau avec scoring", "why": "Position Audrex visible" },
+        { "element": "Données", "before": "Affirmations", "after": "Chiffres Clearwater/Ordre", "why": "Crédibilité" },
+        { "element": "Right to win", "before": "Absent", "after": "Encadré synthèse", "why": "Climax section marché" },
+        { "element": "Transition", "before": "Absente", "after": "Vers section Entreprise", "why": "Fil rouge global" }
+      ]
+    }
+  ],
+
+  "filrouge": {
+    "sequence": [
+      { "slide": "France", "question": "Le marché français est-il attractif ?", "status": "warn", "statusText": "Partiellement" },
+      { "slide": "AURA (1/2)", "question": "Pourquoi AURA ?", "status": "check", "statusText": "Oui" },
+      { "slide": "AURA (2/2)", "question": "Où est la demande EC en AURA ?", "status": "check", "statusText": "Oui" },
+      { "slide": "Concurrence", "question": "Qui sont les concurrents ?", "status": "check", "statusText": "Oui" },
+      { "slide": "Tendances", "question": "Quelles sont les dynamiques ?", "status": "warn", "statusText": "Oui mais déconnecté" }
+    ],
+    "transitions": [
+      { "from": "Slide 1", "to": "Slide 2", "expected": "'AURA représente X% de ce marché...'", "present": false },
+      { "from": "Slide 2", "to": "Slide 3", "expected": "'Dans cette région, la demande EC se concentre...'", "present": false },
+      { "from": "Slide 3", "to": "Slide 4", "expected": "'Face à cette demande, voici le paysage concurrentiel...'", "present": false },
+      { "from": "Slide 4", "to": "Slide 5", "expected": "'Ce marché évolue sous l'effet de...'", "present": false },
+      { "from": "Slide 5", "to": "Suite", "expected": "'Audrex est bien positionné car...'", "present": false }
+    ],
+    "gaps": [
+      "<strong>Pas de taille de marché en €</strong> — L'investisseur ne sait pas si c'est un marché de 1Md€ ou 10Md€",
+      "<strong>Pas de multiples de transaction</strong> — Combien ça se paye ? (Clearwater dit 8-10x pour France/Germany)",
+      "<strong>Pas de données de rétention</strong> — Le claim 'demande captive' n'est pas prouvé",
+      "<strong>Pas de lien tendances → Audrex</strong> — La slide 5 flotte sans connexion avec l'entreprise"
+    ]
+  },
+
+  "synthese": {
+    "positives": [
+      "Séquence logique (France → AURA → Concurrence → Tendances)",
+      "Visuels globalement clairs et professionnels",
+      "Sources citées (Ordre EC, Insee, Manageo)",
+      "Positionnement géographique d'Audrex visible (carte slide 3)",
+      "Mapping concurrentiel utile et lisible (slide 4)"
+    ],
+    "recommendations": [
+      { "title": "Ajouter une donnée de rétention client", "detail": "Churn rate, durée moyenne relation, % clients >5 ans. C'est ce qui prouve le claim 'demande captive'." },
+      { "title": "Ajouter la taille du marché en €", "detail": "TAM France, TAM AURA. Question basique qu'un investisseur pose en premier." },
+      { "title": "Ajouter des benchmarks", "detail": "Croissance vs PIB (+2,1%), multiples de transaction (8-10x selon Clearwater)." },
+      { "title": "Connecter la slide tendances à Audrex", "detail": "Transformer en 'Tendances et réponse Audrex' avec une colonne positionnement." },
+      { "title": "Ajouter des transitions explicites", "detail": "Une phrase en bas de chaque slide qui fait le pont vers la suivante." }
+    ]
+  },
+
+  "sources": {
+    "available": [
+      { "name": "Clearwater - Future of Accounting Services", "content": "Multiples EV/EBITDA (8-10x France), KPIs benchmarks, tendances PE, transactions EU", "used": false },
+      { "name": "Auraïa - Consolidation du marché", "content": "Transactions PE récentes (COGEP/Waterland, Ansemble/Cervinvest, Implid/EMZ...)", "used": false },
+      { "name": "Auraïa - Entretiens consolidateurs", "content": "Insights qualitatifs sur stratégies d'acquisition et critères de valorisation", "used": false },
+      { "name": "Crédit Agricole - Étude de marché EC 2023", "content": "Données sectorielles détaillées sur le marché français", "used": false },
+      { "name": "H2A - Rapport annuel 2024", "content": "Données de marché et tendances profession", "used": false },
+      { "name": "LPC - Classement 2025", "content": "Ranking des cabinets par CA et effectifs", "used": false }
+    ],
+    "missingData": [
+      { "data": "Multiples de transaction", "source": "Clearwater (8-10x EV/EBITDA pour France/Germany)" },
+      { "data": "Transactions PE récentes", "source": "Auraïa (COGEP, Ansemble, Implid, Numans, Summa...)" },
+      { "data": "KPIs benchmarks secteur", "source": "Clearwater (EBITDA margin 15-25%, organic growth 3-8%, staff churn 10-20%)" },
+      { "data": "Nombre de transactions PE EU", "source": "Clearwater (10 en 2020 → 192 en 2024)" },
+      { "data": "Âge moyen des EC / problème succession", "source": "H2A, Ordre des EC" }
+    ]
+  }
+}

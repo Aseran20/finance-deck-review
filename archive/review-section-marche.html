@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Section Marché — Projet Audrex</title>
+    <style>
+        :root {
+            --critical: #dc2626;
+            --important: #f59e0b;
+            --nice-to-have: #eab308;
+            --good: #16a34a;
+            --neutral: #6b7280;
+            --bg-light: #f8fafc;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: #fff;
+            color: #1e293b;
+        }
+
+        h1 {
+            font-size: 2rem;
+            border-bottom: 3px solid #1e40af;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: #1e40af;
+            margin-top: 40px;
+            padding: 10px 15px;
+            background: #eff6ff;
+            border-left: 4px solid #1e40af;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            color: #334155;
+            margin-top: 30px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h4 {
+            font-size: 1rem;
+            color: #475569;
+            margin-top: 20px;
+        }
+
+        .meta {
+            background: var(--bg-light);
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+            color: var(--neutral);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+            border: 1px solid var(--border);
+        }
+
+        th {
+            background: #f1f5f9;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background: #fafafa;
+        }
+
+        .verdict {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .verdict-critical { background: #fef2f2; color: var(--critical); }
+        .verdict-warning { background: #fffbeb; color: var(--important); }
+        .verdict-good { background: #f0fdf4; color: var(--good); }
+        .verdict-neutral { background: #f8fafc; color: var(--neutral); }
+
+        .priority-critical {
+            background: var(--critical);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        .priority-important {
+            background: var(--important);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        .priority-nice {
+            background: var(--nice-to-have);
+            color: #1e293b;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .callout {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .callout-rule {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .callout-problem {
+            background: #fef2f2;
+            border-left: 4px solid var(--critical);
+        }
+
+        .callout-question {
+            background: #fffbeb;
+            border-left: 4px solid var(--important);
+        }
+
+        .callout-good {
+            background: #f0fdf4;
+            border-left: 4px solid var(--good);
+        }
+
+        .slide-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .slide-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .slide-page {
+            font-size: 0.9rem;
+            color: var(--neutral);
+            background: var(--bg-light);
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .wireframe {
+            background: #1e293b;
+            color: #94a3b8;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 0.75rem;
+            overflow-x: auto;
+            white-space: pre;
+            line-height: 1.4;
+        }
+
+        .summary-box {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 30px 0;
+        }
+
+        .summary-box h3 {
+            color: white;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            margin-top: 0;
+        }
+
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .score-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .score-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e40af;
+        }
+
+        .score-label {
+            font-size: 0.8rem;
+            color: var(--neutral);
+        }
+
+        .check { color: var(--good); }
+        .cross { color: var(--critical); }
+        .warn { color: var(--important); }
+
+        .toc {
+            background: var(--bg-light);
+            padding: 20px 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .toc ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .toc li {
+            padding: 5px 0;
+        }
+
+        .toc a {
+            color: #1e40af;
+            text-decoration: none;
+        }
+
+        .toc a:hover {
+            text-decoration: underline;
+        }
+
+        @media print {
+            body { padding: 20px; }
+            .slide-card { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+<h1>Review Section Marche — Projet Audrex</h1>
+
+<div class="meta">
+    <strong>Date de review :</strong> 12 janvier 2026 &nbsp;|&nbsp;
+    <strong>Reviewer :</strong> [A completer] &nbsp;|&nbsp;
+    <strong>Slides analysees :</strong> 5 (pages 19-23 du deck)
+</div>
+
+<div class="toc">
+    <strong>Sommaire</strong>
+    <ul>
+        <li><a href="#overview">1. Vue d'ensemble de la section</a></li>
+        <li><a href="#slides">2. Analyse slide par slide</a></li>
+        <li><a href="#filrouge">3. Analyse du fil rouge</a></li>
+        <li><a href="#synthese">4. Synthese globale</a></li>
+        <li><a href="#sources">5. Sources non exploitees</a></li>
+    </ul>
+</div>
+
+<!-- ==================== SECTION 1 ==================== -->
+<h2 id="overview">1. Vue d'ensemble de la section</h2>
+
+<h4>Objectif de la section</h4>
+<p>Repondre a la question investisseur : <strong>"Le marche de l'expertise comptable en France, et particulierement en AURA, est-il attractif pour un investissement ?"</strong></p>
+
+<h4>Verdict global</h4>
+<table>
+    <tr>
+        <th>Critere</th>
+        <th>Evaluation</th>
+    </tr>
+    <tr>
+        <td>Message principal</td>
+        <td><span class="verdict verdict-warning">Present mais dilue sur trop de slides</span></td>
+    </tr>
+    <tr>
+        <td>Evidence</td>
+        <td><span class="verdict verdict-critical">Claims forts non prouves (inelasticite, fidelite)</span></td>
+    </tr>
+    <tr>
+        <td>Fil rouge</td>
+        <td><span class="verdict verdict-warning">Logique mais transitions absentes</span></td>
+    </tr>
+    <tr>
+        <td>Utilite investisseur</td>
+        <td><span class="verdict verdict-warning">Bonne intention, execution a ameliorer</span></td>
+    </tr>
+</table>
+
+<div class="callout callout-problem">
+    <strong>Synthese :</strong> La section couvre les bons sujets (France → AURA → Concurrence → Tendances) mais souffre de plusieurs faiblesses : claims non prouves, donnees manquantes (taille marche en €, multiples), et absence de "so what" explicite.
+</div>
+
+<!-- ==================== SECTION 2 ==================== -->
+<h2 id="slides">2. Analyse slide par slide</h2>
+
+<!-- SLIDE 1 -->
+<div class="slide-card">
+    <div class="slide-header">
+        <span class="slide-title">Slide 1 : Apercu de la France</span>
+        <span class="slide-page">Page 19</span>
+    </div>
+
+    <h4>Message cle <span class="verdict verdict-warning">Problematique</span></h4>
+    <p>Le titre essaie de dire deux choses : croissance 38,3% + demande inelastique. C'est trop.</p>
+    <ul>
+        <li>38,3% depuis 2018 = CAGR ~5,5%. Pourquoi ne pas dire 5,5% directement ?</li>
+        <li>"Demande inelastique" et "clientele fidele" = meme concept, redondant</li>
+    </ul>
+
+    <div class="callout callout-rule">
+        <strong>Regle :</strong> Un titre = un message. Si l'investisseur ne peut pas le repeter en 5 secondes, c'est rate.
+    </div>
+
+    <h4>Evidence <span class="verdict verdict-critical">Insuffisant</span></h4>
+    <table>
+        <tr>
+            <th>Affirmation</th>
+            <th>Preuve</th>
+            <th>Verdict</th>
+        </tr>
+        <tr>
+            <td>Croissance 38,3%</td>
+            <td>Graphique indice base 100</td>
+            <td><span class="check">OK</span></td>
+        </tr>
+        <tr>
+            <td>22 194 experts-comptables</td>
+            <td>Chiffre source</td>
+            <td><span class="check">OK</span></td>
+        </tr>
+        <tr>
+            <td>Demande inelastique</td>
+            <td>Mention cadre reglementaire</td>
+            <td><span class="cross">Argument logique, pas de preuve</span></td>
+        </tr>
+        <tr>
+            <td>Clientele fidele</td>
+            <td>Rien</td>
+            <td><span class="cross">Aucune donnee</span></td>
+        </tr>
+    </table>
+
+    <div class="callout callout-problem">
+        <strong>Probleme critique :</strong> "Demande inelastique" est l'argument cle pour justifier un multiple eleve. Mais c'est une affirmation gratuite. Un IC va demander : "Quel est le taux de churn ? Quelle est la duree moyenne d'une relation client ?"
+    </div>
+
+    <h4>Defendabilite <span class="verdict verdict-warning">Fragile</span></h4>
+    <ul>
+        <li><span class="check">Sources citees (Ordre des EC, Insee)</span></li>
+        <li><span class="check">Chiffres de croissance verifiables</span></li>
+        <li><span class="cross">"Demande inelastique" : pas de source empirique</span></li>
+        <li><span class="cross">"Faible rotation clientele" : aucune donnee</span></li>
+    </ul>
+
+    <h4>Calibration <span class="verdict verdict-warning">Leger oversell</span></h4>
+    <p><strong>Oversell :</strong> On affirme des qualites structurelles (inelasticite, fidelite) sans les prouver</p>
+    <p><strong>Undersell :</strong> Pas de taille de marche en € (TAM), pas de comparaison vs PIB</p>
+
+    <h4>So what investisseur <span class="verdict verdict-critical">Implicite</span></h4>
+    <p>L'investisseur doit deduire seul : croissance + fragmentation + stickiness = opportunite. Ce n'est pas dit.</p>
+
+    <h4>Synthese priorites</h4>
+    <table>
+        <tr>
+            <th>Priorite</th>
+            <th>Point</th>
+            <th>Action</th>
+        </tr>
+        <tr>
+            <td><span class="priority-critical">CRITIQUE</span></td>
+            <td>"Demande inelastique" non prouve</td>
+            <td>Ajouter donnee de retention/churn</td>
+        </tr>
+        <tr>
+            <td><span class="priority-critical">CRITIQUE</span></td>
+            <td>Pas de taille de marche en €</td>
+            <td>Ajouter le TAM</td>
+        </tr>
+        <tr>
+            <td><span class="priority-important">IMPORTANT</span></td>
+            <td>Titre a deux messages</td>
+            <td>Choisir un seul angle</td>
+        </tr>
+        <tr>
+            <td><span class="priority-important">IMPORTANT</span></td>
+            <td>Aucun benchmark</td>
+            <td>Comparer vs PIB</td>
+        </tr>
+        <tr>
+            <td><span class="priority-nice">NICE-TO-HAVE</span></td>
+            <td>Hierarchie visuelle</td>
+            <td>Graphique croissance plus proéminent</td>
+        </tr>
+    </table>
+
+    <h4>Redesign propose</h4>
+    <div class="wireframe">┌─────────────────────────────────────────────────────────────────────────────┐
+│  Apercu de la France                                                        │
+│  UN MARCHE DE €XX MDS EN CROISSANCE DE 5,5% PAR AN,                        │
+│  PORTE PAR UNE BASE CLIENT TPE/PME STRUCTURELLEMENT CAPTIVE                │
+├─────────────────────────────────────────────────────────────────────────────┤
+│  ┌─────────────────────────────┐    ┌─────────────────────────────────────┐ │
+│  │  TAILLE & CROISSANCE        │    │  POURQUOI LA DEMANDE EST CAPTIVE    │ │
+│  │                             │    │                                     │ │
+│  │  €XX Mds                    │    │  ┌─────┐                            │ │
+│  │  Taille du marche 2024      │    │  │ 95% │ des clients restent        │ │
+│  │                             │    │  └─────┘ >5 ans avec leur EC        │ │
+│  │  [GRAPHIQUE CROISSANCE]     │    │                                     │ │
+│  │   +5,5% CAGR 2018-24        │    │  • Obligation legale (PCG)          │ │
+│  │   (vs +2,1% PIB France)     │    │  • Cout de switching eleve          │ │
+│  │                             │    │  • Relation de confiance            │ │
+│  └─────────────────────────────┘    └─────────────────────────────────────┘ │
+│  ┌─────────────────────────────────────────────────────────────────────────┐│
+│  │  → Contexte favorable aux strategies de consolidation regionale         ││
+│  └─────────────────────────────────────────────────────────────────────────┘│
+└─────────────────────────────────────────────────────────────────────────────┘</div>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide-card">
+    <div class="slide-header">
+        <span class="slide-title">Slide 2 : Apercu region AURA (1/2)</span>
+        <span class="slide-page">Page 20</span>
+    </div>
+
+    <h4>Message cle <span class="verdict verdict-good">Clair</span></h4>
+    <p>"AURA = 2eme region economique francaise, tissu industriel solide" — Un message unique, comprehensible.</p>
+
+    <h4>Evidence <span class="verdict verdict-good">Bon</span></h4>
+    <table>
+        <tr>
+            <th>Affirmation</th>
+            <th>Preuve</th>
+            <th>Verdict</th>
+        </tr>
+        <tr>
+            <td>2eme region economique</td>
+            <td>Graphique nombre d'entreprises</td>
+            <td><span class="check">OK</span></td>
+        </tr>
+        <tr>
+            <td>1,6M d'entreprises en AURA</td>
+            <td>Chiffre</td>
+            <td><span class="check">OK</span></td>
+        </tr>
+        <tr>
+            <td>95% TPE/PME</td>
+            <td>Chiffre</td>
+            <td><span class="check">OK</span></td>
+        </tr>
+        <tr>
+            <td>CAGR 3,2% PIB/hab</td>
+            <td>Graphique</td>
+            <td><span class="check">OK</span></td>
+        </tr>
+    </table>
+
+    <h4>So what investisseur <span class="verdict verdict-warning">Partiel</span></h4>
+    <p>L'investisseur comprend qu'AURA est importante. Mais le lien avec "donc c'est bien pour l'expertise comptable" n'est pas explicite.</p>
+
+    <h4>Synthese priorites</h4>
+    <table>
+        <tr>
+            <th>Priorite</th>
+            <th>Point</th>
+            <th>Action</th>
+        </tr>
+        <tr>
+            <td><span class="priority-important">IMPORTANT</span></td>
+            <td>So what implicite</td>
+            <td>Ajouter "→ Fort vivier de clients TPE/PME pour les EC"</td>
+        </tr>
+    </table>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide-card">
+    <div class="slide-header">
+        <span class="slide-title">Slide 3 : Apercu region AURA (2/2)</span>
+        <span class="slide-page">Page 21</span>
+    </div>
+
+    <h4>Message cle <span class="verdict verdict-good">Clair</span></h4>
+    <p>"Demande EC concentree dans poles economiques/touristiques, stable et relationnelle"</p>
+
+    <h4>Evidence <span class="verdict verdict-warning">Partiel</span></h4>
+    <table>
+        <tr>
+            <th>Affirmation</th>
+            <th>Preuve</th>
+            <th>Verdict</th>
+        </tr>
+        <tr>
+            <td>2 494 experts-comptables AURA</td>
+            <td>Chiffre</td>
+            <td><span class="check">OK</span></td>
+        </tr>
+        <tr>
+            <td>+10% depuis 2018</td>
+            <td>Graphique</td>
+            <td><span class="check">OK</span></td>
+        </tr>
+        <tr>
+            <td>Demande recurrente, resiliente</td>
+            <td>Affirme</td>
+            <td><span class="warn">Pas de preuve quantitative</span></td>
+        </tr>
+        <tr>
+            <td>Cabinets Audrex positionnes</td>
+            <td>Carte</td>
+            <td><span class="check">Visuel clair</span></td>
+        </tr>
+    </table>
+
+    <div class="callout callout-good">
+        <strong>Point positif :</strong> Audrex apparait sur la carte. Le lien avec l'entreprise commence a se faire.
+    </div>
+
+    <h4>Synthese priorites</h4>
+    <table>
+        <tr>
+            <th>Priorite</th>
+            <th>Point</th>
+            <th>Action</th>
+        </tr>
+        <tr>
+            <td><span class="priority-important">IMPORTANT</span></td>
+            <td>"Demande recurrente" non prouve</td>
+            <td>Meme fix que slide 1</td>
+        </tr>
+        <tr>
+            <td><span class="priority-nice">NICE-TO-HAVE</span></td>
+            <td>Densite visuelle</td>
+            <td>Alleger ou splitter</td>
+        </tr>
+    </table>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide-card">
+    <div class="slide-header">
+        <span class="slide-title">Slide 4 : Concurrence Savoie / Haute-Savoie</span>
+        <span class="slide-page">Page 22</span>
+    </div>
+
+    <h4>Message cle <span class="verdict verdict-good">Clair</span></h4>
+    <p>"Audrex bien implante strategiquement face aux concurrents regionaux"</p>
+
+    <h4>Evidence <span class="verdict verdict-warning">Qualitatif</span></h4>
+    <p>Le mapping est correct mais il n'y a pas de donnees quantitatives sur les concurrents (CA, nombre de clients, parts de marche).</p>
+
+    <h4>So what investisseur <span class="verdict verdict-warning">Partiel</span></h4>
+    <p>L'investisseur voit le paysage concurrentiel mais pas :</p>
+    <ul>
+        <li>La part de marche d'Audrex</li>
+        <li>Ce qui differencie Audrex des concurrents</li>
+        <li>Pourquoi Audrex peut gagner</li>
+    </ul>
+
+    <div class="callout callout-question">
+        <strong>Question investisseur anticipee :</strong> "OK je vois les concurrents, mais pourquoi Audrex va gagner ?"
+    </div>
+
+    <h4>Synthese priorites</h4>
+    <table>
+        <tr>
+            <th>Priorite</th>
+            <th>Point</th>
+            <th>Action</th>
+        </tr>
+        <tr>
+            <td><span class="priority-important">IMPORTANT</span></td>
+            <td>Pas de donnees quantitatives</td>
+            <td>Ajouter CA/effectifs des principaux concurrents</td>
+        </tr>
+        <tr>
+            <td><span class="priority-important">IMPORTANT</span></td>
+            <td>Pas de differenciation Audrex</td>
+            <td>Expliquer pourquoi Audrex peut gagner</td>
+        </tr>
+    </table>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide-card">
+    <div class="slide-header">
+        <span class="slide-title">Slide 5 : Tendances cles</span>
+        <span class="slide-page">Page 23</span>
+    </div>
+
+    <h4>Message cle <span class="verdict verdict-good">Clair</span></h4>
+    <p>"Les evolutions structurelles generent des opportunites liees au digital"</p>
+    <p>5 tendances identifiees : Digitalisation, Recrutement, Pluridisciplinarite, ESG, Succession.</p>
+
+    <h4>Evidence <span class="verdict verdict-warning">Faible</span></h4>
+    <p>Toutes les tendances sont affirmees sans donnees quantitatives. C'est du "tout le monde le sait" mais ca ne prouve rien.</p>
+
+    <h4>So what investisseur <span class="verdict verdict-critical">Absent</span></h4>
+    <p>Les tendances sont listees mais pas connectees a :</p>
+    <ul>
+        <li>Pourquoi c'est bon pour Audrex</li>
+        <li>Comment Audrex se positionne sur chaque tendance</li>
+        <li>Ce que l'investisseur peut en faire</li>
+    </ul>
+
+    <div class="callout callout-problem">
+        <strong>Probleme :</strong> Aucune connexion avec Audrex. L'investisseur se demande : "OK et alors ? Audrex fait quoi face a ca ?"
+    </div>
+
+    <h4>Synthese priorites</h4>
+    <table>
+        <tr>
+            <th>Priorite</th>
+            <th>Point</th>
+            <th>Action</th>
+        </tr>
+        <tr>
+            <td><span class="priority-critical">CRITIQUE</span></td>
+            <td>Aucun lien avec Audrex</td>
+            <td>Ajouter comment Audrex repond a chaque tendance</td>
+        </tr>
+        <tr>
+            <td><span class="priority-important">IMPORTANT</span></td>
+            <td>Tendances sans donnees</td>
+            <td>Ajouter au moins 1 chiffre par tendance</td>
+        </tr>
+        <tr>
+            <td><span class="priority-important">IMPORTANT</span></td>
+            <td>So what absent</td>
+            <td>Conclure par "→ Audrex bien positionne car..."</td>
+        </tr>
+    </table>
+</div>
+
+<!-- ==================== SECTION 3 ==================== -->
+<h2 id="filrouge">3. Analyse du fil rouge</h2>
+
+<h4>Sequence logique</h4>
+<table>
+    <tr>
+        <th>#</th>
+        <th>Slide</th>
+        <th>Question implicite</th>
+        <th>Repond ?</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>France</td>
+        <td>Le marche francais est-il attractif ?</td>
+        <td><span class="warn">Partiellement</span></td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>AURA (1/2)</td>
+        <td>Pourquoi AURA ?</td>
+        <td><span class="check">Oui</span></td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>AURA (2/2)</td>
+        <td>Ou est la demande EC en AURA ?</td>
+        <td><span class="check">Oui</span></td>
+    </tr>
+    <tr>
+        <td>4</td>
+        <td>Concurrence</td>
+        <td>Qui sont les concurrents ?</td>
+        <td><span class="check">Oui</span></td>
+    </tr>
+    <tr>
+        <td>5</td>
+        <td>Tendances</td>
+        <td>Quelles sont les dynamiques ?</td>
+        <td><span class="warn">Oui mais deconnecte</span></td>
+    </tr>
+</table>
+
+<div class="callout callout-rule">
+    <strong>Verdict :</strong> La sequence est logique (France → AURA → Concurrence → Tendances) mais les transitions sont absentes.
+</div>
+
+<h4>Transitions manquantes</h4>
+<table>
+    <tr>
+        <th>Entre</th>
+        <th>Transition attendue</th>
+        <th>Presente ?</th>
+    </tr>
+    <tr>
+        <td>Slide 1 → 2</td>
+        <td>"AURA represente X% de ce marche..."</td>
+        <td><span class="cross">Non</span></td>
+    </tr>
+    <tr>
+        <td>Slide 2 → 3</td>
+        <td>"Dans cette region, la demande EC se concentre..."</td>
+        <td><span class="warn">Implicite</span></td>
+    </tr>
+    <tr>
+        <td>Slide 3 → 4</td>
+        <td>"Face a cette demande, voici le paysage concurrentiel..."</td>
+        <td><span class="cross">Non</span></td>
+    </tr>
+    <tr>
+        <td>Slide 4 → 5</td>
+        <td>"Ce marche evolue sous l'effet de..."</td>
+        <td><span class="cross">Non</span></td>
+    </tr>
+    <tr>
+        <td>Slide 5 → Suite</td>
+        <td>"Audrex est bien positionne car..."</td>
+        <td><span class="cross">Non</span></td>
+    </tr>
+</table>
+
+<h4>Trous dans l'argumentation</h4>
+<ol>
+    <li><strong>Pas de taille de marche en €</strong> — L'investisseur ne sait pas si c'est un marche de 1Md€ ou 10Md€</li>
+    <li><strong>Pas de multiples de transaction</strong> — Combien ca se paye ?</li>
+    <li><strong>Pas de donnees de retention</strong> — Le claim "demande captive" n'est pas prouve</li>
+    <li><strong>Pas de lien tendances → Audrex</strong> — La slide 5 flotte</li>
+</ol>
+
+<!-- ==================== SECTION 4 ==================== -->
+<h2 id="synthese">4. Synthese globale</h2>
+
+<h4>Top 5 des problemes critiques</h4>
+<table>
+    <tr>
+        <th>#</th>
+        <th>Probleme</th>
+        <th>Impact</th>
+        <th>Slides</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>"Demande inelastique/captive" non prouve</td>
+        <td>Affaiblit l'argument de valorisation</td>
+        <td>1, 3</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Pas de taille de marche en €</td>
+        <td>Question basique sans reponse</td>
+        <td>1</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Tendances deconnectees d'Audrex</td>
+        <td>Slide 5 inutile en l'etat</td>
+        <td>5</td>
+    </tr>
+    <tr>
+        <td>4</td>
+        <td>Pas de donnees concurrentielles quantitatives</td>
+        <td>Difficile de positionner Audrex</td>
+        <td>4</td>
+    </tr>
+    <tr>
+        <td>5</td>
+        <td>Transitions absentes</td>
+        <td>Le fil rouge est implicite</td>
+        <td>Toutes</td>
+    </tr>
+</table>
+
+<div class="callout callout-good">
+    <strong>Ce qui marche bien :</strong>
+    <ul>
+        <li>Sequence logique (France → AURA → Concurrence → Tendances)</li>
+        <li>Visuels globalement clairs</li>
+        <li>Sources citees</li>
+        <li>Positionnement geographique d'Audrex visible (slide 3)</li>
+        <li>Mapping concurrentiel utile (slide 4)</li>
+    </ul>
+</div>
+
+<h4>Recommandations prioritaires</h4>
+<ol>
+    <li><strong>Ajouter une donnee de retention client</strong> — Churn rate, duree moyenne relation, % clients >5 ans</li>
+    <li><strong>Ajouter la taille du marche en €</strong> — TAM France, TAM AURA</li>
+    <li><strong>Ajouter des benchmarks</strong> — Croissance vs PIB, multiples de transaction (Clearwater dit 8-10x pour France)</li>
+    <li><strong>Connecter la slide tendances a Audrex</strong> — Transformer en "Tendances et reponse Audrex"</li>
+    <li><strong>Ajouter des transitions explicites</strong> — Une phrase en bas de chaque slide</li>
+</ol>
+
+<!-- ==================== SECTION 5 ==================== -->
+<h2 id="sources">5. Sources non exploitees</h2>
+
+<h4>Sources disponibles dans le dossier Marche</h4>
+<table>
+    <tr>
+        <th>Source</th>
+        <th>Contenu potentiel</th>
+        <th>Utilise ?</th>
+    </tr>
+    <tr>
+        <td>Clearwater - Future of Accounting Services</td>
+        <td>Multiples EV/EBITDA (8-10x France), KPIs benchmarks, tendances PE</td>
+        <td><span class="cross">Non</span></td>
+    </tr>
+    <tr>
+        <td>Auraia - Consolidation du marche</td>
+        <td>Transactions PE recentes (COGEP, Ansemble, Implid...)</td>
+        <td><span class="cross">Non</span></td>
+    </tr>
+    <tr>
+        <td>Auraia - Entretiens consolidateurs</td>
+        <td>Insights qualitatifs sur le marche</td>
+        <td><span class="cross">Non</span></td>
+    </tr>
+    <tr>
+        <td>Credit Agricole - Etude de marche EC 2023</td>
+        <td>Donnees sectorielles detaillees</td>
+        <td><span class="warn">A verifier</span></td>
+    </tr>
+</table>
+
+<h4>Donnees manquantes qui existent dans les sources</h4>
+<ul>
+    <li><strong>Multiples de transaction</strong> → Clearwater (8-10x EV/EBITDA pour France)</li>
+    <li><strong>Transactions PE recentes</strong> → Auraia (COGEP/Waterland, Ansemble/Cervinvest, Implid/EMZ)</li>
+    <li><strong>KPIs benchmarks</strong> → Clearwater (EBITDA margin 15-25%, organic growth 3-8%, staff churn 10-20%)</li>
+    <li><strong>Nombre de transactions PE</strong> → Clearwater (10 en 2020 → 192 en 2024 en Europe)</li>
+</ul>
+
+<!-- ==================== SCORE ==================== -->
+<div class="summary-box">
+    <h3>Score global de la section</h3>
+    <div class="score-grid">
+        <div class="score-item">
+            <div class="score-value">6/10</div>
+            <div class="score-label">Message</div>
+        </div>
+        <div class="score-item">
+            <div class="score-value">5/10</div>
+            <div class="score-label">Evidence</div>
+        </div>
+        <div class="score-item">
+            <div class="score-value">6/10</div>
+            <div class="score-label">Defendabilite</div>
+        </div>
+        <div class="score-item">
+            <div class="score-value">7/10</div>
+            <div class="score-label">Clarte visuelle</div>
+        </div>
+        <div class="score-item">
+            <div class="score-value">6/10</div>
+            <div class="score-label">Fil rouge</div>
+        </div>
+        <div class="score-item">
+            <div class="score-value">6/10</div>
+            <div class="score-label">Utilite investisseur</div>
+        </div>
+    </div>
+    <p style="text-align: center; margin-top: 20px; font-size: 1.1rem;">
+        <strong>Score moyen : 6/10</strong> — Section fonctionnelle mais plusieurs ameliorations necessaires avant presentation a un IC.
+    </p>
+</div>
+
+</body>
+</html>

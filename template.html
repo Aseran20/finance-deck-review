@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide Review</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #09090b;
+            --bg-card: #0c0c0e;
+            --bg-hover: #18181b;
+            --bg-muted: #27272a;
+            --border: #27272a;
+            --text: #fafafa;
+            --text-muted: #a1a1aa;
+            --accent: #e4e4e7;
+            --accent-muted: rgba(228,228,231,0.15);
+            --critical: #ef4444;
+            --critical-bg: rgba(239,68,68,0.1);
+            --important: #f59e0b;
+            --important-bg: rgba(245,158,11,0.1);
+            --nice: #facc15;
+            --good: #22c55e;
+            --good-bg: rgba(34,197,94,0.1);
+            --radius: 8px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 20px 0 30px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 30px;
+        }
+        .header h1 { font-size: 1.5rem; font-weight: 600; }
+        .header-meta { font-size: 0.8rem; color: var(--text-muted); margin-top: 5px; }
+
+        .header-right { display: flex; align-items: center; gap: 20px; }
+
+        .score-box {
+            text-align: center;
+        }
+        .score-value { font-size: 2.5rem; font-weight: 700; color: var(--text); }
+        .score-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; }
+
+        .severity-bar {
+            display: flex;
+            gap: 15px;
+            font-size: 0.8rem;
+        }
+        .severity-item { display: flex; align-items: center; gap: 5px; }
+        .severity-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        .severity-dot.critical { background: var(--critical); }
+        .severity-dot.important { background: var(--important); }
+        .severity-dot.nice { background: var(--nice); }
+
+        /* TOP ISSUES */
+        .top-issues {
+            margin-bottom: 30px;
+        }
+        .top-issues h2 {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 15px;
+        }
+        .issues-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .issue-item {
+            display: grid;
+            grid-template-columns: 30px 1fr auto;
+            gap: 15px;
+            align-items: start;
+            padding: 15px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--critical);
+            border-radius: var(--radius);
+        }
+        .issue-rank {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--critical);
+        }
+        .issue-content { flex: 1; }
+        .issue-problem { font-weight: 600; font-size: 0.9rem; margin-bottom: 5px; }
+        .issue-impact { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px; }
+        .issue-fix {
+            font-size: 0.75rem;
+            padding: 6px 10px;
+            background: var(--bg-muted);
+            border-radius: 4px;
+            color: var(--text);
+        }
+        .issue-slides {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        /* TABS */
+        .tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+        }
+        .tab {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 8px 16px;
+            cursor: pointer;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+        .tab:hover { background: var(--bg-hover); color: var(--text); }
+        .tab.active { background: var(--bg-muted); color: var(--text); border: 1px solid var(--border); }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* SLIDES TABLE */
+        .slides-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+        .slides-table th {
+            text-align: left;
+            padding: 12px 15px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border);
+            font-weight: 500;
+        }
+        .slides-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        .slides-table tr:hover {
+            background: var(--bg-card);
+        }
+        .slides-table tr { cursor: pointer; }
+
+        .slide-num {
+            width: 30px;
+            height: 30px;
+            background: var(--bg-muted);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        .slide-title-cell { font-weight: 500; }
+        .slide-page { font-size: 0.75rem; color: var(--text-muted); }
+        .slide-score-cell { font-weight: 700; font-size: 1.1rem; }
+        .slide-problem {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            max-width: 300px;
+        }
+
+        .mini-badges { display: flex; gap: 5px; }
+        .mini-badge {
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.65rem;
+            font-weight: 600;
+        }
+        .mini-badge.critical { background: var(--critical-bg); color: var(--critical); }
+        .mini-badge.important { background: var(--important-bg); color: var(--important); }
+        .mini-badge.good { background: var(--good-bg); color: var(--good); }
+
+        /* SLIDE DETAIL PANEL */
+        .slide-detail {
+            display: none;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            margin: 10px 0 20px;
+            padding: 25px;
+        }
+        .slide-detail.open { display: block; }
+
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+        .detail-title { font-size: 1.1rem; font-weight: 600; }
+        .detail-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        /* DETAIL SECTIONS */
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .detail-section {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+        }
+        .detail-section h3 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            letter-spacing: 0.05em;
+        }
+
+        /* DIMENSIONS COMPACT */
+        .dimensions-compact {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+        .dim-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            background: var(--bg-card);
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+        .dim-name { color: var(--text-muted); }
+        .dim-verdict {
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        .dim-verdict.critical { background: var(--critical-bg); color: var(--critical); }
+        .dim-verdict.warning { background: var(--important-bg); color: var(--important); }
+        .dim-verdict.good { background: var(--good-bg); color: var(--good); }
+
+        /* PRIORITIES LIST */
+        .priorities-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .priority-row {
+            display: flex;
+            gap: 10px;
+            align-items: start;
+            font-size: 0.8rem;
+        }
+        .priority-tag {
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+        .priority-tag.critical { background: var(--critical); color: white; }
+        .priority-tag.important { background: var(--important); color: black; }
+        .priority-tag.nice { background: var(--nice); color: black; }
+        .priority-text { color: var(--text-muted); }
+        .priority-text strong { color: var(--text); }
+
+        /* OUT OF THE BOX */
+        .ideas-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .idea-item {
+            padding: 12px;
+            background: var(--bg-card);
+            border-radius: 6px;
+            border-left: 2px solid var(--important);
+        }
+        .idea-title {
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            color: var(--important);
+        }
+        .idea-detail {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* REDESIGN */
+        .redesign-section {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid var(--border);
+        }
+        .redesign-section h3 {
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .redesign-section h3::before {
+            content: "✨";
+        }
+        .redesign-wireframe {
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 0.65rem;
+            white-space: pre;
+            overflow-x: auto;
+            padding: 20px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--text-muted);
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+
+        .changes-table {
+            width: 100%;
+            font-size: 0.8rem;
+            border-collapse: collapse;
+        }
+        .changes-table th {
+            text-align: left;
+            padding: 8px 12px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border);
+        }
+        .changes-table td {
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--border);
+        }
+        .changes-table .before { color: var(--critical); text-decoration: line-through; opacity: 0.7; }
+        .changes-table .after { color: var(--good); }
+        .changes-table .why { color: var(--text-muted); font-style: italic; }
+
+        /* EVIDENCE TABLE */
+        .evidence-table {
+            width: 100%;
+            font-size: 0.8rem;
+            border-collapse: collapse;
+        }
+        .evidence-table th, .evidence-table td {
+            padding: 8px 10px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        .evidence-table th { color: var(--text-muted); font-weight: 500; }
+        .check { color: var(--good); }
+        .cross { color: var(--critical); }
+        .warn { color: var(--important); }
+
+        /* FIL ROUGE TAB */
+        .section-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        .section-card h3 {
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* CALLOUT */
+        .callout {
+            padding: 15px;
+            border-radius: var(--radius);
+            margin: 10px 0;
+            font-size: 0.85rem;
+        }
+        .callout-good { background: var(--good-bg); border-left: 3px solid var(--good); }
+        .callout-warning { background: var(--important-bg); border-left: 3px solid var(--important); }
+
+        /* SOURCES */
+        .source-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background: var(--bg);
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+        .source-name { font-weight: 500; font-size: 0.85rem; }
+        .source-content { font-size: 0.75rem; color: var(--text-muted); margin-top: 3px; }
+        .source-status { font-size: 0.7rem; padding: 3px 8px; border-radius: 4px; }
+        .status-unused { background: var(--critical-bg); color: var(--critical); }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .detail-grid { grid-template-columns: 1fr; }
+            .dimensions-compact { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+// ============ DATA INJECTION POINT ============
+const DATA = __INJECT_DATA__;
+// ============================================
+
+let openSlideIndex = null;
+
+function render() {
+    const app = document.getElementById('app');
+    app.innerHTML = `
+        ${renderHeader()}
+        ${renderTopIssues()}
+        ${renderTabs()}
+        ${renderTabContents()}
+    `;
+    initTabs();
+    initSlideRows();
+}
+
+function renderHeader() {
+    const { meta, overview } = DATA;
+    return `
+        <div class="header">
+            <div>
+                <h1>${meta.section}</h1>
+                <div class="header-meta">${meta.project} · ${meta.date} · Pages ${meta.pages}</div>
+            </div>
+            <div class="header-right">
+                <div class="severity-bar">
+                    <div class="severity-item">
+                        <span class="severity-dot critical"></span>
+                        <span>${overview.critical} critiques</span>
+                    </div>
+                    <div class="severity-item">
+                        <span class="severity-dot important"></span>
+                        <span>${overview.important} importants</span>
+                    </div>
+                    <div class="severity-item">
+                        <span class="severity-dot nice"></span>
+                        <span>${overview.nice} nice-to-have</span>
+                    </div>
+                </div>
+                <div class="score-box">
+                    <div class="score-value">${overview.score}/10</div>
+                    <div class="score-label">Score</div>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function renderTopIssues() {
+    const issues = DATA.topIssues.slice(0, 5);
+    return `
+        <div class="top-issues">
+            <h2>Top ${issues.length} problèmes à corriger</h2>
+            <div class="issues-list">
+                ${issues.map(issue => `
+                    <div class="issue-item">
+                        <div class="issue-rank">#${issue.rank}</div>
+                        <div class="issue-content">
+                            <div class="issue-problem">${issue.problem}</div>
+                            <div class="issue-impact">${issue.impact}</div>
+                            <div class="issue-fix">→ ${issue.fix}</div>
+                        </div>
+                        <div class="issue-slides">Slides ${issue.slides.join(', ')}</div>
+                    </div>
+                `).join('')}
+            </div>
+        </div>
+    `;
+}
+
+function renderTabs() {
+    return `
+        <div class="tabs">
+            <button class="tab active" data-tab="slides">Slides (${DATA.slides.length})</button>
+            <button class="tab" data-tab="filrouge">Fil Rouge</button>
+            <button class="tab" data-tab="synthese">Synthèse</button>
+            <button class="tab" data-tab="sources">Sources</button>
+        </div>
+    `;
+}
+
+function renderTabContents() {
+    return `
+        <div class="tab-content active" id="tab-slides">
+            ${renderSlidesTable()}
+        </div>
+        <div class="tab-content" id="tab-filrouge">
+            ${renderFilRouge()}
+        </div>
+        <div class="tab-content" id="tab-synthese">
+            ${renderSynthese()}
+        </div>
+        <div class="tab-content" id="tab-sources">
+            ${renderSources()}
+        </div>
+    `;
+}
+
+function renderSlidesTable() {
+    return `
+        <table class="slides-table">
+            <thead>
+                <tr>
+                    <th style="width:50px">#</th>
+                    <th>Slide</th>
+                    <th style="width:80px">Score</th>
+                    <th>Problème principal</th>
+                    <th style="width:150px">Issues</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${DATA.slides.map((slide, i) => renderSlideRow(slide, i)).join('')}
+            </tbody>
+        </table>
+        ${DATA.slides.map((slide, i) => renderSlideDetail(slide, i)).join('')}
+    `;
+}
+
+function renderSlideRow(slide, index) {
+    const criticalCount = slide.priorities.filter(p => p.level === 'critical').length;
+    const importantCount = slide.priorities.filter(p => p.level === 'important').length;
+
+    return `
+        <tr data-slide="${index}">
+            <td><div class="slide-num">${index + 1}</div></td>
+            <td>
+                <div class="slide-title-cell">${slide.title}</div>
+                <div class="slide-page">Page ${slide.page}</div>
+            </td>
+            <td><div class="slide-score-cell">${slide.score}/10</div></td>
+            <td><div class="slide-problem">${slide.keyProblem}</div></td>
+            <td>
+                <div class="mini-badges">
+                    ${criticalCount > 0 ? `<span class="mini-badge critical">${criticalCount} crit</span>` : ''}
+                    ${importantCount > 0 ? `<span class="mini-badge important">${importantCount} imp</span>` : ''}
+                    ${criticalCount === 0 && importantCount === 0 ? `<span class="mini-badge good">OK</span>` : ''}
+                </div>
+            </td>
+        </tr>
+    `;
+}
+
+function renderSlideDetail(slide, index) {
+    const dims = Object.entries(slide.dimensions);
+
+    return `
+        <div class="slide-detail" id="detail-${index}">
+            <div class="detail-header">
+                <div class="detail-title">Slide ${index + 1}: ${slide.title}</div>
+                <button class="detail-close" onclick="closeDetail()">&times;</button>
+            </div>
+
+            <div class="detail-grid">
+                <div class="detail-section">
+                    <h3>Dimensions</h3>
+                    <div class="dimensions-compact">
+                        ${dims.map(([key, dim]) => `
+                            <div class="dim-row" title="${dim.content.replace(/<[^>]*>/g, '')}">
+                                <span class="dim-name">${dim.name}</span>
+                                <span class="dim-verdict ${dim.verdict}">${dim.verdictText}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Actions prioritaires</h3>
+                    <div class="priorities-list">
+                        ${slide.priorities.map(p => `
+                            <div class="priority-row">
+                                <span class="priority-tag ${p.level}">${p.level === 'critical' ? 'Crit' : p.level === 'important' ? 'Imp' : 'Nice'}</span>
+                                <span class="priority-text"><strong>${p.issue}</strong> → ${p.action}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            </div>
+
+            ${slide.outOfTheBox && slide.outOfTheBox.length > 0 ? `
+                <div class="detail-section" style="margin-bottom: 25px;">
+                    <h3>💡 Idées out-of-the-box</h3>
+                    <div class="ideas-list">
+                        ${slide.outOfTheBox.map(idea => `
+                            <div class="idea-item">
+                                <div class="idea-title">${idea.idea}</div>
+                                <div class="idea-detail">${idea.detail}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            ` : ''}
+
+            ${slide.redesign ? `
+                <div class="redesign-section">
+                    <h3>Redesign proposé</h3>
+                    <div class="redesign-wireframe">${slide.redesign}</div>
+                    ${slide.redesignChanges ? `
+                        <table class="changes-table">
+                            <thead>
+                                <tr>
+                                    <th>Élément</th>
+                                    <th>Avant</th>
+                                    <th>Après</th>
+                                    <th>Pourquoi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${slide.redesignChanges.map(c => `
+                                    <tr>
+                                        <td><strong>${c.element}</strong></td>
+                                        <td class="before">${c.before}</td>
+                                        <td class="after">${c.after}</td>
+                                        <td class="why">${c.why}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    ` : ''}
+                </div>
+            ` : ''}
+        </div>
+    `;
+}
+
+function renderFilRouge() {
+    const { filrouge } = DATA;
+    return `
+        <div class="section-card">
+            <h3>Séquence logique</h3>
+            <table class="evidence-table">
+                <tr><th>#</th><th>Slide</th><th>Question implicite</th><th>Répond ?</th></tr>
+                ${filrouge.sequence.map((s, i) => `
+                    <tr>
+                        <td>${i + 1}</td>
+                        <td>${s.slide}</td>
+                        <td>${s.question}</td>
+                        <td class="${s.status === 'check' ? 'check' : 'warn'}">${s.statusText}</td>
+                    </tr>
+                `).join('')}
+            </table>
+        </div>
+
+        <div class="section-card">
+            <h3>Transitions manquantes</h3>
+            ${filrouge.transitions.map(t => `
+                <div class="callout callout-${t.present ? 'good' : 'warning'}">
+                    <strong>${t.from} → ${t.to}</strong><br>
+                    ${t.expected}
+                    ${!t.present ? `<br><span class="cross">✗ Non présente</span>` : ''}
+                </div>
+            `).join('')}
+        </div>
+
+        <div class="section-card">
+            <h3>Trous dans l'argumentation</h3>
+            <ul style="margin-left: 20px; font-size: 0.85rem;">
+                ${filrouge.gaps.map(g => `<li style="margin-bottom: 8px;">${g}</li>`).join('')}
+            </ul>
+        </div>
+    `;
+}
+
+function renderSynthese() {
+    const { synthese } = DATA;
+    return `
+        <div class="section-card">
+            <h3>Ce qui marche bien</h3>
+            <div class="callout callout-good">
+                <ul style="margin-left: 15px;">
+                    ${synthese.positives.map(p => `<li>${p}</li>`).join('')}
+                </ul>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3>Recommandations prioritaires</h3>
+            <ol style="margin-left: 20px; font-size: 0.85rem;">
+                ${synthese.recommendations.map(r => `<li style="margin-bottom: 10px;"><strong>${r.title}</strong> — ${r.detail}</li>`).join('')}
+            </ol>
+        </div>
+    `;
+}
+
+function renderSources() {
+    const { sources } = DATA;
+    return `
+        <div class="section-card">
+            <h3>Sources disponibles dans le dossier</h3>
+            ${sources.available.map(s => `
+                <div class="source-item">
+                    <div>
+                        <div class="source-name">${s.name}</div>
+                        <div class="source-content">${s.content}</div>
+                    </div>
+                    <span class="source-status ${s.used ? '' : 'status-unused'}">${s.used ? '✓ Utilisé' : '✗ Non utilisé'}</span>
+                </div>
+            `).join('')}
+        </div>
+
+        <div class="section-card">
+            <h3>Données manquantes disponibles dans les sources</h3>
+            <ul style="margin-left: 20px; font-size: 0.85rem;">
+                ${sources.missingData.map(d => `<li style="margin-bottom: 8px;"><strong>${d.data}</strong> → ${d.source}</li>`).join('')}
+            </ul>
+        </div>
+    `;
+}
+
+function initTabs() {
+    document.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            tab.classList.add('active');
+            document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+        });
+    });
+}
+
+function initSlideRows() {
+    document.querySelectorAll('.slides-table tbody tr').forEach(row => {
+        row.addEventListener('click', () => {
+            const index = parseInt(row.dataset.slide);
+            toggleDetail(index);
+        });
+    });
+}
+
+function toggleDetail(index) {
+    const detail = document.getElementById('detail-' + index);
+    if (openSlideIndex === index) {
+        detail.classList.remove('open');
+        openSlideIndex = null;
+    } else {
+        document.querySelectorAll('.slide-detail').forEach(d => d.classList.remove('open'));
+        detail.classList.add('open');
+        openSlideIndex = index;
+        detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+}
+
+function closeDetail() {
+    document.querySelectorAll('.slide-detail').forEach(d => d.classList.remove('open'));
+    openSlideIndex = null;
+}
+
+// Render on load
+render();
+</script>
+
+</body>
+</html>

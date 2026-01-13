@@ -5,488 +5,612 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Deck Review</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap');
+
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
         :root {
-            --bg: #09090b;
-            --bg-card: #0c0c0e;
-            --bg-hover: #18181b;
-            --bg-muted: #27272a;
-            --border: #27272a;
-            --text: #fafafa;
-            --text-muted: #a1a1aa;
-            --accent: #e4e4e7;
-            --blocker: #ef4444;
-            --blocker-bg: rgba(239,68,68,0.1);
-            --needs-work: #f59e0b;
-            --needs-work-bg: rgba(245,158,11,0.1);
-            --ic-ready: #22c55e;
-            --ic-ready-bg: rgba(34,197,94,0.1);
-            --radius: 8px;
+            --bg: #0a0a0c;
+            --bg-elevated: #111114;
+            --bg-card: #16161a;
+            --bg-hover: #1c1c21;
+            --bg-muted: #232329;
+            --border: #2a2a32;
+            --border-subtle: #1e1e24;
+
+            --text: #f4f4f5;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+
+            --accent: #c9a962;
+            --accent-muted: rgba(201,169,98,0.15);
+
+            --blocker: #e54d4d;
+            --blocker-bg: rgba(229,77,77,0.12);
+            --needs-work: #d4915c;
+            --needs-work-bg: rgba(212,145,92,0.12);
+            --ic-ready: #4a9d6e;
+            --ic-ready-bg: rgba(74,157,110,0.12);
+
+            --font-display: 'DM Serif Display', Georgia, serif;
+            --font-body: 'DM Sans', -apple-system, sans-serif;
+
+            --radius: 6px;
+            --radius-lg: 10px;
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: var(--font-body);
             background: var(--bg);
             color: var(--text);
-            line-height: 1.5;
-            padding: 20px;
-            max-width: 1400px;
+            line-height: 1.6;
+            padding: 40px;
+            max-width: 1200px;
             margin: 0 auto;
+            font-size: 14px;
         }
 
-        /* HEADER */
+        /* ══════════════════════════════════════════
+           HEADER
+           ══════════════════════════════════════════ */
         .header {
             display: flex;
             justify-content: space-between;
-            align-items: flex-start;
-            padding: 20px 0 30px;
+            align-items: flex-end;
+            padding-bottom: 32px;
+            margin-bottom: 40px;
             border-bottom: 1px solid var(--border);
-            margin-bottom: 30px;
-        }
-        .header h1 { font-size: 1.5rem; font-weight: 600; }
-        .header-meta { font-size: 0.8rem; color: var(--text-muted); margin-top: 5px; }
-        .header-meta span { margin-right: 10px; }
-
-        .header-right { display: flex; align-items: center; gap: 20px; }
-
-        .status-badge {
-            padding: 8px 16px;
-            border-radius: 6px;
-            font-weight: 700;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-        }
-        .status-badge.blocker { background: var(--blocker-bg); color: var(--blocker); border: 1px solid var(--blocker); }
-        .status-badge.needs-work { background: var(--needs-work-bg); color: var(--needs-work); border: 1px solid var(--needs-work); }
-        .status-badge.ic-ready { background: var(--ic-ready-bg); color: var(--ic-ready); border: 1px solid var(--ic-ready); }
-
-        .counts-bar {
-            display: flex;
-            gap: 15px;
-            font-size: 0.8rem;
-        }
-        .count-item { display: flex; align-items: center; gap: 5px; }
-        .count-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-        }
-        .count-dot.blocker { background: var(--blocker); }
-        .count-dot.needs-work { background: var(--needs-work); }
-        .count-dot.ic-ready { background: var(--ic-ready); }
-
-        /* SUMMARY */
-        .summary-bar {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 20px;
-            margin-bottom: 30px;
-        }
-        .summary-verdict {
-            font-size: 1rem;
-            color: var(--text);
-            margin-bottom: 0;
         }
 
-        /* SECTION HEADERS */
-        .section-title {
-            font-size: 0.85rem;
-            color: var(--text-muted);
+        .header-left h1 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+
+        .header-left h1 .type-badge {
+            font-family: var(--font-body);
+            font-size: 0.65rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            background: var(--accent-muted);
+            color: var(--accent);
+            border-radius: 4px;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            margin-bottom: 15px;
+            vertical-align: middle;
+            margin-left: 12px;
         }
 
-        /* TABLES - STANDARD STYLE */
+        .header-meta {
+            display: flex;
+            gap: 20px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .header-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .header-meta .dot {
+            width: 3px;
+            height: 3px;
+            background: var(--text-muted);
+            border-radius: 50%;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .counts-row {
+            display: flex;
+            gap: 16px;
+        }
+        .count-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .count-pill .num {
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        .count-pill.blocker .num { color: var(--blocker); }
+        .count-pill.needs-work .num { color: var(--needs-work); }
+        .count-pill.ic-ready .num { color: var(--ic-ready); }
+
+        .status-badge {
+            padding: 10px 20px;
+            border-radius: var(--radius);
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+        .status-badge.blocker {
+            background: var(--blocker);
+            color: white;
+        }
+        .status-badge.needs-work {
+            background: var(--needs-work);
+            color: #1a1a1a;
+        }
+        .status-badge.ic-ready {
+            background: var(--ic-ready);
+            color: white;
+        }
+
+        /* ══════════════════════════════════════════
+           SUMMARY
+           ══════════════════════════════════════════ */
+        .summary-bar {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-left: 3px solid var(--accent);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            margin-bottom: 40px;
+        }
+        .summary-verdict {
+            font-size: 1.05rem;
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        /* ══════════════════════════════════════════
+           SECTION HEADERS
+           ══════════════════════════════════════════ */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .section-header h2 {
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--text-muted);
+        }
+        .section-header::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border-subtle);
+        }
+
+        /* ══════════════════════════════════════════
+           TABLES
+           ══════════════════════════════════════════ */
         .data-table {
             width: 100%;
-            border-collapse: collapse;
-            font-size: 0.85rem;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 0.875rem;
             background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
             overflow: hidden;
-            margin-bottom: 30px;
+            margin-bottom: 40px;
         }
         .data-table th {
             text-align: left;
-            padding: 12px 15px;
-            font-size: 0.7rem;
+            padding: 14px 20px;
+            font-size: 0.65rem;
+            font-weight: 700;
             text-transform: uppercase;
+            letter-spacing: 0.1em;
             color: var(--text-muted);
             background: var(--bg-muted);
             border-bottom: 1px solid var(--border);
-            font-weight: 600;
         }
         .data-table td {
-            padding: 12px 15px;
-            border-bottom: 1px solid var(--border);
-            vertical-align: top;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-subtle);
+            vertical-align: middle;
         }
         .data-table tr:last-child td {
             border-bottom: none;
         }
-        .data-table tr:hover {
+        .data-table tbody tr {
+            transition: background 0.15s ease;
+        }
+        .data-table tbody tr:hover {
             background: var(--bg-hover);
         }
 
-        /* PRIORITY BADGES */
-        .priority-badge {
+        /* Priority & Verdict Badges */
+        .badge {
             display: inline-block;
-            padding: 3px 10px;
+            padding: 4px 10px;
             border-radius: 4px;
-            font-size: 0.7rem;
+            font-size: 0.65rem;
             font-weight: 700;
-            text-transform: uppercase;
-        }
-        .priority-badge.high { background: var(--blocker); color: white; }
-        .priority-badge.medium { background: var(--needs-work); color: black; }
-        .priority-badge.low { background: var(--bg-muted); color: var(--text-muted); }
-
-        /* VERDICT BADGES */
-        .verdict-badge {
-            display: inline-block;
-            padding: 3px 10px;
-            border-radius: 4px;
-            font-size: 0.7rem;
-            font-weight: 600;
-        }
-        .verdict-badge.critical { background: var(--blocker-bg); color: var(--blocker); }
-        .verdict-badge.warning { background: var(--needs-work-bg); color: var(--needs-work); }
-        .verdict-badge.good { background: var(--ic-ready-bg); color: var(--ic-ready); }
-
-        /* SEQUENCE REVIEW */
-        .sequence-review {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 20px;
-            margin-bottom: 30px;
-        }
-        .sequence-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-        .sequence-header h2 {
-            font-size: 0.85rem;
-            color: var(--text-muted);
             text-transform: uppercase;
             letter-spacing: 0.05em;
         }
-        .sequence-status {
-            padding: 4px 10px;
-            border-radius: 4px;
-            font-size: 0.7rem;
-            font-weight: 600;
-        }
-        .sequence-status.good { background: var(--ic-ready-bg); color: var(--ic-ready); }
-        .sequence-status.warning { background: var(--needs-work-bg); color: var(--needs-work); }
-        .sequence-status.critical { background: var(--blocker-bg); color: var(--blocker); }
+        .badge.high { background: var(--blocker); color: white; }
+        .badge.medium { background: var(--needs-work); color: #1a1a1a; }
+        .badge.low { background: var(--bg-muted); color: var(--text-secondary); }
+        .badge.critical { background: var(--blocker-bg); color: var(--blocker); }
+        .badge.warning { background: var(--needs-work-bg); color: var(--needs-work); }
+        .badge.good { background: var(--ic-ready-bg); color: var(--ic-ready); }
 
-        .sequence-flow {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-bottom: 15px;
+        /* ══════════════════════════════════════════
+           SEQUENCE REVIEW
+           ══════════════════════════════════════════ */
+        .sequence-review {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            margin-bottom: 40px;
         }
-        .sequence-issues {
+        .sequence-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .sequence-top h3 {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+        }
+        .sequence-flow {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            line-height: 1.7;
+        }
+        .sequence-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
+            gap: 24px;
         }
         .sequence-col h4 {
-            font-size: 0.7rem;
+            font-size: 0.65rem;
+            font-weight: 700;
             text-transform: uppercase;
+            letter-spacing: 0.1em;
             color: var(--text-muted);
-            margin-bottom: 8px;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-subtle);
         }
         .sequence-col ul {
-            font-size: 0.8rem;
-            margin-left: 15px;
+            list-style: none;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
         }
         .sequence-col li {
-            margin-bottom: 5px;
+            padding: 8px 0;
+            padding-left: 16px;
+            position: relative;
         }
+        .sequence-col li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+        }
+        .sequence-col li.ok { color: var(--ic-ready); }
+        .sequence-col li.ok::before { content: '✓'; color: var(--ic-ready); }
 
-        /* SLIDES LIST */
+        /* ══════════════════════════════════════════
+           SLIDES
+           ══════════════════════════════════════════ */
         .slides-section {
-            margin-top: 30px;
+            margin-top: 40px;
         }
 
         .slide-card {
             background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            margin-bottom: 10px;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            margin-bottom: 12px;
             overflow: hidden;
+            transition: border-color 0.15s ease;
         }
+        .slide-card:hover {
+            border-color: var(--border);
+        }
+        .slide-card.expanded {
+            border-color: var(--accent);
+        }
+
         .slide-header {
             display: grid;
-            grid-template-columns: 50px 1fr auto;
-            gap: 15px;
+            grid-template-columns: 56px 1fr auto;
+            gap: 20px;
             align-items: center;
-            padding: 15px 20px;
+            padding: 20px 24px;
             cursor: pointer;
-            transition: background 0.2s;
+            transition: background 0.15s ease;
         }
         .slide-header:hover {
             background: var(--bg-hover);
         }
+
         .slide-num {
-            width: 40px;
-            height: 40px;
+            width: 48px;
+            height: 48px;
             background: var(--bg-muted);
-            border-radius: 8px;
+            border-radius: var(--radius);
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 1rem;
+            color: var(--text-secondary);
         }
-        .slide-info { flex: 1; }
-        .slide-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 3px; }
-        .slide-question { font-size: 0.8rem; color: var(--text-muted); font-style: italic; }
-        .slide-verdict { font-size: 0.8rem; color: var(--text-muted); margin-top: 5px; }
+
+        .slide-info {
+            min-width: 0;
+        }
+        .slide-title {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 4px;
+            color: var(--text);
+        }
+        .slide-question {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+        .slide-verdict-preview {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 6px;
+        }
 
         .slide-status {
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-size: 0.75rem;
+            padding: 8px 14px;
+            border-radius: var(--radius);
+            font-size: 0.7rem;
             font-weight: 700;
             text-transform: uppercase;
+            letter-spacing: 0.05em;
         }
         .slide-status.blocker { background: var(--blocker-bg); color: var(--blocker); }
         .slide-status.needs-work { background: var(--needs-work-bg); color: var(--needs-work); }
         .slide-status.ic-ready { background: var(--ic-ready-bg); color: var(--ic-ready); }
 
-        /* SLIDE DETAIL */
+        /* ══════════════════════════════════════════
+           SLIDE DETAIL
+           ══════════════════════════════════════════ */
         .slide-detail {
             display: none;
-            padding: 20px;
-            border-top: 1px solid var(--border);
-            background: var(--bg);
+            padding: 0 24px 28px;
+            background: var(--bg-elevated);
+            border-top: 1px solid var(--border-subtle);
         }
-        .slide-detail.open { display: block; }
+        .slide-detail.open {
+            display: block;
+        }
 
         .detail-section {
-            margin-bottom: 20px;
-        }
-        .detail-section:last-child {
-            margin-bottom: 0;
+            padding-top: 24px;
         }
         .detail-section h3 {
-            font-size: 0.75rem;
+            font-size: 0.65rem;
+            font-weight: 700;
             text-transform: uppercase;
+            letter-spacing: 0.1em;
             color: var(--text-muted);
-            margin-bottom: 12px;
-            letter-spacing: 0.05em;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-subtle);
         }
 
-        /* STRENGTHS - Simple list */
+        /* Strengths */
         .strengths-list {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 8px;
         }
         .strength-item {
             display: flex;
-            align-items: start;
-            gap: 8px;
-            font-size: 0.85rem;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            padding: 10px 14px;
+            background: var(--ic-ready-bg);
+            border-radius: var(--radius);
+            border-left: 2px solid var(--ic-ready);
         }
         .strength-item::before {
             content: "✓";
             color: var(--ic-ready);
-            font-weight: bold;
+            font-weight: 700;
+            flex-shrink: 0;
         }
 
-        /* DD FLAGS - Simple list */
+        /* DD Flags */
         .dd-flags-list {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 8px;
         }
         .dd-flag {
             display: flex;
-            align-items: start;
-            gap: 8px;
-            font-size: 0.85rem;
-            padding: 10px 12px;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.875rem;
+            color: var(--text);
+            padding: 12px 14px;
             background: var(--blocker-bg);
-            border-radius: 4px;
-            border-left: 3px solid var(--blocker);
+            border-radius: var(--radius);
+            border-left: 2px solid var(--blocker);
         }
         .dd-flag::before {
             content: "⚠";
             color: var(--blocker);
+            flex-shrink: 0;
         }
 
-        /* DIMENSIONS TABLE */
-        .dimensions-table {
+        /* Inner Tables */
+        .inner-table {
             width: 100%;
-            border-collapse: collapse;
+            border-collapse: separate;
+            border-spacing: 0;
             font-size: 0.85rem;
-        }
-        .dimensions-table th {
-            text-align: left;
-            padding: 10px 12px;
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            background: var(--bg-muted);
-            border-bottom: 1px solid var(--border);
-        }
-        .dimensions-table td {
-            padding: 10px 12px;
-            border-bottom: 1px solid var(--border);
-            vertical-align: top;
-        }
-        .dimensions-table tr:last-child td {
-            border-bottom: none;
-        }
-        .dimensions-table tr {
-            cursor: pointer;
-        }
-        .dimensions-table tr:hover {
-            background: var(--bg-hover);
-        }
-        .dimensions-table .dim-name {
-            font-weight: 500;
-        }
-        .dimensions-table .dim-expand {
-            color: var(--text-muted);
-            font-size: 0.75rem;
-        }
-
-        .dim-content {
-            display: none;
-            padding: 15px;
             background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
             border-radius: var(--radius);
-            font-size: 0.85rem;
-            line-height: 1.6;
-            margin: 10px 0;
-            border-left: 3px solid var(--border);
+            overflow: hidden;
         }
-        .dim-content.open { display: block; }
-
-        /* ACTIONS TABLE (inside slide) */
-        .actions-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.85rem;
-        }
-        .actions-table th {
+        .inner-table th {
             text-align: left;
-            padding: 10px 12px;
-            font-size: 0.7rem;
+            padding: 12px 16px;
+            font-size: 0.6rem;
+            font-weight: 700;
             text-transform: uppercase;
+            letter-spacing: 0.1em;
             color: var(--text-muted);
             background: var(--bg-muted);
-            border-bottom: 1px solid var(--border);
+            border-bottom: 1px solid var(--border-subtle);
         }
-        .actions-table td {
-            padding: 10px 12px;
-            border-bottom: 1px solid var(--border);
+        .inner-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-subtle);
             vertical-align: middle;
         }
-        .actions-table tr:last-child td {
+        .inner-table tr:last-child td {
             border-bottom: none;
         }
-        .actions-table .priority-col {
-            width: 80px;
+        .inner-table tbody tr {
+            transition: background 0.1s ease;
+        }
+        .inner-table tbody tr:hover {
+            background: var(--bg-hover);
+        }
+        .inner-table tbody tr.clickable {
+            cursor: pointer;
         }
 
-        /* SUGGESTIONS */
-        .suggestions-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
-        }
-        .suggestion-col h4 {
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            margin-bottom: 10px;
-        }
-        .suggestion-item {
-            padding: 10px;
+        /* Dimension Content */
+        .dim-content {
+            display: none;
+            padding: 16px;
+            margin: 8px 0;
             background: var(--bg-card);
-            border-radius: 6px;
-            margin-bottom: 8px;
-            border-left: 2px solid var(--needs-work);
+            border-radius: var(--radius);
+            border-left: 2px solid var(--accent);
+            font-size: 0.875rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
         }
-        .suggestion-type {
+        .dim-content.open {
+            display: block;
+        }
+        .dim-content strong {
+            color: var(--text);
+        }
+
+        /* Expand indicator */
+        .expand-cell {
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            text-align: center;
+            transition: transform 0.15s ease;
+        }
+        tr.expanded .expand-cell {
+            transform: rotate(180deg);
+        }
+
+        /* Suggestions Table */
+        .suggestions-table .type-col {
+            width: 100px;
+        }
+        .suggestions-table .category {
+            display: inline-block;
+            padding: 3px 8px;
+            background: var(--accent-muted);
+            color: var(--accent);
+            border-radius: 4px;
+            font-size: 0.6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .suggestions-table .suggestion-title {
             font-weight: 600;
-            font-size: 0.8rem;
+            color: var(--text);
             margin-bottom: 4px;
         }
-        .suggestion-detail {
-            font-size: 0.75rem;
-            color: var(--text-muted);
+        .suggestions-table .suggestion-detail {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
         }
-        .suggestion-why {
-            font-size: 0.7rem;
+        .suggestions-table .suggestion-why {
+            font-size: 0.75rem;
             color: var(--text-muted);
             font-style: italic;
             margin-top: 4px;
         }
 
-        /* REDESIGN */
+        /* ══════════════════════════════════════════
+           REDESIGN
+           ══════════════════════════════════════════ */
         .redesign-section {
-            padding-top: 20px;
-            border-top: 1px solid var(--border);
+            padding-top: 24px;
+            margin-top: 8px;
+            border-top: 1px solid var(--border-subtle);
         }
         .redesign-wireframe {
-            font-family: 'Monaco', 'Consolas', monospace;
-            font-size: 0.65rem;
+            font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+            font-size: 0.7rem;
             white-space: pre;
             overflow-x: auto;
-            padding: 20px;
+            padding: 24px;
             background: var(--bg-card);
-            border: 1px solid var(--border);
+            border: 1px solid var(--border-subtle);
             border-radius: var(--radius);
             color: var(--text-muted);
-            line-height: 1.3;
-            margin-bottom: 15px;
-        }
-        .changes-table {
-            width: 100%;
-            font-size: 0.8rem;
-            border-collapse: collapse;
-        }
-        .changes-table th {
-            text-align: left;
-            padding: 8px 12px;
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            border-bottom: 1px solid var(--border);
-        }
-        .changes-table td {
-            padding: 8px 12px;
-            border-bottom: 1px solid var(--border);
-        }
-        .changes-table .before { color: var(--blocker); text-decoration: line-through; opacity: 0.7; }
-        .changes-table .after { color: var(--ic-ready); }
-
-        /* MODE BADGE */
-        .mode-badge {
-            font-size: 0.65rem;
-            padding: 3px 8px;
-            border-radius: 4px;
-            background: var(--bg-muted);
-            color: var(--text-muted);
-            text-transform: uppercase;
+            line-height: 1.4;
+            margin-bottom: 16px;
         }
 
-        /* RESPONSIVE */
+        /* ══════════════════════════════════════════
+           RESPONSIVE
+           ══════════════════════════════════════════ */
         @media (max-width: 900px) {
-            .suggestions-grid { grid-template-columns: 1fr; }
-            .sequence-issues { grid-template-columns: 1fr; }
+            body { padding: 20px; }
+            .header { flex-direction: column; align-items: flex-start; gap: 20px; }
+            .header-right { width: 100%; justify-content: space-between; }
+            .sequence-grid { grid-template-columns: 1fr; }
+            .slide-header { grid-template-columns: 48px 1fr; }
+            .slide-status { grid-column: 2; margin-top: 8px; width: fit-content; }
+        }
+
+        /* ══════════════════════════════════════════
+           PRINT
+           ══════════════════════════════════════════ */
+        @media print {
+            body { background: white; color: black; }
+            .slide-detail { display: block !important; }
         }
     </style>
 </head>
@@ -495,7 +619,6 @@
 <div id="app"></div>
 
 <script>
-// ============ DATA INJECTION POINT ============
 const DATA = {
   "meta": {
     "project": "example-project",
@@ -669,10 +792,9 @@ const DATA = {
   ]
 }
 ;
-// ============================================
 
 let openSlideId = null;
-let openDimKey = null;
+let openDims = {};
 
 function render() {
     const app = document.getElementById('app');
@@ -704,46 +826,54 @@ function getStatusLabel(status) {
 
 function renderHeader() {
     const { meta, summary } = DATA;
+    const date = new Date(meta.created).toLocaleDateString('fr-FR', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+    });
+
     return `
-        <div class="header">
-            <div>
-                <h1>${meta.project} <span class="mode-badge">${meta.type}</span></h1>
+        <header class="header">
+            <div class="header-left">
+                <h1>
+                    ${meta.project}
+                    <span class="type-badge">${meta.type}</span>
+                </h1>
                 <div class="header-meta">
-                    <span>${meta.scope}${meta.scopeDetail ? ' - ' + meta.scopeDetail : ''}</span>
-                    <span>·</span>
+                    <span>${meta.scope}${meta.scopeDetail ? ' · ' + meta.scopeDetail : ''}</span>
+                    <span class="dot"></span>
                     <span>${meta.mode === 'deep' ? 'Analyse approfondie' : 'Analyse rapide'}</span>
-                    <span>·</span>
-                    <span>${new Date(meta.created).toLocaleDateString('fr-FR')}</span>
+                    <span class="dot"></span>
+                    <span>${date}</span>
                 </div>
             </div>
             <div class="header-right">
-                <div class="counts-bar">
-                    <div class="count-item">
-                        <span class="count-dot blocker"></span>
-                        <span>${summary.counts.blocker} blocker${summary.counts.blocker > 1 ? 's' : ''}</span>
+                <div class="counts-row">
+                    <div class="count-pill blocker">
+                        <span class="num">${summary.counts.blocker}</span>
+                        <span>blocker${summary.counts.blocker > 1 ? 's' : ''}</span>
                     </div>
-                    <div class="count-item">
-                        <span class="count-dot needs-work"></span>
-                        <span>${summary.counts.needsWork} needs work</span>
+                    <div class="count-pill needs-work">
+                        <span class="num">${summary.counts.needsWork}</span>
+                        <span>needs work</span>
                     </div>
-                    <div class="count-item">
-                        <span class="count-dot ic-ready"></span>
-                        <span>${summary.counts.icReady} IC ready</span>
+                    <div class="count-pill ic-ready">
+                        <span class="num">${summary.counts.icReady}</span>
+                        <span>IC ready</span>
                     </div>
                 </div>
                 <div class="status-badge ${getStatusClass(summary.status)}">
                     ${getStatusLabel(summary.status)}
                 </div>
             </div>
-        </div>
+        </header>
     `;
 }
 
 function renderSummary() {
-    const { summary } = DATA;
     return `
         <div class="summary-bar">
-            <p class="summary-verdict">${summary.verdict}</p>
+            <p class="summary-verdict">${DATA.summary.verdict}</p>
         </div>
     `;
 }
@@ -753,20 +883,20 @@ function renderTopActions() {
     if (actions.length === 0) return '';
 
     return `
-        <h2 class="section-title">Top Actions</h2>
+        <div class="section-header"><h2>Top Actions</h2></div>
         <table class="data-table">
             <thead>
                 <tr>
-                    <th style="width: 80px">Priority</th>
-                    <th style="width: 80px">Slide</th>
-                    <th>Action</th>
+                    <th style="width: 90px">Priority</th>
+                    <th style="width: 70px">Slide</th>
+                    <th>Action requise</th>
                 </tr>
             </thead>
             <tbody>
                 ${actions.map(action => `
                     <tr>
-                        <td><span class="priority-badge ${action.priority}">${action.priority}</span></td>
-                        <td>${action.slide}</td>
+                        <td><span class="badge ${action.priority}">${action.priority}</span></td>
+                        <td style="font-weight: 600; color: var(--text-secondary);">#${action.slide}</td>
                         <td>${action.fix}</td>
                     </tr>
                 `).join('')}
@@ -781,28 +911,34 @@ function renderSequenceReview() {
 
     return `
         <div class="sequence-review">
-            <div class="sequence-header">
-                <h2>Analyse de Sequence</h2>
-                <span class="sequence-status ${seq.status}">${seq.status}</span>
+            <div class="sequence-top">
+                <h3>Analyse de Séquence</h3>
+                <span class="badge ${seq.status}">${seq.status}</span>
             </div>
             <p class="sequence-flow">${seq.narrativeFlow}</p>
-            <div class="sequence-issues">
+            <div class="sequence-grid">
                 <div class="sequence-col">
                     <h4>Gaps</h4>
                     <ul>
-                        ${seq.gaps.length > 0 ? seq.gaps.map(g => `<li>${g}</li>`).join('') : '<li style="color: var(--ic-ready)">Aucun gap identifie</li>'}
+                        ${seq.gaps.length > 0
+                            ? seq.gaps.map(g => `<li>${g}</li>`).join('')
+                            : '<li class="ok">Aucun gap identifié</li>'}
                     </ul>
                 </div>
                 <div class="sequence-col">
                     <h4>Redondances</h4>
                     <ul>
-                        ${seq.redundancies.length > 0 ? seq.redundancies.map(r => `<li>${r}</li>`).join('') : '<li style="color: var(--ic-ready)">Aucune redondance</li>'}
+                        ${seq.redundancies.length > 0
+                            ? seq.redundancies.map(r => `<li>${r}</li>`).join('')
+                            : '<li class="ok">Aucune redondance</li>'}
                     </ul>
                 </div>
                 <div class="sequence-col">
                     <h4>Slides manquantes</h4>
                     <ul>
-                        ${seq.missingSlides.length > 0 ? seq.missingSlides.map(m => `<li>${m}</li>`).join('') : '<li style="color: var(--ic-ready)">Sequence complete</li>'}
+                        ${seq.missingSlides.length > 0
+                            ? seq.missingSlides.map(m => `<li>${m}</li>`).join('')
+                            : '<li class="ok">Séquence complète</li>'}
                     </ul>
                 </div>
             </div>
@@ -813,7 +949,7 @@ function renderSequenceReview() {
 function renderSlides(isDeep) {
     return `
         <div class="slides-section">
-            <h2 class="section-title">Slides (${DATA.slides.length})</h2>
+            <div class="section-header"><h2>Analyse par slide (${DATA.slides.length})</h2></div>
             ${DATA.slides.map(slide => renderSlideCard(slide, isDeep)).join('')}
         </div>
     `;
@@ -827,7 +963,7 @@ function renderSlideCard(slide, isDeep) {
                 <div class="slide-info">
                     <div class="slide-title">${slide.title}</div>
                     <div class="slide-question">"${slide.investorQuestion}"</div>
-                    <div class="slide-verdict">${slide.verdict}</div>
+                    <div class="slide-verdict-preview">${slide.verdict}</div>
                 </div>
                 <div class="slide-status ${getStatusClass(slide.status)}">${getStatusLabel(slide.status)}</div>
             </div>
@@ -848,20 +984,20 @@ function renderSlideDetail(slide, isDeep) {
             </div>
         </div>
 
-        <!-- Actions Table -->
+        <!-- Actions -->
         <div class="detail-section">
             <h3>Actions</h3>
-            <table class="actions-table">
+            <table class="inner-table">
                 <thead>
                     <tr>
-                        <th class="priority-col">Priority</th>
+                        <th style="width: 80px">Priority</th>
                         <th>Action</th>
                     </tr>
                 </thead>
                 <tbody>
                     ${slide.actions.map(a => `
                         <tr>
-                            <td><span class="priority-badge ${a.priority}">${a.priority}</span></td>
+                            <td><span class="badge ${a.priority}">${a.priority}</span></td>
                             <td>${a.fix}</td>
                         </tr>
                     `).join('')}
@@ -879,11 +1015,11 @@ function renderSlideDetail(slide, isDeep) {
             </div>
         ` : ''}
 
-        <!-- Dimensions Table (deep mode) -->
+        <!-- Dimensions -->
         ${isDeep && slide.deepReview ? renderDimensionsTable(slide) : ''}
 
         <!-- Suggestions -->
-        ${slide.suggestions ? renderSuggestions(slide.suggestions) : ''}
+        ${slide.suggestions ? renderSuggestionsTable(slide.suggestions) : ''}
 
         <!-- Redesign -->
         ${slide.redesign ? renderRedesign(slide.redesign) : ''}
@@ -896,20 +1032,20 @@ function renderDimensionsTable(slide) {
     return `
         <div class="detail-section">
             <h3>11 Dimensions</h3>
-            <table class="dimensions-table">
+            <table class="inner-table">
                 <thead>
                     <tr>
                         <th>Dimension</th>
-                        <th style="width: 100px">Verdict</th>
-                        <th style="width: 60px"></th>
+                        <th style="width: 90px">Verdict</th>
+                        <th style="width: 40px"></th>
                     </tr>
                 </thead>
                 <tbody>
                     ${dims.map(([key, dim]) => `
-                        <tr onclick="toggleDim('${slide.id}', '${key}')">
-                            <td class="dim-name">${dim.name}</td>
-                            <td><span class="verdict-badge ${dim.verdict}">${dim.verdict}</span></td>
-                            <td class="dim-expand">▼</td>
+                        <tr class="clickable" onclick="toggleDim('${slide.id}', '${key}')">
+                            <td style="font-weight: 500;">${dim.name}</td>
+                            <td><span class="badge ${dim.verdict}">${dim.verdict}</span></td>
+                            <td class="expand-cell">▼</td>
                         </tr>
                     `).join('')}
                 </tbody>
@@ -924,56 +1060,45 @@ function renderDimensionsTable(slide) {
     `;
 }
 
-function renderSuggestions(suggestions) {
+function renderSuggestionsTable(suggestions) {
     if (!suggestions) return '';
 
-    const hasCharts = suggestions.charts && suggestions.charts.length > 0;
-    const hasDesign = suggestions.design && suggestions.design.length > 0;
-    const hasOutOfBox = suggestions.outOfTheBox && suggestions.outOfTheBox.length > 0;
+    const items = [];
+    if (suggestions.charts) {
+        suggestions.charts.forEach(c => items.push({ category: 'Chart', ...c }));
+    }
+    if (suggestions.design) {
+        suggestions.design.forEach(d => items.push({ category: 'Design', type: d.idea, data: d.detail }));
+    }
+    if (suggestions.outOfTheBox) {
+        suggestions.outOfTheBox.forEach(o => items.push({ category: 'Out of box', type: o.idea, data: o.detail }));
+    }
 
-    if (!hasCharts && !hasDesign && !hasOutOfBox) return '';
+    if (items.length === 0) return '';
 
     return `
         <div class="detail-section">
             <h3>Suggestions</h3>
-            <div class="suggestions-grid">
-                ${hasCharts ? `
-                    <div class="suggestion-col">
-                        <h4>Charts</h4>
-                        ${suggestions.charts.map(c => `
-                            <div class="suggestion-item">
-                                <div class="suggestion-type">${c.type}</div>
-                                <div class="suggestion-detail">${c.data}</div>
-                                <div class="suggestion-why">${c.why}</div>
-                            </div>
-                        `).join('')}
-                    </div>
-                ` : ''}
-
-                ${hasDesign ? `
-                    <div class="suggestion-col">
-                        <h4>Design</h4>
-                        ${suggestions.design.map(d => `
-                            <div class="suggestion-item">
-                                <div class="suggestion-type">${d.idea}</div>
-                                <div class="suggestion-detail">${d.detail}</div>
-                            </div>
-                        `).join('')}
-                    </div>
-                ` : ''}
-
-                ${hasOutOfBox ? `
-                    <div class="suggestion-col">
-                        <h4>Out of the box</h4>
-                        ${suggestions.outOfTheBox.map(o => `
-                            <div class="suggestion-item">
-                                <div class="suggestion-type">${o.idea}</div>
-                                <div class="suggestion-detail">${o.detail}</div>
-                            </div>
-                        `).join('')}
-                    </div>
-                ` : ''}
-            </div>
+            <table class="inner-table suggestions-table">
+                <thead>
+                    <tr>
+                        <th class="type-col">Type</th>
+                        <th>Suggestion</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${items.map(item => `
+                        <tr>
+                            <td><span class="category">${item.category}</span></td>
+                            <td>
+                                <div class="suggestion-title">${item.type}</div>
+                                <div class="suggestion-detail">${item.data}</div>
+                                ${item.why ? `<div class="suggestion-why">${item.why}</div>` : ''}
+                            </td>
+                        </tr>
+                    `).join('')}
+                </tbody>
+            </table>
         </div>
     `;
 }
@@ -983,23 +1108,23 @@ function renderRedesign(redesign) {
 
     return `
         <div class="detail-section redesign-section">
-            <h3>Redesign propose</h3>
+            <h3>Redesign proposé</h3>
             <div class="redesign-wireframe">${redesign.wireframe}</div>
             ${redesign.changes && redesign.changes.length > 0 ? `
-                <table class="changes-table">
+                <table class="inner-table">
                     <thead>
                         <tr>
-                            <th>Zone</th>
+                            <th style="width: 120px">Zone</th>
                             <th>Avant</th>
-                            <th>Apres</th>
+                            <th>Après</th>
                         </tr>
                     </thead>
                     <tbody>
                         ${redesign.changes.map(c => `
                             <tr>
-                                <td><strong>${c.zone}</strong></td>
-                                <td class="before">${c.avant}</td>
-                                <td class="after">${c.apres}</td>
+                                <td style="font-weight: 600;">${c.zone}</td>
+                                <td style="color: var(--blocker); text-decoration: line-through; opacity: 0.7;">${c.avant}</td>
+                                <td style="color: var(--ic-ready);">${c.apres}</td>
                             </tr>
                         `).join('')}
                     </tbody>
@@ -1020,16 +1145,26 @@ function initSlideCards() {
 }
 
 function toggleSlide(slideId) {
+    const card = document.querySelector(`[data-slide-id="${slideId}"]`);
     const detail = document.getElementById('detail-' + slideId);
 
     if (openSlideId === slideId) {
         detail.classList.remove('open');
+        card.classList.remove('expanded');
         openSlideId = null;
     } else {
+        // Close previous
         document.querySelectorAll('.slide-detail').forEach(d => d.classList.remove('open'));
+        document.querySelectorAll('.slide-card').forEach(c => c.classList.remove('expanded'));
+
+        // Open new
         detail.classList.add('open');
+        card.classList.add('expanded');
         openSlideId = slideId;
-        detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        setTimeout(() => {
+            card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 50);
     }
 }
 
@@ -1046,7 +1181,6 @@ function toggleDim(slideId, dimKey) {
     }
 }
 
-// Render on load
 render();
 </script>
 

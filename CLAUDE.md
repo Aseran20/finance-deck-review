@@ -24,12 +24,14 @@ No build step, no dependencies. Uses only Node.js built-ins (fs, path).
 ## Architecture
 
 ```
-analyses/{project}-{type}-{scope}-{date}/
+analyses/{project}-{type}-{scope}-{date}-{mode}-{hhmm}/
 ├── slides/          # Input files (PDF/PNG)
 ├── meta.json        # Project metadata
 ├── review.json      # Analysis data (input for generator)
 └── review.html      # Generated output (standalone)
 ```
+
+Exemple : `analyses/audrex-IM-market-2026-01-14-quick-1430/`
 
 **Generator pattern:** `template.html` contains `__INJECT_DATA__` placeholder. `generate.js` reads `review.json` and injects it into template.
 

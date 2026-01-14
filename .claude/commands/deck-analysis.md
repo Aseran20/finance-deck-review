@@ -37,13 +37,13 @@ Pose ces questions a l'utilisateur (une par une) :
 ### 3. Creation du dossier
 
 Cree le dossier d'analyse avec le format :
-`analyses/{projet}-{type}-{scope}-{date}/`
+`analyses/{projet}-{type}-{scope}-{date}-{mode}-{hhmm}/`
 
-Exemple : `analyses/audrex-IM-full-2026-01-13/`
+Exemple : `analyses/audrex-IM-market-2026-01-14-quick-1430/`
 
 Structure :
 ```
-analyses/audrex-IM-full-2026-01-13/
+analyses/audrex-IM-market-2026-01-14-quick-1430/
 ├── slides/          # Copie des fichiers sources
 ├── meta.json        # Metadonnees
 ├── review.json      # Analyse (genere)

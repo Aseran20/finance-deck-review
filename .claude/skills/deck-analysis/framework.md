@@ -220,12 +220,37 @@ On ne sait pas encore pourquoi on nous parle de la France. Pas de teaser vers la
 
 ---
 
+## Adaptation selon l'audience
+
+**Le framework s'adapte selon le type de document et l'audience cible.**
+
+| Type doc | Audience | "Question X" | Statut prêt | Dimension 6 |
+|----------|----------|-------------|-------------|-------------|
+| **Sell-side IM/Teaser** | Investisseurs (fonds, consolidateurs) | "Question investisseur" | "IC Ready" | "So what investisseur" |
+| **Sell-side Kick-off** | Clients vendeurs (dirigeants) | "Question client" | "Meeting Ready" | "So what client" |
+| **Buy-side** | Management interne / Board | "Question management" | "Decision Ready" | "So what décision" |
+| **Prospection** | Prospects (nouveaux clients) | "Question prospect" | "Pitch Ready" | "So what prospect" |
+| **Rapport ad-hoc** | Selon contexte | Adaptable | Adaptable | Adaptable |
+
+**Exemple concret:**
+- **IM (sell-side):** "Question investisseur: Pourquoi ce marché est attractif ?" → Dimension 6 = "L'investisseur comprend que le marché est structurellement porteur"
+- **Kick-off (sell-side):** "Question client: Combien de temps ça va prendre ?" → Dimension 6 = "Le client comprend le calendrier et est rassuré"
+- **Buy-side:** "Question management: Quels sont les risques de cette acquisition ?" → Dimension 6 = "Le management peut décider si on continue ou non"
+
+**Comment adapter:**
+1. Lire le brief pour identifier l'audience
+2. Remplacer les termes génériques par les termes adaptés
+3. Ajuster les critères d'évaluation selon les attentes de l'audience
+
+---
+
 ## Utilisation du framework
 
 1. **Recevoir le matériel** — PDF, PPT, slides individuelles ou deck complet
-2. **Analyser avec les 11 dimensions** — Structuré, priorisé, pédagogique
-3. **Produire la synthèse** — Tableau priorisé 🔴🟠🟡
-4. **Proposer le redesign** — Wireframe + récap des modifs
-5. **Itérer ensemble** — Discussion, ajustements, validation
+2. **Lire le brief** — Identifier l'audience et adapter les termes du framework
+3. **Analyser avec les 11 dimensions** — Structuré, priorisé, pédagogique
+4. **Produire la synthèse** — Tableau priorisé 🔴🟠🟡
+5. **Proposer le redesign** — Wireframe + récap des modifs
+6. **Itérer ensemble** — Discussion, ajustements, validation
 
 Pour les sections/séquences : ajouter l'analyse fil rouge, cohérence, utilité, progression, équilibre.

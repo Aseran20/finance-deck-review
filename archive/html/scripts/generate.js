@@ -3,9 +3,9 @@
 /**
  * Generateur de reviews HTML
  *
- * Usage:
- *   node generate.js <analysis-folder>
- *   node generate.js audrex-IM-section-marche-2026-01-13
+ * Usage (depuis la racine du projet):
+ *   node .claude/skills/deck-analysis/scripts/generate.js <analysis-folder>
+ *   node .claude/skills/deck-analysis/scripts/generate.js audrex-IM-section-marche-2026-01-13
  *
  * Lit:   analyses/<folder>/review.json
  * Ecrit: analyses/<folder>/review.html
@@ -15,9 +15,12 @@ const fs = require('fs');
 const path = require('path');
 
 // Paths
-const ROOT = __dirname;
-const TEMPLATE_PATH = path.join(ROOT, 'template.html');
-const ANALYSES_DIR = path.join(ROOT, 'analyses');
+// SCRIPT_DIR = ou est le script (pour trouver template.html)
+// PROJECT_ROOT = d'ou on lance le script (pour trouver analyses/)
+const SCRIPT_DIR = __dirname;
+const PROJECT_ROOT = process.cwd();
+const TEMPLATE_PATH = path.join(SCRIPT_DIR, 'template.html');
+const ANALYSES_DIR = path.join(PROJECT_ROOT, 'analyses');
 
 // Colors for console
 const colors = {
@@ -58,7 +61,7 @@ function generate(analysisFolder) {
             analyses.forEach(a => log(`  - ${a}`, 'dim'));
         } else {
             log('Aucune analyse trouvee dans analyses/', 'yellow');
-            log('Utilisez /deck-analysis pour creer une nouvelle analyse.', 'dim');
+            log('Demandez a Claude d\'analyser un deck pour creer une nouvelle analyse.', 'dim');
         }
         process.exit(1);
     }
@@ -92,7 +95,7 @@ function generate(analysisFolder) {
         log(`Erreur: review.json non trouve dans ${analysisPath}`, 'red');
         log('', 'reset');
         log('Le dossier existe mais ne contient pas de review.json.', 'yellow');
-        log('Lancez une analyse avec /deck-analysis pour generer le fichier.', 'dim');
+        log('Demandez a Claude d\'analyser le deck pour generer le fichier.', 'dim');
         process.exit(1);
     }
 

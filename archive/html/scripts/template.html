@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deck Review</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #faf9f7;
+            --bg-card: #ffffff;
+            --bg-hover: #f5f4f1;
+            --bg-muted: #f0efec;
+
+            --text: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --text-muted: #7a7a7a;
+
+            --border: #e5e4e1;
+            --shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
+            --shadow-lg: 0 4px 12px rgba(0,0,0,0.06);
+
+            --accent: #c4704b;
+            --blocker: #dc2626;
+            --blocker-bg: #fef2f2;
+            --needs-work: #d97706;
+            --needs-work-bg: #fffbeb;
+            --ic-ready: #16a34a;
+            --ic-ready-bg: #f0fdf4;
+
+            --font: 'Inter', -apple-system, sans-serif;
+            --radius: 8px;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 32px;
+            max-width: 1000px;
+            margin: 0 auto;
+            font-size: 14px;
+        }
+
+        /* ═══════════════════════════════════════════
+           HEADER
+           ═══════════════════════════════════════════ */
+        .header {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .header-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .status-badge {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+        .status-badge.blocker { background: var(--blocker); color: white; }
+        .status-badge.needs-work { background: var(--needs-work); color: white; }
+        .status-badge.ic-ready { background: var(--ic-ready); color: white; }
+
+        .header-meta {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 12px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            background: var(--bg-muted);
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .stat .num {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .stat.blocker .num { color: var(--blocker); }
+        .stat.needs-work .num { color: var(--needs-work); }
+        .stat.ic-ready .num { color: var(--ic-ready); }
+
+        .stat.type-badge {
+            margin-left: auto;
+            background: var(--accent);
+            color: white;
+            font-weight: 600;
+        }
+
+        /* ═══════════════════════════════════════════
+           CARDS
+           ═══════════════════════════════════════════ */
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 16px;
+        }
+
+        .card-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-title {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        /* ═══════════════════════════════════════════
+           VERDICT
+           ═══════════════════════════════════════════ */
+        .verdict {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        /* ═══════════════════════════════════════════
+           TABLES
+           ═══════════════════════════════════════════ */
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+        }
+        .table th {
+            text-align: left;
+            padding: 10px 16px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            background: var(--bg-muted);
+        }
+        .table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        .table tr:last-child td { border-bottom: none; }
+        .table tbody tr:hover { background: var(--bg-hover); }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .badge.high { background: var(--blocker-bg); color: var(--blocker); }
+        .badge.medium { background: var(--needs-work-bg); color: var(--needs-work); }
+        .badge.low { background: var(--bg-muted); color: var(--text-muted); }
+        .badge.critical { background: var(--blocker-bg); color: var(--blocker); }
+        .badge.warning { background: var(--needs-work-bg); color: var(--needs-work); }
+        .badge.good { background: var(--ic-ready-bg); color: var(--ic-ready); }
+
+        /* ═══════════════════════════════════════════
+           SLIDES ACCORDION
+           ═══════════════════════════════════════════ */
+        .slides-section {
+            margin-top: 8px;
+        }
+
+        .slide-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 8px;
+            overflow: hidden;
+            transition: box-shadow 0.2s ease;
+        }
+        .slide-card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+        .slide-card.expanded {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .slide-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+        .slide-header:hover {
+            background: var(--bg-hover);
+        }
+
+        .slide-num {
+            width: 40px;
+            height: 40px;
+            background: var(--bg-muted);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            flex-shrink: 0;
+        }
+
+        .slide-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .slide-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 2px;
+            color: var(--text);
+        }
+        .slide-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .slide-status {
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+        .slide-status.blocker { background: var(--blocker-bg); color: var(--blocker); }
+        .slide-status.needs-work { background: var(--needs-work-bg); color: var(--needs-work); }
+        .slide-status.ic-ready { background: var(--ic-ready-bg); color: var(--ic-ready); }
+
+        .slide-chevron {
+            width: 20px;
+            height: 20px;
+            color: var(--text-muted);
+            transition: transform 0.2s ease;
+            flex-shrink: 0;
+        }
+        .slide-card.expanded .slide-chevron {
+            transform: rotate(90deg);
+        }
+
+        /* Smooth accordion animation */
+        .slide-detail {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .slide-detail.open {
+            max-height: 2000px;
+            transition: max-height 0.4s ease-in;
+        }
+
+        .slide-detail-inner {
+            padding: 0 20px 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* ═══════════════════════════════════════════
+           DETAIL SECTIONS
+           ═══════════════════════════════════════════ */
+        .detail-section {
+            padding-top: 20px;
+        }
+        .detail-section h3 {
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .verdict-box {
+            padding: 12px 16px;
+            background: var(--bg-muted);
+            border-radius: 6px;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            border-left: 3px solid var(--accent);
+        }
+
+        .list-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 12px;
+            background: var(--bg-muted);
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+        .list-item:last-child { margin-bottom: 0; }
+        .list-item.success {
+            background: var(--ic-ready-bg);
+            border-left: 3px solid var(--ic-ready);
+        }
+        .list-item.success::before {
+            content: "✓";
+            color: var(--ic-ready);
+            font-weight: 700;
+        }
+        .list-item.warning {
+            background: var(--blocker-bg);
+            border-left: 3px solid var(--blocker);
+        }
+        .list-item.warning::before {
+            content: "!";
+            color: var(--blocker);
+            font-weight: 700;
+        }
+
+        /* ═══════════════════════════════════════════
+           REDESIGN
+           ═══════════════════════════════════════════ */
+        .wireframe {
+            font-family: 'SF Mono', 'Monaco', monospace;
+            font-size: 0.7rem;
+            white-space: pre;
+            overflow-x: auto;
+            padding: 16px;
+            background: var(--bg-muted);
+            border-radius: 6px;
+            color: var(--text-muted);
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        /* ═══════════════════════════════════════════
+           RESPONSIVE
+           ═══════════════════════════════════════════ */
+        @media (max-width: 768px) {
+            body { padding: 16px; }
+            .header-stats { flex-wrap: wrap; }
+            .slide-header { flex-wrap: wrap; }
+            .slide-status { order: -1; width: 100%; margin-bottom: 8px; width: fit-content; }
+        }
+
+        @media print {
+            body { background: white; }
+            .slide-detail { max-height: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+const DATA = __INJECT_DATA__;
+
+let openSlideId = null;
+
+function render() {
+    const app = document.getElementById('app');
+    const isDeep = DATA.meta.mode === 'deep';
+
+    app.innerHTML = `
+        ${renderHeader()}
+        ${renderVerdict()}
+        ${renderTopActions()}
+        ${DATA.sequenceReview ? renderSequence() : ''}
+        ${renderSlides(isDeep)}
+    `;
+
+    initSlideCards();
+}
+
+function statusClass(status) {
+    return status;
+}
+
+function statusLabel(status) {
+    return { 'blocker': 'Blocker', 'needs-work': 'Needs Work', 'ic-ready': 'IC Ready' }[status] || status;
+}
+
+function renderHeader() {
+    const { meta, summary } = DATA;
+    const date = new Date(meta.created).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+
+    return `
+        <div class="header">
+            <div class="header-top">
+                <div class="header-title">${meta.project}</div>
+                <div class="status-badge ${statusClass(summary.status)}">${statusLabel(summary.status)}</div>
+            </div>
+            <div class="header-meta">
+                ${meta.scopeDetail || meta.scope} · ${meta.mode === 'deep' ? 'Analyse approfondie' : 'Analyse rapide'} · ${date}
+            </div>
+            <div class="header-stats">
+                <div class="stat blocker"><span class="num">${summary.counts.blocker}</span> blocker</div>
+                <div class="stat needs-work"><span class="num">${summary.counts.needsWork}</span> needs work</div>
+                <div class="stat ic-ready"><span class="num">${summary.counts.icReady}</span> IC ready</div>
+                <div class="stat type-badge">${meta.type}</div>
+            </div>
+        </div>
+    `;
+}
+
+function renderVerdict() {
+    return `
+        <div class="card">
+            <div class="card-header"><div class="card-title">Verdict</div></div>
+            <div class="card-body">
+                <div class="verdict">${DATA.summary.verdict}</div>
+            </div>
+        </div>
+    `;
+}
+
+function renderTopActions() {
+    const actions = DATA.summary.topActions.slice(0, 8);
+    if (actions.length === 0) return '';
+
+    return `
+        <div class="card">
+            <div class="card-header"><div class="card-title">Top Actions</div></div>
+            <div class="card-body" style="padding: 0;">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th style="width: 80px">Priority</th>
+                            <th style="width: 60px">Slide</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${actions.map(a => `
+                            <tr>
+                                <td><span class="badge ${a.priority}">${a.priority}</span></td>
+                                <td style="font-weight: 600;">#${a.slide}</td>
+                                <td>${a.fix}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    `;
+}
+
+function renderSequence() {
+    const seq = DATA.sequenceReview;
+    const items = [
+        ...seq.gaps.map(g => ({ type: 'Gap', text: g })),
+        ...seq.redundancies.map(r => ({ type: 'Redondance', text: r })),
+        ...seq.missingSlides.map(m => ({ type: 'Manquant', text: m }))
+    ];
+
+    return `
+        <div class="card">
+            <div class="card-header"><div class="card-title">Séquence</div></div>
+            <div class="card-body">
+                <div class="verdict-box" style="margin-bottom: 16px;">
+                    <span class="badge ${seq.status}" style="margin-right: 8px;">${seq.status}</span>
+                    ${seq.narrativeFlow}
+                </div>
+                ${items.length > 0 ? `
+                    <table class="table">
+                        <thead><tr><th style="width: 100px">Type</th><th>Observation</th></tr></thead>
+                        <tbody>
+                            ${items.map(i => `<tr><td style="font-weight: 500;">${i.type}</td><td>${i.text}</td></tr>`).join('')}
+                        </tbody>
+                    </table>
+                ` : ''}
+            </div>
+        </div>
+    `;
+}
+
+function renderSlides(isDeep) {
+    return `
+        <div class="card">
+            <div class="card-header"><div class="card-title">Slides (${DATA.slides.length})</div></div>
+        </div>
+        <div class="slides-section">
+            ${DATA.slides.map(s => renderSlide(s, isDeep)).join('')}
+        </div>
+    `;
+}
+
+function renderSlide(slide, isDeep) {
+    return `
+        <div class="slide-card" data-id="${slide.id}">
+            <div class="slide-header">
+                <div class="slide-num">${slide.id}</div>
+                <div class="slide-info">
+                    <div class="slide-title">${slide.title}</div>
+                    <div class="slide-meta">${slide.investorQuestion}</div>
+                </div>
+                <div class="slide-status ${statusClass(slide.status)}">${statusLabel(slide.status)}</div>
+                <svg class="slide-chevron" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                </svg>
+            </div>
+            <div class="slide-detail" id="detail-${slide.id}">
+                <div class="slide-detail-inner">
+                    ${renderSlideContent(slide, isDeep)}
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function renderSlideContent(slide, isDeep) {
+    return `
+        <div class="detail-section">
+            <div class="verdict-box">${slide.verdict}</div>
+        </div>
+
+        <div class="detail-section">
+            <h3>Points forts</h3>
+            ${slide.strengths.map(s => `<div class="list-item success">${s}</div>`).join('')}
+        </div>
+
+        <div class="detail-section">
+            <h3>Actions</h3>
+            <table class="table">
+                <thead><tr><th style="width: 80px">Priority</th><th>Action</th></tr></thead>
+                <tbody>
+                    ${slide.actions.map(a => `
+                        <tr>
+                            <td><span class="badge ${a.priority}">${a.priority}</span></td>
+                            <td>${a.fix}</td>
+                        </tr>
+                    `).join('')}
+                </tbody>
+            </table>
+        </div>
+
+        ${slide.ddFlags?.length ? `
+            <div class="detail-section">
+                <h3>DD Flags</h3>
+                ${slide.ddFlags.map(f => `<div class="list-item warning">${f}</div>`).join('')}
+            </div>
+        ` : ''}
+
+        ${isDeep && slide.deepReview ? renderDimensions(slide.deepReview.dimensions) : ''}
+        ${slide.suggestions ? renderSuggestions(slide.suggestions) : ''}
+        ${slide.redesign ? renderRedesign(slide.redesign) : ''}
+    `;
+}
+
+function renderDimensions(dims) {
+    const entries = Object.entries(dims);
+    return `
+        <div class="detail-section">
+            <h3>11 Dimensions</h3>
+            <table class="table">
+                <thead><tr><th style="width: 140px">Dimension</th><th style="width: 80px">Verdict</th><th>Analyse</th></tr></thead>
+                <tbody>
+                    ${entries.map(([k, d]) => `
+                        <tr>
+                            <td style="font-weight: 500;">${d.name}</td>
+                            <td><span class="badge ${d.verdict}">${d.verdict}</span></td>
+                            <td>${d.content}</td>
+                        </tr>
+                    `).join('')}
+                </tbody>
+            </table>
+        </div>
+    `;
+}
+
+function renderSuggestions(sug) {
+    const items = [
+        ...(sug.charts || []).map(c => ({ cat: 'Chart', title: c.type, detail: c.data, why: c.why })),
+        ...(sug.design || []).map(d => ({ cat: 'Design', title: d.idea, detail: d.detail })),
+        ...(sug.outOfTheBox || []).map(o => ({ cat: 'Idea', title: o.idea, detail: o.detail }))
+    ];
+    if (!items.length) return '';
+
+    return `
+        <div class="detail-section">
+            <h3>Suggestions</h3>
+            <table class="table">
+                <thead><tr><th style="width: 80px">Type</th><th>Suggestion</th></tr></thead>
+                <tbody>
+                    ${items.map(i => `
+                        <tr>
+                            <td><span class="badge low">${i.cat}</span></td>
+                            <td>
+                                <div style="font-weight: 500;">${i.title}</div>
+                                <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">${i.detail}</div>
+                                ${i.why ? `<div style="font-size: 0.75rem; color: var(--text-muted); font-style: italic; margin-top: 4px;">${i.why}</div>` : ''}
+                            </td>
+                        </tr>
+                    `).join('')}
+                </tbody>
+            </table>
+        </div>
+    `;
+}
+
+function renderRedesign(r) {
+    return `
+        <div class="detail-section">
+            <h3>Redesign</h3>
+            <div class="wireframe">${r.wireframe}</div>
+            ${r.changes?.length ? `
+                <table class="table">
+                    <thead><tr><th style="width: 100px">Zone</th><th>Avant</th><th>Après</th></tr></thead>
+                    <tbody>
+                        ${r.changes.map(c => `
+                            <tr>
+                                <td style="font-weight: 500;">${c.zone}</td>
+                                <td style="color: var(--blocker); text-decoration: line-through; opacity: 0.6;">${c.avant}</td>
+                                <td style="color: var(--ic-ready);">${c.apres}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            ` : ''}
+        </div>
+    `;
+}
+
+function initSlideCards() {
+    document.querySelectorAll('.slide-header').forEach(h => {
+        h.addEventListener('click', () => {
+            const card = h.closest('.slide-card');
+            const id = card.dataset.id;
+            const detail = document.getElementById('detail-' + id);
+
+            if (openSlideId === id) {
+                detail.classList.remove('open');
+                card.classList.remove('expanded');
+                openSlideId = null;
+            } else {
+                // Close all
+                document.querySelectorAll('.slide-detail').forEach(d => d.classList.remove('open'));
+                document.querySelectorAll('.slide-card').forEach(c => c.classList.remove('expanded'));
+
+                // Open this one
+                detail.classList.add('open');
+                card.classList.add('expanded');
+                openSlideId = id;
+
+                setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
+            }
+        });
+    });
+}
+
+render();
+</script>
+
+</body>
+</html>
